@@ -8,76 +8,79 @@
   <script src="./config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    .font-serif-title { font-family: 'Playfair Display', Georgia, serif; }
     .font-islami { font-family: 'Amiri', Georgia, serif; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    /* Motif Geometris Islami halus untuk latar belakang */
-    .islamic-pattern {
-      background-color: #f6f8f5;
+    /* Latar gelap navy-charcoal dengan motif wajik geometris ala Islami */
+    .dark-islamic-bg {
+      background-color: #141c24;
       background-image:
-        radial-gradient(rgba(6, 78, 59, 0.045) 1.5px, transparent 1.5px),
-        radial-gradient(rgba(180, 134, 43, 0.05) 1.5px, #f6f8f5 1.5px);
-      background-size: 36px 36px;
-      background-position: 0 0, 18px 18px;
+        radial-gradient(circle at 18% 12%, rgba(234, 179, 8, 0.08), transparent 40%),
+        radial-gradient(circle at 82% 85%, rgba(16, 185, 129, 0.08), transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z'/%3E%3Cpath d='M28 14 L42 28 L28 42 L14 28 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover, cover, 56px 56px;
     }
 
-    .islamic-hero-bg {
-      background:
-        radial-gradient(circle at 20% 20%, rgba(217, 173, 74, 0.16), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.15), transparent 50%),
-        linear-gradient(145deg, #022c22 0%, #064e3b 55%, #063d31 100%);
+    .card-dark {
+      background: rgba(24, 34, 44, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      backdrop-filter: blur(8px);
     }
 
-    .gold-border {
-      border-color: #d6b25e;
+    .input-dark {
+      background: rgba(15, 22, 29, 0.9);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      color: #f8fafc;
+    }
+    .input-dark:focus {
+      border-color: #eab308;
+      outline: none;
     }
 
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #b5892a 0%, #e4c16b 50%, #9c721c 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .btn-gold {
+      background: linear-gradient(135deg, #ca8a04 0%, #eab308 100%);
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.08);
     }
 
-    .gold-btn {
-      background: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
-      border: 1px solid rgba(214, 178, 94, 0.45);
-      box-shadow: 0 6px 16px -4px rgba(6, 78, 59, 0.35);
-    }
-    .gold-btn:hover {
-      background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+    /* Warna segment lingkaran podium sesuai gambar */
+    :root {
+      --c-vokal: #f59e0b;     /* Kuning/Emas */
+      --c-aransemen: #10b981; /* Hijau Emerald */
+      --c-performa: #38bdf8;  /* Biru Cerah */
     }
 
-    @media print { .no-print { display: none !important; } }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+    }
   </style>
 </head>
-<body class="islamic-pattern text-slate-800 min-h-screen">
+<body class="dark-islamic-bg text-slate-100 min-h-screen">
   <!-- LOGIN GATE -->
-  <div id="loginView" class="fixed inset-0 z-50 islamic-hero-bg flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-md bg-[#fdfcf8] rounded-3xl shadow-2xl border-2 border-[#d6b25e]/60 p-6 sm:p-8 space-y-5 relative overflow-hidden">
-      <!-- Ornamen garis emas atas -->
-      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-900 via-[#d6b25e] to-emerald-900"></div>
+  <div id="loginView" class="fixed inset-0 z-50 dark-islamic-bg flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md card-dark rounded-3xl shadow-2xl p-6 sm:p-8 space-y-5 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500/20 via-amber-400 to-amber-500/20"></div>
 
-      <div class="text-center space-y-1.5 pt-1">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-950 border border-[#d6b25e]/70 shadow-md mb-1">
-          <svg class="w-8 h-8 text-[#e4c16b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-            <path d="M19 3v4"/><path d="M21 5h-4"/>
-          </svg>
-        </div>
-        <div class="font-islami text-lg text-[#a07621] tracking-wide font-bold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <h1 class="text-2xl font-extrabold text-emerald-950 tracking-tight" id="loginEventTitle">Penilaian Lomba Hadroh</h1>
-        <p class="text-xs text-slate-500">Siap GitHub Pages • Skala <strong class="text-emerald-900">50–100</strong> tiap poin</p>
+      <div class="text-center space-y-1.5">
+        <div class="font-islami text-2xl text-amber-400/95 tracking-wide font-bold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h1 class="font-serif-title text-2xl sm:text-3xl font-extrabold text-white tracking-tight" id="loginEventTitle">Lomba Hadroh</h1>
+        <p class="text-xs text-slate-400">Sistem Penilaian Realtime • Skala <strong class="text-amber-400">50–100</strong> tiap poin</p>
       </div>
 
       <div id="loginModeBanner" class="text-xs rounded-xl px-3.5 py-2.5 font-medium"></div>
 
       <div class="space-y-3.5">
         <div>
-          <label class="block text-xs font-bold text-emerald-950 mb-1.5">Pilih Akses</label>
-          <select id="loginRole" class="w-full border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-3.5 py-2.5 font-semibold text-sm bg-white text-slate-800">
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">Pilih Akses</label>
+          <select id="loginRole" class="w-full input-dark rounded-xl px-3.5 py-2.5 font-semibold text-sm">
             <option value="vokal">Juri 1 — Bidang Vokal</option>
             <option value="aransemen">Juri 2 — Bidang Aransemen & Musik</option>
             <option value="performa">Juri 3 — Bidang Performa & Adab</option>
@@ -85,18 +88,18 @@
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-emerald-950 mb-1.5">PIN Akses</label>
-          <input id="loginPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-3 py-2.5 text-center text-xl font-extrabold tracking-[0.35em] bg-white text-emerald-950" />
+          <label class="block text-xs font-bold text-slate-300 mb-1.5">PIN Akses</label>
+          <input id="loginPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full input-dark rounded-xl px-3 py-2.5 text-center text-xl font-extrabold tracking-[0.35em]" />
         </div>
-        <p id="loginError" class="text-xs text-rose-600 font-semibold hidden text-center"></p>
-        <button id="loginBtn" onclick="doLogin()" class="w-full py-3 rounded-xl gold-btn text-white font-bold text-sm transition cursor-pointer">
+        <p id="loginError" class="text-xs text-rose-400 font-semibold hidden text-center"></p>
+        <button id="loginBtn" onclick="doLogin()" class="w-full py-3 rounded-xl btn-gold text-sm transition cursor-pointer">
           Masuk Sistem
         </button>
       </div>
 
-      <div class="pt-2 border-t border-[#d6b25e]/30">
-        <p class="text-[11px] text-slate-500 text-center">
-          PIN bawaan: Vokal <b class="text-emerald-900">1111</b> • Aransemen <b class="text-emerald-900">2222</b> • Performa <b class="text-emerald-900">3333</b> • Admin <b class="text-emerald-900">0000</b>
+      <div class="pt-2 border-t border-slate-700/60">
+        <p class="text-[11px] text-slate-400 text-center">
+          PIN bawaan: Vokal <b class="text-amber-400">1111</b> • Aransemen <b class="text-emerald-400">2222</b> • Performa <b class="text-sky-400">3333</b> • Admin <b class="text-white">0000</b>
         </p>
       </div>
     </div>
@@ -104,42 +107,35 @@
 
   <!-- APP SHELL -->
   <div id="appShell" class="hidden">
-    <header class="bg-gradient-to-r from-[#022c22] via-[#064e3b] to-[#022c22] text-white sticky top-0 z-30 shadow-md border-b-2 border-[#d6b25e]/70 no-print">
+    <header class="bg-[#0f161e]/90 backdrop-blur-md border-b border-amber-500/20 sticky top-0 z-30 no-print">
       <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-white/10 border border-[#d6b25e]/60 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5 text-[#e4c16b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="font-bold text-sm sm:text-base truncate text-[#fdfcf8]" id="headerTitle">Penilaian Hadroh</div>
-            <div class="text-[10px] text-emerald-200 flex items-center gap-1.5">
-              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span id="syncStatus">Memuat...</span>
-            </div>
-          </div>
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/35 text-amber-300 text-[10px] font-bold flex items-center gap-1.5 shrink-0">
+            <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="hidden sm:inline" id="syncStatus">Memuat...</span>
+          </span>
+          <div class="font-serif-title font-bold text-base sm:text-lg truncate text-white" id="headerTitle">Lomba Hadroh</div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button onclick="switchTab('input')" id="tabBtn-input" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Input</button>
           <button onclick="switchTab('klasemen')" id="tabBtn-klasemen" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Klasemen</button>
           <button onclick="switchTab('admin')" id="tabBtn-admin" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold transition">Admin</button>
-          <button onclick="logout()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/15 transition">Keluar</button>
+          <button onclick="logout()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 transition">Keluar</button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 py-6 space-y-5">
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
       <!-- INPUT VIEW -->
       <section id="view-input" class="space-y-4">
-        <div class="bg-[#fdfcf8] border border-[#d6b25e]/45 rounded-2xl p-4 sm:p-5 shadow-sm grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+        <div class="card-dark rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3.5">
           <div class="sm:col-span-8">
-            <label class="block text-xs font-bold text-emerald-900 uppercase tracking-wide mb-1.5">Pilih Grup Peserta</label>
-            <select id="pesertaSelect" onchange="loadSelectedScore()" class="w-full border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-3.5 py-2.5 font-bold text-sm bg-white text-emerald-950"></select>
+            <label class="block text-xs font-bold text-amber-400 uppercase tracking-wide mb-1.5">Pilih Grup Peserta</label>
+            <select id="pesertaSelect" onchange="loadSelectedScore()" class="w-full input-dark rounded-xl px-3.5 py-2.5 font-bold text-sm"></select>
           </div>
           <div id="adminJudgeSwitch" class="sm:col-span-4 hidden">
-            <label class="block text-xs font-bold text-emerald-900 uppercase tracking-wide mb-1.5">Bidang Juri (Admin)</label>
-            <select id="judgeSelect" onchange="renderCriteria(); loadSelectedScore();" class="w-full border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-3.5 py-2.5 text-sm font-semibold bg-white text-emerald-950">
+            <label class="block text-xs font-bold text-amber-400 uppercase tracking-wide mb-1.5">Bidang Juri (Admin)</label>
+            <select id="judgeSelect" onchange="renderCriteria(); loadSelectedScore();" class="w-full input-dark rounded-xl px-3.5 py-2.5 text-sm font-semibold">
               <option value="vokal">Juri Vokal</option>
               <option value="aransemen">Juri Aransemen & Musik</option>
               <option value="performa">Juri Performa & Adab</option>
@@ -147,33 +143,32 @@
           </div>
         </div>
 
-        <div class="bg-[#fdfcf8] border border-[#d6b25e]/45 rounded-2xl p-5 sm:p-6 shadow-sm relative overflow-hidden">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-900 via-[#d6b25e] to-emerald-900"></div>
-          <div class="flex items-center justify-between border-b border-[#d6b25e]/25 pb-3.5 mb-2">
+        <div class="card-dark rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-slate-700/60 pb-3.5 mb-2">
             <div>
-              <h2 id="formJudgeTitle" class="font-extrabold text-lg text-emerald-950"></h2>
-              <p class="text-xs text-slate-500">Masukkan angka <b class="text-emerald-900">50–100</b> untuk semua 5 poin.</p>
+              <h2 id="formJudgeTitle" class="font-serif-title font-bold text-xl text-white"></h2>
+              <p class="text-xs text-slate-400">Masukkan angka <b class="text-amber-400">50–100</b> untuk semua 5 poin.</p>
             </div>
-            <div class="text-right bg-emerald-950 text-[#f3dfb0] px-4 py-2 rounded-xl border border-[#d6b25e]/60">
-              <div class="text-[10px] uppercase tracking-wider text-emerald-200/90 font-semibold">Nilai Akhir Juri</div>
-              <div id="previewNet" class="text-2xl font-extrabold tabular-nums">—</div>
+            <div class="text-right bg-[#0f161e] px-4 py-2 rounded-xl border border-amber-400/35">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Nilai Akhir Juri</div>
+              <div id="previewNet" class="text-2xl font-extrabold text-amber-400 tabular-nums">—</div>
             </div>
           </div>
 
-          <div id="criteriaContainer" class="divide-y divide-emerald-900/10"></div>
+          <div id="criteriaContainer" class="divide-y divide-slate-700/50"></div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 pt-4 mt-3 border-t border-[#d6b25e]/30">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 pt-4 mt-3 border-t border-slate-700/60">
             <div class="sm:col-span-4">
-              <label class="block text-xs font-bold text-emerald-950 mb-1.5">Pengurangan Poin (Penalti)</label>
-              <input id="penaltyInput" type="number" min="0" max="50" value="0" oninput="updatePreview()" class="w-full border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-3.5 py-2 text-sm font-bold tabular-nums bg-white" />
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">Pengurangan Poin (Penalti)</label>
+              <input id="penaltyInput" type="number" min="0" max="50" value="0" oninput="updatePreview()" class="w-full input-dark rounded-xl px-3.5 py-2 text-sm font-bold tabular-nums" />
             </div>
             <div class="sm:col-span-8">
-              <label class="block text-xs font-bold text-emerald-950 mb-1.5">Catatan Juri (Opsional)</label>
-              <input id="noteInput" type="text" placeholder="Catatan singkat untuk grup ini..." class="w-full border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-3.5 py-2 text-sm bg-white" />
+              <label class="block text-xs font-bold text-slate-300 mb-1.5">Catatan Juri (Opsional)</label>
+              <input id="noteInput" type="text" placeholder="Catatan singkat untuk grup ini..." class="w-full input-dark rounded-xl px-3.5 py-2 text-sm" />
             </div>
           </div>
 
-          <button id="saveScoreBtn" onclick="submitScore()" class="mt-5 w-full py-3.5 rounded-xl gold-btn text-white font-bold text-sm transition cursor-pointer">
+          <button id="saveScoreBtn" onclick="submitScore()" class="mt-5 w-full py-3.5 rounded-xl btn-gold text-sm transition cursor-pointer">
             Simpan Nilai Realtime
           </button>
           <p id="saveMsg" class="text-xs text-center mt-2.5 hidden"></p>
@@ -181,24 +176,47 @@
       </section>
 
       <!-- KLASEMEN VIEW -->
-      <section id="view-klasemen" class="hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+      <section id="view-klasemen" class="hidden space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 class="text-xl font-extrabold text-emerald-950">Klasemen Realtime</h2>
-            <p class="text-xs text-slate-500">Tie-breaker otomatis jika nilai seri: Vokal → Aransemen → Performa</p>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[11px] font-bold mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              Klasemen Resmi Realtime
+            </div>
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Lomba Hadroh</h2>
+            <p class="text-xs text-slate-400 mt-1">Tie-breaker otomatis jika nilai seri: Vokal → Aransemen → Performa</p>
           </div>
           <div class="flex items-center gap-2 no-print">
-            <span id="modeBadge" class="px-3.5 py-1.5 rounded-full bg-emerald-950 text-[#e4c16b] border border-[#d6b25e]/60 text-xs font-bold"></span>
-            <button onclick="exportCsv()" class="px-3.5 py-1.5 rounded-xl gold-btn text-white text-xs font-bold">Export CSV</button>
-            <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl border border-[#d6b25e]/60 bg-[#fdfcf8] hover:bg-amber-50/60 text-emerald-950 text-xs font-bold">Cetak</button>
+            <span id="modeBadge" class="px-3 py-1.5 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30 text-xs font-bold"></span>
+            <button onclick="exportCsv()" class="px-3.5 py-1.5 rounded-xl btn-gold text-xs">Export CSV</button>
+            <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl border border-slate-600 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Cetak</button>
           </div>
         </div>
 
-        <div id="podiumGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5"></div>
+        <!-- PODIUM LINGKARAN 3 WARNA -->
+        <div class="py-4">
+          <div id="podiumGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end"></div>
+          <!-- Legenda Warna -->
+          <div class="flex flex-wrap items-center justify-center gap-6 mt-8 pt-4 border-t border-slate-700/60 text-xs font-semibold text-slate-300">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span>Vokal</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span>Aransemen</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+              <span>Performa</span>
+            </div>
+          </div>
+        </div>
 
-        <div class="bg-[#fdfcf8] border border-[#d6b25e]/45 rounded-2xl shadow-sm overflow-x-auto">
+        <!-- TABEL KLASEMEN -->
+        <div class="card-dark rounded-2xl overflow-x-auto">
           <table class="w-full text-sm text-left">
-            <thead class="bg-emerald-950 text-[#f3dfb0] text-xs uppercase border-b border-[#d6b25e]/50">
+            <thead class="bg-[#0f161e] text-amber-300/90 text-xs uppercase border-b border-slate-700/70">
               <tr>
                 <th class="px-3 py-3.5 text-center w-14">Rank</th>
                 <th class="px-3 py-3.5">Peserta</th>
@@ -210,45 +228,45 @@
                 <th class="px-3 py-3.5 text-center">Juri</th>
               </tr>
             </thead>
-            <tbody id="leaderboardBody" class="divide-y divide-emerald-900/10"></tbody>
+            <tbody id="leaderboardBody" class="divide-y divide-slate-700/50"></tbody>
           </table>
         </div>
       </section>
 
       <!-- ADMIN VIEW -->
       <section id="view-admin" class="hidden space-y-4">
-        <div class="bg-[#fdfcf8] border border-[#d6b25e]/45 rounded-2xl p-5 shadow-sm space-y-3">
-          <h2 class="font-extrabold text-base text-emerald-950">Koneksi Firebase Realtime</h2>
-          <p class="text-xs text-slate-500">Tempel URL Firebase Realtime Database untuk sinkronisasi online antar HP. Untuk permanen di semua perangkat, isi juga di file <code class="bg-emerald-50 text-emerald-900 px-1.5 py-0.5 rounded font-semibold">config.js</code> pada GitHub.</p>
+        <div class="card-dark rounded-2xl p-5 space-y-3">
+          <h2 class="font-serif-title font-bold text-lg text-white">Koneksi Firebase Realtime</h2>
+          <p class="text-xs text-slate-400">Tempel URL Firebase Realtime Database untuk sinkronisasi online antar HP. Untuk permanen di semua perangkat, isi juga di file <code class="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded font-semibold">config.js</code> pada GitHub.</p>
           <div class="flex flex-col sm:flex-row gap-2">
-            <input id="firebaseUrlInput" type="url" placeholder="https://nama-project-default-rtdb.firebasedatabase.app" class="flex-1 border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-3.5 py-2 text-sm bg-white" />
-            <button onclick="saveFirebaseUrl()" class="px-5 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-[#e4c16b] border border-[#d6b25e]/60 text-xs font-bold shrink-0">Hubungkan</button>
+            <input id="firebaseUrlInput" type="url" placeholder="https://nama-project-default-rtdb.firebasedatabase.app" class="flex-1 input-dark rounded-xl px-3.5 py-2 text-sm" />
+            <button onclick="saveFirebaseUrl()" class="px-5 py-2 rounded-xl btn-gold text-xs shrink-0">Hubungkan</button>
           </div>
           <p id="firebaseStatusMsg" class="text-xs hidden"></p>
         </div>
 
-        <div class="bg-[#fdfcf8] border border-[#d6b25e]/45 rounded-2xl p-5 shadow-sm space-y-3">
-          <h2 class="font-extrabold text-base text-emerald-950">Mode Perhitungan Total</h2>
-          <select id="adminModeSelect" onchange="changeMode()" class="w-full sm:w-auto border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-3.5 py-2 text-sm font-semibold bg-white text-emerald-950">
+        <div class="card-dark rounded-2xl p-5 space-y-3">
+          <h2 class="font-serif-title font-bold text-lg text-white">Mode Perhitungan Total</h2>
+          <select id="adminModeSelect" onchange="changeMode()" class="w-full sm:w-auto input-dark rounded-xl px-3.5 py-2 text-sm font-semibold">
             <option value="equal">Setara (Jumlah 3 Juri, Maks. 300)</option>
             <option value="weighted">Berbobot (Vokal 40% • Aransemen 35% • Performa 25%)</option>
           </select>
         </div>
 
-        <div class="bg-[#fdfcf8] border border-[#d6b25e]/45 rounded-2xl p-5 shadow-sm space-y-3">
-          <h2 class="font-extrabold text-base text-emerald-950">Tambah Grup Peserta</h2>
+        <div class="card-dark rounded-2xl p-5 space-y-3">
+          <h2 class="font-serif-title font-bold text-lg text-white">Tambah Grup Peserta</h2>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input id="newNo" type="text" placeholder="No. Urut (mis. 04)" class="border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-3.5 py-2 text-sm bg-white" />
-            <input id="newName" type="text" placeholder="Nama Grup Hadroh" class="border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-3.5 py-2 text-sm bg-white" />
-            <input id="newOrigin" type="text" placeholder="Asal / Kontingen" class="border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-3.5 py-2 text-sm bg-white" />
+            <input id="newNo" type="text" placeholder="No. Urut (mis. 04)" class="input-dark rounded-xl px-3.5 py-2 text-sm" />
+            <input id="newName" type="text" placeholder="Nama Grup Hadroh" class="input-dark rounded-xl px-3.5 py-2 text-sm" />
+            <input id="newOrigin" type="text" placeholder="Asal / Kontingen" class="input-dark rounded-xl px-3.5 py-2 text-sm" />
           </div>
-          <button onclick="addPeserta()" class="px-5 py-2.5 rounded-xl gold-btn text-white font-bold text-sm">Tambah Peserta</button>
+          <button onclick="addPeserta()" class="px-5 py-2.5 rounded-xl btn-gold text-sm">Tambah Peserta</button>
           <p id="adminMsg" class="text-xs hidden"></p>
         </div>
 
-        <div class="bg-[#fdfcf8] border border-[#d6b25e]/45 rounded-2xl shadow-sm overflow-hidden">
-          <div class="px-5 py-3.5 bg-emerald-950 text-[#f3dfb0] border-b border-[#d6b25e]/50 font-bold text-sm">Daftar Peserta</div>
-          <div id="adminParticipantsList" class="divide-y divide-emerald-900/10"></div>
+        <div class="card-dark rounded-2xl overflow-hidden">
+          <div class="px-5 py-3.5 bg-[#0f161e] text-amber-300 border-b border-slate-700/70 font-bold text-sm">Daftar Peserta</div>
+          <div id="adminParticipantsList" class="divide-y divide-slate-700/50"></div>
         </div>
       </section>
     </main>
@@ -307,20 +325,25 @@
       return {
         mode: 'equal',
         participants: {
-          'grp-1': { id: 'grp-1', noUrut: '01', name: 'Hadroh Al-Falah', origin: 'Majelis Taklim Al-Falah' },
-          'grp-2': { id: 'grp-2', noUrut: '02', name: 'Hadroh Nurul Iman', origin: 'Ponpes Nurul Iman' },
-          'grp-3': { id: 'grp-3', noUrut: '03', name: 'Hadroh Miftahul Huda', origin: 'Remaja Masjid Al-Huda' }
+          'grp-1': { id: 'grp-1', noUrut: '01', name: 'Ahbabul Musthofa Garut', origin: 'Tarogong Kidul, Garut' },
+          'grp-2': { id: 'grp-2', noUrut: '02', name: 'Syubbanul Wathon', origin: 'Leles, Garut' },
+          'grp-3': { id: 'grp-3', noUrut: '03', name: 'Al-Munsyidin Putra', origin: 'Cikajang, Garut' }
         },
         scores: {
           'grp-1': {
-            vokal: { c1: 88, c2: 86, c3: 85, c4: 84, c5: 86, penalty: 0, note: 'Makharijul huruf jelas.', net: 85.9 },
-            aransemen: { c1: 87, c2: 88, c3: 85, c4: 89, c5: 85, penalty: 0, note: 'Variasi rapi.', net: 86.9 },
-            performa: { c1: 90, c2: 88, c3: 86, c4: 85, c5: 90, penalty: 0, note: 'Adab baik.', net: 87.8 }
+            vokal: { c1: 95, c2: 94, c3: 94, c4: 95, c5: 94, penalty: 0, note: 'Makharijul huruf sangat jelas.', net: 94.5 },
+            aransemen: { c1: 91, c2: 91, c3: 91, c4: 91, c5: 91, penalty: 0, note: 'Kompak.', net: 91 },
+            performa: { c1: 93, c2: 92, c3: 93, c4: 92, c5: 92, penalty: 0, note: 'Adab baik.', net: 92.5 }
           },
           'grp-2': {
-            vokal: { c1: 91, c2: 89, c3: 88, c4: 90, c5: 87, penalty: 0, note: 'Cengkok matang.', net: 89.2 },
-            aransemen: { c1: 84, c2: 85, c3: 88, c4: 84, c5: 82, penalty: 0, note: 'Transisi kreatif.', net: 84.7 },
-            performa: { c1: 87, c2: 85, c3: 89, c4: 84, c5: 80, penalty: 2, note: 'Lebih durasi.', net: 83.35 }
+            vokal: { c1: 92, c2: 92, c3: 92, c4: 92, c5: 92, penalty: 0, note: 'Stabil.', net: 92 },
+            aransemen: { c1: 94, c2: 93, c3: 94, c4: 93, c5: 93, penalty: 0, note: 'Kreatif.', net: 93.5 },
+            performa: { c1: 89, c2: 89, c3: 89, c4: 89, c5: 89, penalty: 0, note: 'Rapi.', net: 89 }
+          },
+          'grp-3': {
+            vokal: { c1: 90, c2: 90, c3: 90, c4: 90, c5: 90, penalty: 0, note: 'Bagus.', net: 90 },
+            aransemen: { c1: 88, c2: 89, c3: 88, c4: 89, c5: 88, penalty: 0, note: 'Cukup rapi.', net: 88.5 },
+            performa: { c1: 91, c2: 91, c3: 91, c4: 91, c5: 91, penalty: 0, note: 'Penghayatan bagus.', net: 91 }
           }
         }
       };
@@ -350,7 +373,7 @@
       const base = getFirebaseUrl();
       if (!base) {
         db = loadLocal();
-        document.getElementById('syncStatus').textContent = 'Mode Lokal (isi config.js untuk online)';
+        document.getElementById('syncStatus').textContent = 'Mode Lokal';
         document.getElementById('syncDot').className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
         return true;
       }
@@ -372,11 +395,11 @@
             scores: data.scores || {}
           };
         }
-        document.getElementById('syncStatus').textContent = 'Online Realtime • ' + new Date().toLocaleTimeString('id-ID');
+        document.getElementById('syncStatus').textContent = 'Online • ' + new Date().toLocaleTimeString('id-ID');
         document.getElementById('syncDot').className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
         return true;
       } catch (err) {
-        document.getElementById('syncStatus').textContent = 'Gagal koneksi Firebase';
+        document.getElementById('syncStatus').textContent = 'Gagal koneksi';
         document.getElementById('syncDot').className = 'w-1.5 h-1.5 rounded-full bg-rose-400';
         return false;
       }
@@ -394,12 +417,12 @@
 
     function updateLoginBanner() {
       const b = document.getElementById('loginModeBanner');
-      document.getElementById('loginEventTitle').textContent = CFG.EVENT_NAME || 'Penilaian Lomba Hadroh';
+      document.getElementById('loginEventTitle').textContent = CFG.EVENT_NAME || 'Lomba Hadroh';
       if (getFirebaseUrl()) {
-        b.className = 'text-xs rounded-xl px-3.5 py-2.5 font-medium bg-emerald-50 text-emerald-900 border border-emerald-200';
+        b.className = 'text-xs rounded-xl px-3.5 py-2.5 font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/30';
         b.textContent = 'Terhubung ke Firebase Realtime Database (sinkron antar HP aktif).';
       } else {
-        b.className = 'text-xs rounded-xl px-3.5 py-2.5 font-medium bg-amber-50/90 text-amber-900 border border-[#d6b25e]/60';
+        b.className = 'text-xs rounded-xl px-3.5 py-2.5 font-medium bg-amber-500/10 text-amber-300 border border-amber-500/30';
         b.textContent = 'Mode Demo Lokal. Isi FIREBASE_DB_URL di config.js agar 3 HP juri tersinkron realtime.';
       }
     }
@@ -445,8 +468,8 @@
         if (!btn) return;
         const hidden = (t === 'admin' && session.role !== 'admin') ? ' hidden' : '';
         btn.className = (t === name
-          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#e4c16b] text-emerald-950 shadow-sm'
-          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-100 hover:bg-white/10') + hidden;
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow-sm'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800') + hidden;
       });
     }
 
@@ -457,11 +480,11 @@
       document.getElementById('criteriaContainer').innerHTML = r.items.map(([key, title, pct], idx) => `
         <div class="py-3.5 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <div class="text-sm font-bold text-emerald-950">${idx + 1}. ${title}</div>
-            <div class="text-[11px] text-[#9c721c] font-medium">Bobot ${pct}% • Rentang 50–100</div>
+            <div class="text-sm font-bold text-slate-100">${idx + 1}. ${title}</div>
+            <div class="text-[11px] text-amber-400/85 font-medium">Bobot ${pct}% • Rentang 50–100</div>
           </div>
           <input id="inp-${key}" type="number" min="50" max="100" step="1" placeholder="50-100" oninput="updatePreview()"
-            class="w-20 shrink-0 text-center text-base font-extrabold tabular-nums border-2 border-emerald-900/15 focus:border-[#c9a14a] focus:outline-none rounded-xl px-2 py-1.5 bg-white text-emerald-950" />
+            class="w-20 shrink-0 text-center text-base font-extrabold tabular-nums input-dark rounded-xl px-2 py-1.5" />
         </div>
       `).join('');
       updatePreview();
@@ -525,7 +548,7 @@
 
       const net = calcNet(jk, vals, penalty);
       if (net === null) {
-        msg.className = 'text-xs text-center mt-2.5 text-rose-600 font-semibold';
+        msg.className = 'text-xs text-center mt-2.5 text-rose-400 font-semibold';
         msg.textContent = 'Semua 5 poin wajib diisi angka 50–100.';
         msg.classList.remove('hidden');
         return;
@@ -550,10 +573,10 @@
         } else {
           saveLocal();
         }
-        msg.className = 'text-xs text-center mt-2.5 text-emerald-800 font-semibold';
+        msg.className = 'text-xs text-center mt-2.5 text-emerald-400 font-semibold';
         msg.textContent = `Tersimpan! Nilai akhir ${RUBRIC[jk].name}: ${net.toFixed(2)}`;
       } catch (e) {
-        msg.className = 'text-xs text-center mt-2.5 text-rose-600 font-semibold';
+        msg.className = 'text-xs text-center mt-2.5 text-rose-400 font-semibold';
         msg.textContent = 'Gagal menyimpan ke Firebase. Periksa koneksi / URL.';
       }
       msg.classList.remove('hidden');
@@ -586,54 +609,85 @@
       return list;
     }
 
+    function buildRingCard(r, isCenter) {
+      if (!r) return '<div></div>';
+      const maxLabel = db.mode === 'weighted' ? '/100' : '/300';
+      const size = isCenter ? 'w-44 h-44 sm:w-52 sm:h-52' : 'w-36 h-36 sm:w-40 sm:h-40';
+      const vDeg = Math.min(120, Math.round(((r.vNet || 0) / 100) * 116));
+      const aDeg = Math.min(120, Math.round(((r.aNet || 0) / 100) * 116));
+      const fDeg = Math.min(120, Math.round(((r.fNet || 0) / 100) * 116));
+      const ringGradient = `conic-gradient(
+        from 0deg,
+        #f59e0b 0deg ${vDeg}deg,
+        #1e293b ${vDeg}deg 120deg,
+        #10b981 120deg ${120 + aDeg}deg,
+        #1e293b ${120 + aDeg}deg 240deg,
+        #38bdf8 240deg ${240 + fDeg}deg,
+        #1e293b ${240 + fDeg}deg 360deg
+      )`;
+
+      return `
+        <div class="flex flex-col items-center text-center ${isCenter ? 'order-first md:order-2 md:mb-4' : r.rank === 2 ? 'md:order-1' : 'md:order-3'}">
+          <div class="${size} rounded-full p-2.5 shadow-2xl flex items-center justify-center relative" style="background: ${ringGradient};">
+            <div class="w-full h-full rounded-full bg-[#101820] border border-slate-700/60 flex flex-col items-center justify-center">
+              <div class="${isCenter ? 'text-4xl' : 'text-2xl sm:text-3xl'} font-extrabold text-white tabular-nums tracking-tight">
+                ${r.finalScore > 0 ? r.finalScore.toFixed(1).replace(/\.0$/, '') : '—'}
+              </div>
+              <div class="text-xs text-slate-400 font-semibold">${maxLabel}</div>
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-1">
+            <div class="inline-flex items-center gap-1 text-xs font-extrabold text-amber-400 tracking-wide">
+              ${isCenter ? '🏅 ' : ''}Peringkat ${r.rank}
+            </div>
+            <div class="font-serif-title ${isCenter ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'} font-extrabold text-white leading-snug max-w-[240px]">
+              ${r.name}
+            </div>
+            <div class="text-xs text-slate-400">${r.origin || '-'}</div>
+            <div class="flex items-center justify-center gap-2.5 pt-1 text-[11px] font-bold tabular-nums">
+              <span class="text-amber-400">● ${r.vNet !== null ? r.vNet.toFixed(1).replace(/\.0$/, '') : '—'}</span>
+              <span class="text-emerald-400">● ${r.aNet !== null ? r.aNet.toFixed(1).replace(/\.0$/, '') : '—'}</span>
+              <span class="text-sky-400">● ${r.fNet !== null ? r.fNet.toFixed(1).replace(/\.0$/, '') : '—'}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderLeaderboard() {
       const ranked = getRanked();
-      const styles = [
-        'border-[#d6b25e] bg-gradient-to-br from-[#fdf8ea] to-[#f7eed2]',
-        'border-emerald-900/25 bg-gradient-to-br from-[#f8faf8] to-[#eef2ee]',
-        'border-amber-700/35 bg-gradient-to-br from-[#fdf7f2] to-[#f5eae0]'
-      ];
-      const badges = [
-        'bg-[#c9a14a] text-white',
-        'bg-emerald-900 text-[#f3dfb0]',
-        'bg-amber-800 text-amber-50'
-      ];
-      document.getElementById('podiumGrid').innerHTML = ranked.slice(0, 3).map((r, i) => `
-        <div class="rounded-2xl border-2 p-4 shadow-sm ${styles[i]}">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide ${badges[i]}">Juara ${i + 1}</span>
-            <span class="text-xs font-bold text-slate-600">No. ${r.noUrut}</span>
-          </div>
-          <div class="font-extrabold text-emerald-950 truncate">${r.name}</div>
-          <div class="text-2xl font-extrabold text-emerald-900 tabular-nums mt-2">${r.finalScore > 0 ? r.finalScore.toFixed(2) : '—'}</div>
-        </div>
-      `).join('');
+      const top1 = ranked[0];
+      const top2 = ranked[1];
+      const top3 = ranked[2];
+      document.getElementById('podiumGrid').innerHTML =
+        buildRingCard(top2, false) + buildRingCard(top1, true) + buildRingCard(top3, false);
 
       document.getElementById('leaderboardBody').innerHTML = ranked.map(r => `
-        <tr class="hover:bg-emerald-50/40 transition">
-          <td class="px-3 py-3 text-center font-extrabold tabular-nums text-emerald-950">${r.rank}</td>
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="px-3 py-3 text-center font-extrabold tabular-nums text-amber-400">${r.rank}</td>
           <td class="px-3 py-3">
-            <div class="font-bold text-emerald-950">${r.noUrut} – ${r.name}</div>
-            <div class="text-[11px] text-slate-500">${r.origin || '-'}</div>
+            <div class="font-bold text-white">${r.noUrut} – ${r.name}</div>
+            <div class="text-[11px] text-slate-400">${r.origin || '-'}</div>
           </td>
-          <td class="px-3 py-3 text-right tabular-nums text-emerald-800 font-semibold">${r.vNet !== null ? r.vNet.toFixed(2) : '—'}</td>
-          <td class="px-3 py-3 text-right tabular-nums text-amber-700 font-semibold">${r.aNet !== null ? r.aNet.toFixed(2) : '—'}</td>
-          <td class="px-3 py-3 text-right tabular-nums text-teal-800 font-semibold">${r.fNet !== null ? r.fNet.toFixed(2) : '—'}</td>
-          <td class="px-3 py-3 text-right tabular-nums ${r.pen > 0 ? 'text-rose-600 font-bold' : 'text-slate-400'}">${r.pen > 0 ? '−' + r.pen : '0'}</td>
-          <td class="px-3 py-3 text-right font-extrabold text-emerald-950 tabular-nums">${r.finalScore > 0 ? r.finalScore.toFixed(2) : '—'}</td>
-          <td class="px-3 py-3 text-center text-xs font-bold text-emerald-900">${r.judgedCount}/3</td>
+          <td class="px-3 py-3 text-right tabular-nums text-amber-400 font-semibold">${r.vNet !== null ? r.vNet.toFixed(2) : '—'}</td>
+          <td class="px-3 py-3 text-right tabular-nums text-emerald-400 font-semibold">${r.aNet !== null ? r.aNet.toFixed(2) : '—'}</td>
+          <td class="px-3 py-3 text-right tabular-nums text-sky-400 font-semibold">${r.fNet !== null ? r.fNet.toFixed(2) : '—'}</td>
+          <td class="px-3 py-3 text-right tabular-nums ${r.pen > 0 ? 'text-rose-400 font-bold' : 'text-slate-500'}">${r.pen > 0 ? '−' + r.pen : '0'}</td>
+          <td class="px-3 py-3 text-right font-extrabold text-white tabular-nums">${r.finalScore > 0 ? r.finalScore.toFixed(2) : '—'}</td>
+          <td class="px-3 py-3 text-center text-xs font-bold text-slate-300">${r.judgedCount}/3</td>
         </tr>
       `).join('');
     }
 
     function renderAdminList() {
       document.getElementById('adminParticipantsList').innerHTML = getPesertaList().map(p => `
-        <div class="px-5 py-3 flex items-center justify-between gap-2 hover:bg-emerald-50/40 transition">
+        <div class="px-5 py-3 flex items-center justify-between gap-2 hover:bg-slate-800/40 transition">
           <div>
-            <div class="text-sm font-bold text-emerald-950">${p.noUrut} – ${p.name}</div>
-            <div class="text-xs text-slate-500">${p.origin || '-'}</div>
+            <div class="text-sm font-bold text-white">${p.noUrut} – ${p.name}</div>
+            <div class="text-xs text-slate-400">${p.origin || '-'}</div>
           </div>
-          <button onclick="deletePeserta('${p.id}')" class="px-2.5 py-1 rounded-lg border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-50">Hapus</button>
+          <button onclick="deletePeserta('${p.id}')" class="px-2.5 py-1 rounded-lg border border-rose-500/40 text-rose-400 text-xs font-semibold hover:bg-rose-500/10">Hapus</button>
         </div>
       `).join('');
     }
@@ -662,7 +716,7 @@
       document.getElementById('newNo').value = '';
       document.getElementById('newName').value = '';
       document.getElementById('newOrigin').value = '';
-      msg.className = 'text-xs text-emerald-800 font-semibold';
+      msg.className = 'text-xs text-emerald-400 font-semibold';
       msg.textContent = `"${name}" berhasil ditambahkan!`;
       msg.classList.remove('hidden');
       renderPesertaSelect();
@@ -705,7 +759,7 @@
       const url = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
       const msg = document.getElementById('firebaseStatusMsg');
       try { localStorage.setItem(DB_OVERRIDE_KEY, url); } catch (e) {}
-      msg.className = 'text-xs text-emerald-800 font-semibold';
+      msg.className = 'text-xs text-emerald-400 font-semibold';
       msg.textContent = url ? 'Menghubungkan ke Firebase...' : 'Kembali ke Mode Lokal.';
       msg.classList.remove('hidden');
       refreshAll(true);
