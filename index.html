@@ -3,93 +3,426 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Penilaian Lomba Hadroh Realtime</title>
+  <title>Festival Hadroh Garut Open 2026, Ponpes Almuawanah</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="./config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=El+Messiri:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    .font-serif-title { font-family: 'Playfair Display', Georgia, serif; }
-    .font-islami { font-family: 'Amiri', Georgia, serif; }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
+    /* Seluruh font bertema Islami & tetap tegas/jelas dibaca */
+    * {
+      font-family: 'El Messiri', 'Amiri', system-ui, -apple-system, sans-serif;
+    }
+    .font-serif-title,
+    .font-islamic-display {
+      font-family: 'Reem Kufi', 'El Messiri', sans-serif;
+    }
+    .font-islami {
+      font-family: 'Amiri', Georgia, serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
 
-    /* Latar gelap navy-charcoal dengan motif wajik geometris ala Islami */
+    /* Latar gelap navy-charcoal dengan nuansa Islami hidup */
     .dark-islamic-bg {
-      background-color: #141c24;
-      background-image:
-        radial-gradient(circle at 18% 12%, rgba(234, 179, 8, 0.08), transparent 40%),
-        radial-gradient(circle at 82% 85%, rgba(16, 185, 129, 0.08), transparent 45%),
-        url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z'/%3E%3Cpath d='M28 14 L42 28 L28 42 L14 28 Z'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: cover, cover, 56px 56px;
+      background-color: #111820;
+      background-image: linear-gradient(160deg, #0e151c 0%, #141e27 52%, #0f1a1b 100%);
+    }
+
+    /* Layer animasi latar belakang (halus & tidak mengganggu input) */
+    .bg-animated-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-geometric-drift {
+      position: absolute;
+      inset: -64px;
+      background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.075' stroke-width='0.9'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z'/%3E%3Ccircle cx='32' cy='32' r='3.2'/%3E%3Cpath d='M0 0 L12 12 M64 0 L52 12 M0 64 L12 52 M64 64 L52 52' stroke-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 64px 64px;
+      animation: latticeDrift 48s linear infinite;
+    }
+
+    @keyframes latticeDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(64px, 64px, 0); }
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      will-change: transform, opacity;
+    }
+    .orb-gold {
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(234, 179, 8, 0.22), transparent 68%);
+      animation: floatOrb1 16s ease-in-out infinite;
+    }
+    .orb-emerald {
+      width: 460px;
+      height: 460px;
+      bottom: -140px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.20), transparent 68%);
+      animation: floatOrb2 20s ease-in-out infinite;
+    }
+    .orb-sky {
+      width: 340px;
+      height: 340px;
+      top: 42%;
+      left: 55%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.10), transparent 70%);
+      animation: floatOrb3 24s ease-in-out infinite;
+    }
+
+    @keyframes floatOrb1 {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+      50% { transform: translate(55px, 40px) scale(1.12); opacity: 1; }
+    }
+    @keyframes floatOrb2 {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+      50% { transform: translate(-60px, -45px) scale(1.15); opacity: 0.95; }
+    }
+    @keyframes floatOrb3 {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.5; }
+      50% { transform: translate(-38%, -58%) scale(1.15); opacity: 0.85; }
+    }
+
+    /* Partikel cahaya emas lembut naik perlahan */
+    .dust-particle {
+      position: absolute;
+      bottom: -12px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.85), rgba(251, 191, 36, 0));
+      animation: dustRise linear infinite;
+    }
+    @keyframes dustRise {
+      0% { transform: translateY(0) translateX(0) scale(0.7); opacity: 0; }
+      18% { opacity: 0.65; }
+      82% { opacity: 0.35; }
+      100% { transform: translateY(-108vh) translateX(26px) scale(1.15); opacity: 0; }
+    }
+
+    /* Watermark vektor Darbuka melayang lembut */
+    .floating-darbuka {
+      position: absolute;
+      color: rgba(212, 175, 55, 0.08);
+      pointer-events: none;
+      filter: drop-shadow(0 0 18px rgba(234, 179, 8, 0.08));
+    }
+    .darbuka-left {
+      width: 240px;
+      height: 360px;
+      left: -34px;
+      bottom: 2%;
+      transform-origin: center bottom;
+      animation: darbukaSwayLeft 14s ease-in-out infinite;
+    }
+    .darbuka-right {
+      width: 210px;
+      height: 315px;
+      right: -28px;
+      top: 10%;
+      transform-origin: center center;
+      animation: darbukaSwayRight 17s ease-in-out infinite;
+    }
+    @keyframes darbukaSwayLeft {
+      0%, 100% { transform: rotate(-11deg) translateY(0); }
+      50% { transform: rotate(-6deg) translateY(-14px); }
+    }
+    @keyframes darbukaSwayRight {
+      0%, 100% { transform: rotate(12deg) translateY(0); }
+      50% { transform: rotate(7deg) translateY(16px); }
     }
 
     .card-dark {
-      background: rgba(24, 34, 44, 0.88);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      backdrop-filter: blur(8px);
+      background: rgba(22, 31, 41, 0.86);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      backdrop-filter: blur(10px);
     }
 
     .input-dark {
-      background: rgba(15, 22, 29, 0.9);
-      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      background: rgba(13, 20, 27, 0.92);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
       color: #f8fafc;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
     }
     .input-dark:focus {
       border-color: #eab308;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.16);
       outline: none;
     }
 
     .btn-gold {
       background: linear-gradient(135deg, #ca8a04 0%, #eab308 100%);
       color: #0f172a;
-      font-weight: 800;
+      font-weight: 700;
     }
     .btn-gold:hover {
       filter: brightness(1.08);
     }
 
-    /* Warna segment lingkaran podium sesuai gambar */
+    /* Warna segment lingkaran podium */
     :root {
       --c-vokal: #f59e0b;     /* Kuning/Emas */
       --c-aransemen: #10b981; /* Hijau Emerald */
       --c-performa: #38bdf8;  /* Biru Cerah */
     }
 
+    /* === ANIMASI SAAT NILAI DIINPUT & BERUBAH === */
+    .criterion-row {
+      border-radius: 0.75rem;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+      transition: background-color 0.3s ease;
+    }
+    .criterion-pulse {
+      animation: criterionGlow 0.65s ease-out;
+    }
+    @keyframes criterionGlow {
+      0% { background-color: rgba(234, 179, 8, 0.22); }
+      100% { background-color: transparent; }
+    }
+
+    .score-pop-box {
+      animation: boxPulseGold 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes boxPulseGold {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.55); border-color: #facc15; }
+      40% { transform: scale(1.06); box-shadow: 0 0 22px 4px rgba(234, 179, 8, 0.32); border-color: #fde047; }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+    }
+
+    .score-pop-num {
+      display: inline-block;
+      animation: numPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes numPop {
+      0% { transform: scale(0.86); color: #fef08a; }
+      45% { transform: scale(1.22); color: #facc15; text-shadow: 0 0 12px rgba(250, 204, 21, 0.6); }
+      100% { transform: scale(1); }
+    }
+
+    .save-btn-success {
+      animation: btnSuccessFlash 0.8s ease-out;
+    }
+    @keyframes btnSuccessFlash {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); transform: scale(0.98); }
+      40% { box-shadow: 0 0 24px 6px rgba(16, 185, 129, 0.35); transform: scale(1.015); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); transform: scale(1); }
+    }
+
+    .msg-slide-in {
+      animation: slideFadeIn 0.35s ease-out;
+    }
+    @keyframes slideFadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animasi baris & sel tabel saat ada perubahan nilai */
+    .row-score-updated {
+      animation: rowSweep 1.8s ease-out;
+    }
+    @keyframes rowSweep {
+      0% { background-color: rgba(234, 179, 8, 0.28); }
+      35% { background-color: rgba(16, 185, 129, 0.20); }
+      100% { background-color: transparent; }
+    }
+
+    .cell-score-bump {
+      animation: cellBump 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cellBump {
+      0% { transform: scale(1); filter: brightness(1); }
+      25% { transform: scale(1.18); filter: brightness(1.45); text-shadow: 0 0 10px rgba(251, 191, 36, 0.7); }
+      100% { transform: scale(1); filter: brightness(1); text-shadow: none; }
+    }
+
+    /* Animasi lingkaran podium saat skor finalis berubah */
+    .ring-card-updated {
+      animation: ringHalo 1.6s ease-out;
+    }
+    @keyframes ringHalo {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75); }
+      35% { transform: scale(1.06); box-shadow: 0 0 36px 10px rgba(251, 191, 36, 0.45); }
+      100% { transform: scale(1); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+    }
+
+    .rank-arrow-pop {
+      animation: arrowBounce 1s ease-out;
+    }
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateY(0); }
+      35% { transform: translateY(-4px); }
+      65% { transform: translateY(2px); }
+    }
+
+    .toast-enter {
+      animation: toastIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-geometric-drift, .bg-orb, .dust-particle, .floating-darbuka,
+      .criterion-pulse, .score-pop-box, .score-pop-num, .save-btn-success,
+      .row-score-updated, .cell-score-bump, .ring-card-updated, .rank-arrow-pop {
+        animation: none !important;
+      }
+    }
+
+    /* Area cetak khusus rincian per grup */
+    #printSheetArea {
+      display: none;
+    }
+
     @media print {
-      .no-print { display: none !important; }
-      body { background: #fff !important; color: #000 !important; }
+      @page { size: A4 portrait; margin: 12mm; }
+      .no-print,
+      .bg-animated-layer,
+      .toast-container {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card-dark {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #111827 !important;
+        backdrop-filter: none !important;
+      }
+      /* Mode cetak rincian per grup */
+      body.print-mode-detail #appShell,
+      body.print-mode-detail #loginView,
+      body.print-mode-detail #detailModal {
+        display: none !important;
+      }
+      body.print-mode-detail #printSheetArea {
+        display: block !important;
+      }
+      /* Mode cetak rekap Perolehan Nilai */
+      body:not(.print-mode-detail) #printSheetArea,
+      body:not(.print-mode-detail) #detailModal {
+        display: none !important;
+      }
+      body:not(.print-mode-detail) #view-klasemen,
+      body:not(.print-mode-detail) #view-klasemen * {
+        color: #111827 !important;
+      }
+      body:not(.print-mode-detail) #view-klasemen thead {
+        background: #f1f5f9 !important;
+      }
+      body:not(.print-mode-detail) .podium-inner {
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+      }
+      .print-page {
+        page-break-after: always;
+        break-after: page;
+      }
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
     }
   </style>
 </head>
-<body class="dark-islamic-bg text-slate-100 min-h-screen">
-  <!-- LOGIN GATE -->
-  <div id="loginView" class="fixed inset-0 z-50 dark-islamic-bg flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-md card-dark rounded-3xl shadow-2xl p-6 sm:p-8 space-y-5 relative overflow-hidden">
-      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500/20 via-amber-400 to-amber-500/20"></div>
+<body class="dark-islamic-bg text-slate-100 min-h-screen relative">
+  <!-- DEFINISI SIMBOL VEKTOR DARBUKA (digunakan ulang di background, header, login & lembar cetak) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="icon-darbuka" viewBox="0 0 120 180">
+        <!-- Ring & membran atas darbuka -->
+        <ellipse cx="60" cy="24" rx="44" ry="12" fill="none" stroke="currentColor" stroke-width="3.2"/>
+        <ellipse cx="60" cy="24" rx="37" ry="8.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.7"/>
+        <!-- Baut/tuning lugs sekeliling rim -->
+        <path d="M22 28 v8 M34 33 v8 M47 36 v8 M60 37 v8 M73 36 v8 M86 33 v8 M98 28 v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Bodi goblet atas, leher ramping, dan kaki bawah -->
+        <path d="M16 24 C16 68, 30 88, 43 96 L43 114 C33 130, 27 148, 26 160 C26 168, 41 174, 60 174 C79 174, 94 168, 94 160 C94 148, 87 130, 77 114 L77 96 C90 88, 104 68, 104 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Garis sabuk ornamental -->
+        <path d="M17 38 C32 48, 88 48, 103 38" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M31 79 C43 85, 77 85, 89 79" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M43 96 C50 100, 70 100, 77 96" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M43 114 C50 118, 70 118, 77 114" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M26 158 C38 166, 82 166, 94 158" fill="none" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.8"/>
+        <!-- Motif wajik Islami pada badan & pinggang darbuka -->
+        <path d="M30 56 L40 48 L50 56 L40 64 Z M50 56 L60 48 L70 56 L60 64 Z M70 56 L80 48 L90 56 L80 64 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.85"/>
+        <path d="M46 105 L53 100 L60 105 L53 110 Z M60 105 L67 100 L74 105 L67 110 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.9"/>
+        <!-- Motif segitiga pada corong bawah -->
+        <path d="M31 147 L38 134 L45 148 L52 133 L60 149 L68 133 L75 148 L82 134 L89 147" fill="none" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.8" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
 
-      <div class="text-center space-y-1.5">
-        <div class="font-islami text-2xl text-amber-400/95 tracking-wide font-bold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-        <h1 class="font-serif-title text-2xl sm:text-3xl font-extrabold text-white tracking-tight" id="loginEventTitle">Lomba Hadroh</h1>
-        <p class="text-xs text-slate-400">Sistem Penilaian Realtime • Skala <strong class="text-amber-400">50–100</strong> tiap poin</p>
+  <!-- BACKGROUND HIDUP: MOTIF GEOMETRIS, ORB CAHAYA, PARTIKEL EMAS, & VEKTOR DARBUKA -->
+  <div class="bg-animated-layer no-print" aria-hidden="true">
+    <div class="bg-geometric-drift"></div>
+    <div class="bg-orb orb-gold"></div>
+    <div class="bg-orb orb-emerald"></div>
+    <div class="bg-orb orb-sky"></div>
+    <svg class="floating-darbuka darbuka-left"><use href="#icon-darbuka"></use></svg>
+    <svg class="floating-darbuka darbuka-right"><use href="#icon-darbuka"></use></svg>
+    <!-- Partikel cahaya emas lembut -->
+    <span class="dust-particle" style="left:8%; width:5px; height:5px; animation-duration:18s; animation-delay:0s;"></span>
+    <span class="dust-particle" style="left:21%; width:4px; height:4px; animation-duration:23s; animation-delay:4s;"></span>
+    <span class="dust-particle" style="left:36%; width:6px; height:6px; animation-duration:20s; animation-delay:2s;"></span>
+    <span class="dust-particle" style="left:52%; width:4px; height:4px; animation-duration:26s; animation-delay:7s;"></span>
+    <span class="dust-particle" style="left:68%; width:5px; height:5px; animation-duration:19s; animation-delay:1s;"></span>
+    <span class="dust-particle" style="left:82%; width:4px; height:4px; animation-duration:24s; animation-delay:5s;"></span>
+    <span class="dust-particle" style="left:91%; width:6px; height:6px; animation-duration:22s; animation-delay:9s;"></span>
+  </div>
+
+  <!-- NOTIFIKASI TOAST PERUBAHAN NILAI REALTIME -->
+  <div id="toastContainer" class="toast-container fixed bottom-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none no-print max-w-xs w-full px-3 sm:px-0"></div>
+
+  <!-- LOGIN GATE -->
+  <div id="loginView" class="fixed inset-0 z-50 bg-[#0e151c]/55 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="w-full max-w-md card-dark rounded-3xl shadow-2xl p-6 sm:p-8 space-y-5 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500/20 via-amber-400 to-emerald-400/50"></div>
+
+      <div class="text-center space-y-2">
+        <div class="flex items-center justify-center gap-3 text-amber-400">
+          <svg class="w-7 h-10 opacity-90"><use href="#icon-darbuka"></use></svg>
+          <div class="font-islami text-2xl sm:text-3xl tracking-wide font-bold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <svg class="w-7 h-10 opacity-90 -scale-x-100"><use href="#icon-darbuka"></use></svg>
+        </div>
+        <h1 class="font-serif-title text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug" id="loginEventTitle">
+          Festival Hadroh Garut Open 2026, Ponpes Almuawanah
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-300">Sistem Penilaian Realtime • Skala <strong class="text-amber-400">50–100</strong> tiap poin</p>
       </div>
 
       <div id="loginModeBanner" class="text-xs rounded-xl px-3.5 py-2.5 font-medium"></div>
 
       <div class="space-y-3.5">
         <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1.5">Pilih Akses</label>
+          <label class="block text-xs font-bold text-slate-200 mb-1.5">Pilih Akses</label>
           <select id="loginRole" class="w-full input-dark rounded-xl px-3.5 py-2.5 font-semibold text-sm">
             <option value="vokal">Juri 1 — Bidang Vokal</option>
-            <option value="aransemen">Juri 2 — Bidang Aransemen & Musik</option>
-            <option value="performa">Juri 3 — Bidang Performa & Adab</option>
-            <option value="admin">Admin / Panitia (Rekap & Peserta)</option>
+            <option value="aransemen">Juri 2 — Bidang Aransemen &amp; Musik</option>
+            <option value="performa">Juri 3 — Bidang Performa &amp; Adab</option>
+            <option value="admin">Admin / Panitia (Rekap &amp; Peserta)</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1.5">PIN Akses</label>
-          <input id="loginPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full input-dark rounded-xl px-3 py-2.5 text-center text-xl font-extrabold tracking-[0.35em]" />
+          <label class="block text-xs font-bold text-slate-200 mb-1.5">PIN Akses</label>
+          <input id="loginPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full input-dark rounded-xl px-3 py-2.5 text-center text-xl font-bold tracking-[0.35em]" />
         </div>
         <p id="loginError" class="text-xs text-rose-400 font-semibold hidden text-center"></p>
         <button id="loginBtn" onclick="doLogin()" class="w-full py-3 rounded-xl btn-gold text-sm transition cursor-pointer">
@@ -98,7 +431,7 @@
       </div>
 
       <div class="pt-2 border-t border-slate-700/60">
-        <p class="text-[11px] text-slate-400 text-center">
+        <p class="text-xs text-slate-400 text-center">
           PIN bawaan: Vokal <b class="text-amber-400">1111</b> • Aransemen <b class="text-emerald-400">2222</b> • Performa <b class="text-sky-400">3333</b> • Admin <b class="text-white">0000</b>
         </p>
       </div>
@@ -106,21 +439,25 @@
   </div>
 
   <!-- APP SHELL -->
-  <div id="appShell" class="hidden">
-    <header class="bg-[#0f161e]/90 backdrop-blur-md border-b border-amber-500/20 sticky top-0 z-30 no-print">
-      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/35 text-amber-300 text-[10px] font-bold flex items-center gap-1.5 shrink-0">
+  <div id="appShell" class="hidden relative z-10">
+    <header class="bg-[#0f161e]/85 backdrop-blur-md border-b border-amber-500/20 sticky top-0 z-30 no-print">
+      <div class="max-w-6xl mx-auto px-4 min-h-16 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-6 h-9 text-amber-400 shrink-0 hidden sm:block"><use href="#icon-darbuka"></use></svg>
+          <span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/35 text-amber-300 text-[11px] font-bold flex items-center gap-1.5 shrink-0">
             <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="hidden sm:inline" id="syncStatus">Memuat...</span>
+            <span class="hidden md:inline" id="syncStatus">Memuat...</span>
           </span>
-          <div class="font-serif-title font-bold text-base sm:text-lg truncate text-white" id="headerTitle">Lomba Hadroh</div>
+          <div class="min-w-0">
+            <div class="font-serif-title font-bold text-sm sm:text-base truncate text-white leading-tight" id="headerTitle">Festival Hadroh Garut Open 2026, Ponpes Almuawanah</div>
+            <div class="text-[11px] text-amber-300/80 truncate hidden sm:block">Festival Hadroh Garut Open 2026, Ponpes Almuawanah</div>
+          </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="switchTab('input')" id="tabBtn-input" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Input</button>
-          <button onclick="switchTab('klasemen')" id="tabBtn-klasemen" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Klasemen</button>
-          <button onclick="switchTab('admin')" id="tabBtn-admin" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold transition">Admin</button>
-          <button onclick="logout()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 transition">Keluar</button>
+          <button onclick="switchTab('input')" id="tabBtn-input" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Input</button>
+          <button onclick="switchTab('klasemen')" id="tabBtn-klasemen" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Perolehan Nilai</button>
+          <button onclick="switchTab('admin')" id="tabBtn-admin" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Admin</button>
+          <button onclick="logout()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 transition cursor-pointer">Keluar</button>
         </div>
       </div>
     </header>
@@ -131,65 +468,72 @@
         <div class="card-dark rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3.5">
           <div class="sm:col-span-8">
             <label class="block text-xs font-bold text-amber-400 uppercase tracking-wide mb-1.5">Pilih Grup Peserta</label>
-            <select id="pesertaSelect" onchange="loadSelectedScore()" class="w-full input-dark rounded-xl px-3.5 py-2.5 font-bold text-sm"></select>
+            <select id="pesertaSelect" onchange="loadSelectedScore()" class="w-full input-dark rounded-xl px-3.5 py-2.5 font-bold text-sm sm:text-base"></select>
           </div>
           <div id="adminJudgeSwitch" class="sm:col-span-4 hidden">
             <label class="block text-xs font-bold text-amber-400 uppercase tracking-wide mb-1.5">Bidang Juri (Admin)</label>
             <select id="judgeSelect" onchange="renderCriteria(); loadSelectedScore();" class="w-full input-dark rounded-xl px-3.5 py-2.5 text-sm font-semibold">
               <option value="vokal">Juri Vokal</option>
-              <option value="aransemen">Juri Aransemen & Musik</option>
-              <option value="performa">Juri Performa & Adab</option>
+              <option value="aransemen">Juri Aransemen &amp; Musik</option>
+              <option value="performa">Juri Performa &amp; Adab</option>
             </select>
           </div>
         </div>
 
         <div class="card-dark rounded-2xl p-5 sm:p-6 relative overflow-hidden">
-          <div class="flex items-center justify-between border-b border-slate-700/60 pb-3.5 mb-2">
+          <svg class="absolute -right-6 -bottom-10 w-36 h-52 text-amber-400/5 pointer-events-none"><use href="#icon-darbuka"></use></svg>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/60 pb-3.5 mb-2 relative">
             <div>
-              <h2 id="formJudgeTitle" class="font-serif-title font-bold text-xl text-white"></h2>
-              <p class="text-xs text-slate-400">Masukkan angka <b class="text-amber-400">50–100</b> untuk semua 5 poin.</p>
+              <h2 id="formJudgeTitle" class="font-serif-title font-bold text-xl sm:text-2xl text-white"></h2>
+              <p class="text-xs sm:text-sm text-slate-300">Masukkan angka <b class="text-amber-400">50–100</b> untuk semua 5 poin.</p>
             </div>
-            <div class="text-right bg-[#0f161e] px-4 py-2 rounded-xl border border-amber-400/35">
-              <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Nilai Akhir Juri</div>
-              <div id="previewNet" class="text-2xl font-extrabold text-amber-400 tabular-nums">—</div>
+            <div id="previewNetBox" class="text-right bg-[#0f161e] px-4 py-2 rounded-xl border border-amber-400/35 transition">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Nilai Akhir Juri</div>
+              <div id="previewNet" class="text-2xl sm:text-3xl font-bold text-amber-400 tabular-nums">—</div>
             </div>
           </div>
 
-          <div id="criteriaContainer" class="divide-y divide-slate-700/50"></div>
+          <div id="criteriaContainer" class="divide-y divide-slate-700/50 relative"></div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 pt-4 mt-3 border-t border-slate-700/60">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 pt-4 mt-3 border-t border-slate-700/60 relative">
             <div class="sm:col-span-4">
-              <label class="block text-xs font-bold text-slate-300 mb-1.5">Pengurangan Poin (Penalti)</label>
-              <input id="penaltyInput" type="number" min="0" max="50" value="0" oninput="updatePreview()" class="w-full input-dark rounded-xl px-3.5 py-2 text-sm font-bold tabular-nums" />
+              <label class="block text-xs font-bold text-slate-200 mb-1.5">Pengurangan Poin (Penalti)</label>
+              <input id="penaltyInput" type="number" min="0" max="50" value="0" oninput="onScoreFieldInput(this)" class="w-full input-dark rounded-xl px-3.5 py-2 text-sm font-bold tabular-nums" />
             </div>
             <div class="sm:col-span-8">
-              <label class="block text-xs font-bold text-slate-300 mb-1.5">Catatan Juri (Opsional)</label>
+              <label class="block text-xs font-bold text-slate-200 mb-1.5">Catatan Juri (Opsional)</label>
               <input id="noteInput" type="text" placeholder="Catatan singkat untuk grup ini..." class="w-full input-dark rounded-xl px-3.5 py-2 text-sm" />
             </div>
           </div>
 
-          <button id="saveScoreBtn" onclick="submitScore()" class="mt-5 w-full py-3.5 rounded-xl btn-gold text-sm transition cursor-pointer">
+          <button id="saveScoreBtn" onclick="submitScore()" class="mt-5 w-full py-3.5 rounded-xl btn-gold text-sm sm:text-base transition cursor-pointer relative">
             Simpan Nilai Realtime
           </button>
-          <p id="saveMsg" class="text-xs text-center mt-2.5 hidden"></p>
+          <p id="saveMsg" class="text-xs sm:text-sm text-center mt-2.5 hidden relative"></p>
         </div>
       </section>
 
-      <!-- KLASEMEN VIEW -->
+      <!-- PEROLEHAN NILAI VIEW -->
       <section id="view-klasemen" class="hidden space-y-6">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[11px] font-bold mb-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-              Klasemen Resmi Realtime
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-bold mb-2">
+              <svg class="w-4 h-5"><use href="#icon-darbuka"></use></svg>
+              <span>Perolehan Nilai Resmi</span>
             </div>
-            <h2 class="font-serif-title text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Lomba Hadroh</h2>
+            <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+              Perolehan Nilai
+            </h2>
+            <p class="text-xs sm:text-sm text-amber-300/90 font-semibold mt-0.5">
+              Festival Hadroh Garut Open 2026, Ponpes Almuawanah
+            </p>
             <p class="text-xs text-slate-400 mt-1">Tie-breaker otomatis jika nilai seri: Vokal → Aransemen → Performa</p>
           </div>
-          <div class="flex items-center gap-2 no-print">
+          <div class="flex flex-wrap items-center gap-2 no-print">
             <span id="modeBadge" class="px-3 py-1.5 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30 text-xs font-bold"></span>
-            <button onclick="exportCsv()" class="px-3.5 py-1.5 rounded-xl btn-gold text-xs">Export CSV</button>
-            <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl border border-slate-600 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Cetak</button>
+            <button onclick="exportCsv()" class="px-3.5 py-1.5 rounded-xl btn-gold text-xs cursor-pointer">Export CSV</button>
+            <button onclick="printLeaderboard()" class="px-3.5 py-1.5 rounded-xl border border-slate-600 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">Cetak Rekap</button>
+            <button onclick="printAllGroupSheets()" class="px-3.5 py-1.5 rounded-xl border border-emerald-500/45 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 text-xs font-bold cursor-pointer">Cetak Semua Grup</button>
           </div>
         </div>
 
@@ -197,7 +541,7 @@
         <div class="py-4">
           <div id="podiumGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end"></div>
           <!-- Legenda Warna -->
-          <div class="flex flex-wrap items-center justify-center gap-6 mt-8 pt-4 border-t border-slate-700/60 text-xs font-semibold text-slate-300">
+          <div class="flex flex-wrap items-center justify-center gap-6 mt-8 pt-4 border-t border-slate-700/60 text-xs sm:text-sm font-semibold text-slate-200">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
               <span>Vokal</span>
@@ -213,12 +557,12 @@
           </div>
         </div>
 
-        <!-- TABEL KLASEMEN -->
+        <!-- TABEL PEROLEHAN NILAI -->
         <div class="card-dark rounded-2xl overflow-x-auto">
           <table class="w-full text-sm text-left">
-            <thead class="bg-[#0f161e] text-amber-300/90 text-xs uppercase border-b border-slate-700/70">
+            <thead class="bg-[#0f161e] text-amber-300/95 text-xs uppercase border-b border-slate-700/70">
               <tr>
-                <th class="px-3 py-3.5 text-center w-14">Rank</th>
+                <th class="px-3 py-3.5 text-center w-16">Rank</th>
                 <th class="px-3 py-3.5">Peserta</th>
                 <th class="px-3 py-3.5 text-right">Vokal</th>
                 <th class="px-3 py-3.5 text-right">Aransemen</th>
@@ -226,6 +570,7 @@
                 <th class="px-3 py-3.5 text-right">Penalti</th>
                 <th class="px-3 py-3.5 text-right">Skor Akhir</th>
                 <th class="px-3 py-3.5 text-center">Juri</th>
+                <th class="px-3 py-3.5 text-center no-print">Rincian / Cetak</th>
               </tr>
             </thead>
             <tbody id="leaderboardBody" class="divide-y divide-slate-700/50"></tbody>
@@ -236,17 +581,17 @@
       <!-- ADMIN VIEW -->
       <section id="view-admin" class="hidden space-y-4">
         <div class="card-dark rounded-2xl p-5 space-y-3">
-          <h2 class="font-serif-title font-bold text-lg text-white">Koneksi Firebase Realtime</h2>
-          <p class="text-xs text-slate-400">Tempel URL Firebase Realtime Database untuk sinkronisasi online antar HP. Untuk permanen di semua perangkat, isi juga di file <code class="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded font-semibold">config.js</code> pada GitHub.</p>
+          <h2 class="font-serif-title font-bold text-lg sm:text-xl text-white">Koneksi Firebase Realtime</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Tempel URL Firebase Realtime Database untuk sinkronisasi online antar HP. Untuk permanen di semua perangkat, isi juga di file <code class="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded font-semibold">config.js</code> pada GitHub.</p>
           <div class="flex flex-col sm:flex-row gap-2">
             <input id="firebaseUrlInput" type="url" placeholder="https://nama-project-default-rtdb.firebasedatabase.app" class="flex-1 input-dark rounded-xl px-3.5 py-2 text-sm" />
-            <button onclick="saveFirebaseUrl()" class="px-5 py-2 rounded-xl btn-gold text-xs shrink-0">Hubungkan</button>
+            <button onclick="saveFirebaseUrl()" class="px-5 py-2 rounded-xl btn-gold text-xs shrink-0 cursor-pointer">Hubungkan</button>
           </div>
           <p id="firebaseStatusMsg" class="text-xs hidden"></p>
         </div>
 
         <div class="card-dark rounded-2xl p-5 space-y-3">
-          <h2 class="font-serif-title font-bold text-lg text-white">Mode Perhitungan Total</h2>
+          <h2 class="font-serif-title font-bold text-lg sm:text-xl text-white">Mode Perhitungan Total</h2>
           <select id="adminModeSelect" onchange="changeMode()" class="w-full sm:w-auto input-dark rounded-xl px-3.5 py-2 text-sm font-semibold">
             <option value="equal">Setara (Jumlah 3 Juri, Maks. 300)</option>
             <option value="weighted">Berbobot (Vokal 40% • Aransemen 35% • Performa 25%)</option>
@@ -254,13 +599,13 @@
         </div>
 
         <div class="card-dark rounded-2xl p-5 space-y-3">
-          <h2 class="font-serif-title font-bold text-lg text-white">Tambah Grup Peserta</h2>
+          <h2 class="font-serif-title font-bold text-lg sm:text-xl text-white">Tambah Grup Peserta</h2>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <input id="newNo" type="text" placeholder="No. Urut (mis. 04)" class="input-dark rounded-xl px-3.5 py-2 text-sm" />
             <input id="newName" type="text" placeholder="Nama Grup Hadroh" class="input-dark rounded-xl px-3.5 py-2 text-sm" />
             <input id="newOrigin" type="text" placeholder="Asal / Kontingen" class="input-dark rounded-xl px-3.5 py-2 text-sm" />
           </div>
-          <button onclick="addPeserta()" class="px-5 py-2.5 rounded-xl btn-gold text-sm">Tambah Peserta</button>
+          <button onclick="addPeserta()" class="px-5 py-2.5 rounded-xl btn-gold text-sm cursor-pointer">Tambah Peserta</button>
           <p id="adminMsg" class="text-xs hidden"></p>
         </div>
 
@@ -272,19 +617,45 @@
     </main>
   </div>
 
+  <!-- MODAL PRATINJAU RINCIAN POIN PER GRUP -->
+  <div id="detailModal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto no-print">
+    <div class="w-full max-w-4xl card-dark rounded-3xl shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 sm:px-6 py-4 bg-[#0f161e] border-b border-amber-500/25 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-6 h-8 text-amber-400 shrink-0"><use href="#icon-darbuka"></use></svg>
+          <div class="min-w-0">
+            <h3 id="detailModalTitle" class="font-serif-title text-lg sm:text-xl font-bold text-white truncate">Rincian Nilai Grup</h3>
+            <p id="detailModalSubtitle" class="text-xs text-amber-300/85 truncate"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="detailPrintBtn" class="px-3.5 py-1.5 rounded-xl btn-gold text-xs cursor-pointer">Cetak Lembar Grup Ini</button>
+          <button onclick="closeDetailModal()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold cursor-pointer">Tutup</button>
+        </div>
+      </div>
+      <div id="detailModalBody" class="p-5 sm:p-6 max-h-[78vh] overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- AREA SIAP CETAK (A4 HITAM-PUTIH RAPI) UNTUK MASING-MASING GRUP -->
+  <div id="printSheetArea" class="bg-white text-slate-900"></div>
+
   <script>
+    const EVENT_TITLE = 'Festival Hadroh Garut Open 2026, Ponpes Almuawanah';
     const LOCAL_KEY = 'hadroh_gh_realtime_v1';
     const DB_OVERRIDE_KEY = 'hadroh_firebase_url_override';
 
     const CFG = window.HADROH_CONFIG || {
       FIREBASE_DB_URL: '',
-      EVENT_NAME: 'Lomba Hadroh 2026',
+      EVENT_NAME: EVENT_TITLE,
       DEFAULT_PINS: { vokal: '1111', aransemen: '2222', performa: '3333', admin: '0000' }
     };
 
     const RUBRIC = {
       vokal: {
         name: 'Juri Bidang Vokal',
+        short: 'Vokal',
+        weightShare: 0.40,
         items: [
           ['c1', 'Kefasihan & Tajwid (Makharijul Huruf)', 25],
           ['c2', 'Kualitas Suara Vokalis Utama', 20],
@@ -295,6 +666,8 @@
       },
       aransemen: {
         name: 'Juri Bidang Aransemen & Musik',
+        short: 'Aransemen',
+        weightShare: 0.35,
         items: [
           ['c1', 'Teknik Pukulan & Kebersihan Alat', 25],
           ['c2', 'Tempo & Stabilitas Irama', 20],
@@ -305,6 +678,8 @@
       },
       performa: {
         name: 'Juri Bidang Performa & Adab',
+        short: 'Performa',
+        weightShare: 0.25,
         items: [
           ['c1', 'Adab & Etika Panggung', 25],
           ['c2', 'Kostum & Kerapian', 20],
@@ -353,8 +728,63 @@
     let session = { role: null, pin: null };
     let pollTimer = null;
 
+    // Pelacak state untuk animasi saat nilai berubah
+    let lastPreviewNet = null;
+    let prevRankedState = {};
+    let hasInitialLeaderboardRender = false;
+    let currentDetailGroupId = null;
+
     function activeJudgeKey() {
       return session.role === 'admin' ? document.getElementById('judgeSelect').value : session.role;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtShort(val) {
+      if (val === null || val === undefined || isNaN(val)) return '—';
+      return Number(val).toFixed(1).replace(/\.0$/, '');
+    }
+
+    function fmtScore(val) {
+      if (val === null || val === undefined || isNaN(val)) return '—';
+      return Number(val).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+    }
+
+    function fmtFixed(val) {
+      if (val === null || val === undefined || isNaN(val)) return '—';
+      return Number(val).toFixed(2);
+    }
+
+    function retriggerClass(el, className) {
+      if (!el) return;
+      el.classList.remove(className);
+      void el.offsetWidth;
+      el.classList.add(className);
+    }
+
+    function showToast(text, tone = 'gold') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toneCls = tone === 'emerald'
+        ? 'border-emerald-400/50 bg-[#0d1c19]/95 text-emerald-200'
+        : 'border-amber-400/50 bg-[#181d25]/95 text-amber-200';
+      const el = document.createElement('div');
+      el.className = `toast-enter rounded-xl border px-3.5 py-2.5 shadow-xl text-xs font-semibold flex items-center gap-2.5 backdrop-blur-md ${toneCls}`;
+      el.innerHTML = `<svg class="w-4 h-6 shrink-0 opacity-90"><use href="#icon-darbuka"></use></svg><span class="leading-snug">${escapeHtml(text)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 320);
+      }, 3600);
     }
 
     function loadLocal() {
@@ -413,11 +843,15 @@
       document.getElementById('modeBadge').textContent = db.mode === 'weighted' ? 'Berbobot (40/35/25%)' : 'Setara (Maks. 300)';
       document.getElementById('adminModeSelect').value = db.mode;
       if (reloadForm) loadSelectedScore();
+      if (currentDetailGroupId) {
+        if (db.participants[currentDetailGroupId]) renderDetailModalBody(currentDetailGroupId);
+        else closeDetailModal();
+      }
     }
 
     function updateLoginBanner() {
       const b = document.getElementById('loginModeBanner');
-      document.getElementById('loginEventTitle').textContent = CFG.EVENT_NAME || 'Lomba Hadroh';
+      document.getElementById('loginEventTitle').textContent = EVENT_TITLE;
       if (getFirebaseUrl()) {
         b.className = 'text-xs rounded-xl px-3.5 py-2.5 font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/30';
         b.textContent = 'Terhubung ke Firebase Realtime Database (sinkron antar HP aktif).';
@@ -439,6 +873,9 @@
       }
       err.classList.add('hidden');
       session = { role, pin };
+      prevRankedState = {};
+      hasInitialLeaderboardRender = false;
+      lastPreviewNet = null;
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       document.getElementById('tabBtn-admin').classList.toggle('hidden', role !== 'admin');
@@ -454,7 +891,10 @@
 
     function logout() {
       clearInterval(pollTimer);
+      closeDetailModal();
       session = { role: null, pin: null };
+      prevRankedState = {};
+      hasInitialLeaderboardRender = false;
       document.getElementById('loginPin').value = '';
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
@@ -468,8 +908,8 @@
         if (!btn) return;
         const hidden = (t === 'admin' && session.role !== 'admin') ? ' hidden' : '';
         btn.className = (t === name
-          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow-sm'
-          : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800') + hidden;
+          ? 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow-sm cursor-pointer'
+          : 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-200 hover:bg-slate-800 cursor-pointer') + hidden;
       });
     }
 
@@ -478,16 +918,22 @@
       const r = RUBRIC[jk];
       document.getElementById('formJudgeTitle').textContent = r.name;
       document.getElementById('criteriaContainer').innerHTML = r.items.map(([key, title, pct], idx) => `
-        <div class="py-3.5 flex items-center justify-between gap-3">
+        <div class="criterion-row py-3.5 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <div class="text-sm font-bold text-slate-100">${idx + 1}. ${title}</div>
-            <div class="text-[11px] text-amber-400/85 font-medium">Bobot ${pct}% • Rentang 50–100</div>
+            <div class="text-sm sm:text-base font-bold text-slate-100 leading-snug">${idx + 1}. ${title}</div>
+            <div class="text-xs text-amber-400/90 font-medium">Bobot ${pct}% • Rentang 50–100</div>
           </div>
-          <input id="inp-${key}" type="number" min="50" max="100" step="1" placeholder="50-100" oninput="updatePreview()"
-            class="w-20 shrink-0 text-center text-base font-extrabold tabular-nums input-dark rounded-xl px-2 py-1.5" />
+          <input id="inp-${key}" type="number" min="50" max="100" step="1" placeholder="50-100" oninput="onScoreFieldInput(this)"
+            class="w-20 shrink-0 text-center text-base font-bold tabular-nums input-dark rounded-xl px-2 py-1.5" />
         </div>
       `).join('');
-      updatePreview();
+      updatePreview(true);
+    }
+
+    function onScoreFieldInput(el) {
+      const row = el.closest('.criterion-row');
+      if (row) retriggerClass(row, 'criterion-pulse');
+      updatePreview(false);
     }
 
     function calcNet(jk, vals, pen) {
@@ -501,12 +947,19 @@
       return Math.max(0, Math.round((sum - Math.max(0, Number(pen) || 0)) * 100) / 100);
     }
 
-    function updatePreview() {
+    function updatePreview(silent = false) {
       const jk = activeJudgeKey();
       const vals = {};
       ['c1', 'c2', 'c3', 'c4', 'c5'].forEach(k => { vals[k] = document.getElementById('inp-' + k)?.value; });
       const net = calcNet(jk, vals, document.getElementById('penaltyInput').value);
-      document.getElementById('previewNet').textContent = net !== null ? net.toFixed(2) : '—';
+      const numEl = document.getElementById('previewNet');
+      const boxEl = document.getElementById('previewNetBox');
+      numEl.textContent = net !== null ? net.toFixed(2) : '—';
+      if (!silent && net !== lastPreviewNet) {
+        retriggerClass(boxEl, 'score-pop-box');
+        retriggerClass(numEl, 'score-pop-num');
+      }
+      lastPreviewNet = net;
     }
 
     function getPesertaList() {
@@ -519,7 +972,7 @@
       const sel = document.getElementById('pesertaSelect');
       const prev = sel.value;
       const list = getPesertaList();
-      sel.innerHTML = list.map(p => `<option value="${p.id}">${p.noUrut} – ${p.name}</option>`).join('');
+      sel.innerHTML = list.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.noUrut)} – ${escapeHtml(p.name)}</option>`).join('');
       if (prev && db.participants[prev]) sel.value = prev;
     }
 
@@ -533,7 +986,7 @@
       });
       document.getElementById('penaltyInput').value = sc ? (sc.penalty || 0) : 0;
       document.getElementById('noteInput').value = sc ? (sc.note || '') : '';
-      updatePreview();
+      updatePreview(true);
     }
 
     async function submitScore() {
@@ -548,9 +1001,10 @@
 
       const net = calcNet(jk, vals, penalty);
       if (net === null) {
-        msg.className = 'text-xs text-center mt-2.5 text-rose-400 font-semibold';
+        msg.className = 'text-xs sm:text-sm text-center mt-2.5 text-rose-400 font-semibold msg-slide-in';
         msg.textContent = 'Semua 5 poin wajib diisi angka 50–100.';
         msg.classList.remove('hidden');
+        retriggerClass(msg, 'msg-slide-in');
         return;
       }
 
@@ -573,11 +1027,14 @@
         } else {
           saveLocal();
         }
-        msg.className = 'text-xs text-center mt-2.5 text-emerald-400 font-semibold';
+        msg.className = 'text-xs sm:text-sm text-center mt-2.5 text-emerald-400 font-semibold';
         msg.textContent = `Tersimpan! Nilai akhir ${RUBRIC[jk].name}: ${net.toFixed(2)}`;
+        retriggerClass(btn, 'save-btn-success');
+        retriggerClass(msg, 'msg-slide-in');
       } catch (e) {
-        msg.className = 'text-xs text-center mt-2.5 text-rose-400 font-semibold';
+        msg.className = 'text-xs sm:text-sm text-center mt-2.5 text-rose-400 font-semibold';
         msg.textContent = 'Gagal menyimpan ke Firebase. Periksa koneksi / URL.';
+        retriggerClass(msg, 'msg-slide-in');
       }
       msg.classList.remove('hidden');
       btn.disabled = false;
@@ -609,7 +1066,7 @@
       return list;
     }
 
-    function buildRingCard(r, isCenter) {
+    function buildRingCard(r, isCenter, diff) {
       if (!r) return '<div></div>';
       const maxLabel = db.mode === 'weighted' ? '/100' : '/300';
       const size = isCenter ? 'w-44 h-44 sm:w-52 sm:h-52' : 'w-36 h-36 sm:w-40 sm:h-40';
@@ -626,11 +1083,14 @@
         #1e293b ${240 + fDeg}deg 360deg
       )`;
 
+      const updatedHalo = diff && diff.any ? 'ring-card-updated' : '';
+      const numPop = diff && diff.final ? 'score-pop-num' : '';
+
       return `
         <div class="flex flex-col items-center text-center ${isCenter ? 'order-first md:order-2 md:mb-4' : r.rank === 2 ? 'md:order-1' : 'md:order-3'}">
-          <div class="${size} rounded-full p-2.5 shadow-2xl flex items-center justify-center relative" style="background: ${ringGradient};">
-            <div class="w-full h-full rounded-full bg-[#101820] border border-slate-700/60 flex flex-col items-center justify-center">
-              <div class="${isCenter ? 'text-4xl' : 'text-2xl sm:text-3xl'} font-extrabold text-white tabular-nums tracking-tight">
+          <div class="${size} rounded-full p-2.5 shadow-2xl flex items-center justify-center relative ${updatedHalo}" style="background: ${ringGradient};">
+            <div class="podium-inner w-full h-full rounded-full bg-[#101820] border border-slate-700/60 flex flex-col items-center justify-center">
+              <div class="${isCenter ? 'text-4xl' : 'text-2xl sm:text-3xl'} font-bold text-white tabular-nums tracking-tight ${numPop}">
                 ${r.finalScore > 0 ? r.finalScore.toFixed(1).replace(/\.0$/, '') : '—'}
               </div>
               <div class="text-xs text-slate-400 font-semibold">${maxLabel}</div>
@@ -638,17 +1098,15 @@
           </div>
 
           <div class="mt-4 space-y-1">
-            <div class="inline-flex items-center gap-1 text-xs font-extrabold text-amber-400 tracking-wide">
+            <div class="inline-flex items-center gap-1 text-xs font-bold text-amber-400 tracking-wide">
               ${isCenter ? '🏅 ' : ''}Peringkat ${r.rank}
             </div>
-            <div class="font-serif-title ${isCenter ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'} font-extrabold text-white leading-snug max-w-[240px]">
-              ${r.name}
-            </div>
-            <div class="text-xs text-slate-400">${r.origin || '-'}</div>
-            <div class="flex items-center justify-center gap-2.5 pt-1 text-[11px] font-bold tabular-nums">
-              <span class="text-amber-400">● ${r.vNet !== null ? r.vNet.toFixed(1).replace(/\.0$/, '') : '—'}</span>
-              <span class="text-emerald-400">● ${r.aNet !== null ? r.aNet.toFixed(1).replace(/\.0$/, '') : '—'}</span>
-              <span class="text-sky-400">● ${r.fNet !== null ? r.fNet.toFixed(1).replace(/\.0$/, '') : '—'}</span>
+            <div class="font-serif-title ${isCenter ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'} font-bold text-white leading-tight">${escapeHtml(r.name)}</div>
+            <div class="text-xs text-slate-300">${escapeHtml(r.origin || '—')} • No. ${escapeHtml(r.noUrut)}</div>
+            <div class="flex items-center justify-center gap-3 pt-1.5 text-xs font-bold tabular-nums">
+              <span class="text-amber-400 ${diff?.v ? 'cell-score-bump inline-block' : ''}">V ${fmtShort(r.vNet)}</span>
+              <span class="text-emerald-400 ${diff?.a ? 'cell-score-bump inline-block' : ''}">A ${fmtShort(r.aNet)}</span>
+              <span class="text-sky-400 ${diff?.f ? 'cell-score-bump inline-block' : ''}">P ${fmtShort(r.fNet)}</span>
             </div>
           </div>
         </div>
@@ -657,67 +1115,590 @@
 
     function renderLeaderboard() {
       const ranked = getRanked();
-      const top1 = ranked[0];
-      const top2 = ranked[1];
-      const top3 = ranked[2];
-      document.getElementById('podiumGrid').innerHTML =
-        buildRingCard(top2, false) + buildRingCard(top1, true) + buildRingCard(top3, false);
+      const podiumEl = document.getElementById('podiumGrid');
+      const bodyEl = document.getElementById('leaderboardBody');
 
-      document.getElementById('leaderboardBody').innerHTML = ranked.map(r => `
-        <tr class="hover:bg-slate-800/40 transition">
-          <td class="px-3 py-3 text-center font-extrabold tabular-nums text-amber-400">${r.rank}</td>
-          <td class="px-3 py-3">
-            <div class="font-bold text-white">${r.noUrut} – ${r.name}</div>
-            <div class="text-[11px] text-slate-400">${r.origin || '-'}</div>
-          </td>
-          <td class="px-3 py-3 text-right tabular-nums text-amber-400 font-semibold">${r.vNet !== null ? r.vNet.toFixed(2) : '—'}</td>
-          <td class="px-3 py-3 text-right tabular-nums text-emerald-400 font-semibold">${r.aNet !== null ? r.aNet.toFixed(2) : '—'}</td>
-          <td class="px-3 py-3 text-right tabular-nums text-sky-400 font-semibold">${r.fNet !== null ? r.fNet.toFixed(2) : '—'}</td>
-          <td class="px-3 py-3 text-right tabular-nums ${r.pen > 0 ? 'text-rose-400 font-bold' : 'text-slate-500'}">${r.pen > 0 ? '−' + r.pen : '0'}</td>
-          <td class="px-3 py-3 text-right font-extrabold text-white tabular-nums">${r.finalScore > 0 ? r.finalScore.toFixed(2) : '—'}</td>
-          <td class="px-3 py-3 text-center text-xs font-bold text-slate-300">${r.judgedCount}/3</td>
-        </tr>
-      `).join('');
+      if (ranked.length === 0) {
+        podiumEl.innerHTML = '<div class="md:col-span-3 text-center text-sm text-slate-400 py-6">Belum ada grup peserta terdaftar.</div>';
+        bodyEl.innerHTML = '<tr><td colspan="9" class="px-4 py-8 text-center text-sm text-slate-400">Belum ada data peserta.</td></tr>';
+        prevRankedState = {};
+        return;
+      }
+
+      const diffs = {};
+      const updatedNames = [];
+      ranked.forEach(r => {
+        const prev = prevRankedState[r.id];
+        if (hasInitialLeaderboardRender && prev) {
+          const v = prev.vNet !== r.vNet;
+          const a = prev.aNet !== r.aNet;
+          const f = prev.fNet !== r.fNet;
+          const pen = prev.pen !== r.pen;
+          const final = prev.finalScore !== r.finalScore;
+          const rankDir = r.rank < prev.rank ? 'up' : r.rank > prev.rank ? 'down' : null;
+          const any = v || a || f || pen || final || !!rankDir;
+          diffs[r.id] = { v, a, f, pen, final, rankDir, any };
+          if (v || a || f || pen || final) updatedNames.push(r.name);
+        } else {
+          diffs[r.id] = { v: false, a: false, f: false, pen: false, final: false, rankDir: null, any: false };
+        }
+      });
+
+      if (updatedNames.length > 0) {
+        const label = updatedNames.length === 1
+          ? `Perolehan nilai diperbarui: ${updatedNames[0]}`
+          : `${updatedNames.length} grup baru saja diperbarui`;
+        showToast(label, 'emerald');
+      }
+
+      podiumEl.innerHTML = [
+        ranked[1] ? buildRingCard(ranked[1], false, diffs[ranked[1].id]) : '<div class="hidden md:block md:order-1"></div>',
+        ranked[0] ? buildRingCard(ranked[0], true, diffs[ranked[0].id]) : '<div class="hidden md:block md:order-2"></div>',
+        ranked[2] ? buildRingCard(ranked[2], false, diffs[ranked[2].id]) : '<div class="hidden md:block md:order-3"></div>'
+      ].join('');
+
+      bodyEl.innerHTML = ranked.map(r => {
+        const d = diffs[r.id];
+        const rankBadge = r.rank === 1
+          ? 'bg-amber-400 text-slate-950'
+          : r.rank === 2
+          ? 'bg-slate-300 text-slate-950'
+          : r.rank === 3
+          ? 'bg-amber-700/85 text-amber-50'
+          : 'bg-slate-800 text-slate-200 border border-slate-700';
+
+        const rankArrow = d.rankDir === 'up'
+          ? '<span class="rank-arrow-pop text-emerald-400 text-[11px] font-bold ml-0.5" title="Naik peringkat">▲</span>'
+          : d.rankDir === 'down'
+          ? '<span class="rank-arrow-pop text-rose-400 text-[11px] font-bold ml-0.5" title="Turun peringkat">▼</span>'
+          : '';
+
+        const judgeBadge = r.judgedCount === 3
+          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+          : r.judgedCount > 0
+          ? 'bg-amber-500/15 text-amber-300 border-amber-500/35'
+          : 'bg-slate-800 text-slate-400 border-slate-700';
+
+        return `
+          <tr class="hover:bg-slate-800/40 transition ${d.any ? 'row-score-updated' : ''}">
+            <td class="px-3 py-3 text-center whitespace-nowrap">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold ${rankBadge}">${r.rank}</span>${rankArrow}
+            </td>
+            <td class="px-3 py-3">
+              <div class="font-bold text-white text-sm sm:text-base">${escapeHtml(r.name)}</div>
+              <div class="text-xs text-slate-300">No. ${escapeHtml(r.noUrut)} • ${escapeHtml(r.origin || '—')}</div>
+            </td>
+            <td class="px-3 py-3 text-right font-semibold tabular-nums ${r.vNet !== null ? 'text-amber-400' : 'text-slate-500'} ${d.v ? 'cell-score-bump' : ''}">${fmtScore(r.vNet)}</td>
+            <td class="px-3 py-3 text-right font-semibold tabular-nums ${r.aNet !== null ? 'text-emerald-400' : 'text-slate-500'} ${d.a ? 'cell-score-bump' : ''}">${fmtScore(r.aNet)}</td>
+            <td class="px-3 py-3 text-right font-semibold tabular-nums ${r.fNet !== null ? 'text-sky-400' : 'text-slate-500'} ${d.f ? 'cell-score-bump' : ''}">${fmtScore(r.fNet)}</td>
+            <td class="px-3 py-3 text-right font-semibold tabular-nums ${r.pen > 0 ? 'text-rose-400' : 'text-slate-500'} ${d.pen ? 'cell-score-bump' : ''}">${r.pen > 0 ? '-' + r.pen : '0'}</td>
+            <td class="px-3 py-3 text-right text-base font-bold text-white tabular-nums ${d.final ? 'cell-score-bump' : ''}">${r.judgedCount > 0 ? fmtScore(r.finalScore) : '—'}</td>
+            <td class="px-3 py-3 text-center">
+              <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-bold border ${judgeBadge}">${r.judgedCount}/3</span>
+            </td>
+            <td class="px-3 py-3 text-center no-print whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button data-id="${escapeHtml(r.id)}" onclick="openGroupDetail(this.dataset.id)"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 transition cursor-pointer">
+                  Rincian
+                </button>
+                <button data-id="${escapeHtml(r.id)}" onclick="printGroupSheet(this.dataset.id)"
+                  class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition cursor-pointer" title="Cetak rincian poin grup ini">
+                  Cetak
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Simpan snapshot terbaru untuk perbandingan animasi berikutnya
+      const nextState = {};
+      ranked.forEach(r => {
+        nextState[r.id] = {
+          rank: r.rank,
+          vNet: r.vNet,
+          aNet: r.aNet,
+          fNet: r.fNet,
+          pen: r.pen,
+          finalScore: r.finalScore,
+          judgedCount: r.judgedCount
+        };
+      });
+      prevRankedState = nextState;
+      hasInitialLeaderboardRender = true;
     }
 
-    function renderAdminList() {
-      document.getElementById('adminParticipantsList').innerHTML = getPesertaList().map(p => `
-        <div class="px-5 py-3 flex items-center justify-between gap-2 hover:bg-slate-800/40 transition">
-          <div>
-            <div class="text-sm font-bold text-white">${p.noUrut} – ${p.name}</div>
-            <div class="text-xs text-slate-400">${p.origin || '-'}</div>
+    /* === RINCIAN & LEMBAR SIAP CETAK PER GRUP === */
+    function buildGroupDetailMarkup(r, forPrint) {
+      const scAll = db.scores?.[r.id] || {};
+      const modeLabel = db.mode === 'weighted'
+        ? 'Berbobot (Vokal 40% • Aransemen 35% • Performa 25%)'
+        : 'Setara (Jumlah 3 Juri, Maks. 300)';
+      const maxLabel = db.mode === 'weighted' ? '100' : '300';
+      const printDate = new Date().toLocaleString('id-ID', {
+        day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      }) + ' WIB';
+
+      const judgeSections = ['vokal', 'aransemen', 'performa'].map(jk => {
+        const rubric = RUBRIC[jk];
+        const sc = scAll[jk] || null;
+        let subtotal = 0;
+
+        const rowsHtml = rubric.items.map(([key, title, pct], idx) => {
+          const rawVal = sc ? Number(sc[key]) : null;
+          const contrib = rawVal !== null && !isNaN(rawVal) ? rawVal * (pct / 100) : null;
+          if (contrib !== null) subtotal += contrib;
+
+          if (forPrint) {
+            return `
+              <tr>
+                <td class="border border-slate-400 px-2.5 py-1.5 text-center">${idx + 1}</td>
+                <td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(title)}</td>
+                <td class="border border-slate-400 px-2.5 py-1.5 text-center tabular-nums">${pct}%</td>
+                <td class="border border-slate-400 px-2.5 py-1.5 text-center font-semibold tabular-nums">${rawVal !== null ? rawVal : '—'}</td>
+                <td class="border border-slate-400 px-2.5 py-1.5 text-right font-semibold tabular-nums">${contrib !== null ? contrib.toFixed(2) : '—'}</td>
+              </tr>`;
+          }
+          return `
+            <tr class="border-b border-slate-700/50">
+              <td class="px-3 py-2 text-center text-slate-400">${idx + 1}</td>
+              <td class="px-3 py-2 text-slate-100">${escapeHtml(title)}</td>
+              <td class="px-3 py-2 text-center text-amber-300 tabular-nums">${pct}%</td>
+              <td class="px-3 py-2 text-center font-bold text-white tabular-nums">${rawVal !== null ? rawVal : '—'}</td>
+              <td class="px-3 py-2 text-right font-bold text-emerald-300 tabular-nums">${contrib !== null ? contrib.toFixed(2) : '—'}</td>
+            </tr>`;
+        }).join('');
+
+        const penVal = sc ? (Number(sc.penalty) || 0) : 0;
+        const netVal = sc ? Number(sc.net) : null;
+        const noteText = sc?.note ? escapeHtml(sc.note) : 'Tidak ada catatan';
+        const colorTag = jk === 'vokal' ? 'text-amber-400' : jk === 'aransemen' ? 'text-emerald-400' : 'text-sky-400';
+
+        if (forPrint) {
+          return `
+            <div class="mb-4" style="break-inside: avoid;">
+              <div class="flex items-center justify-between bg-slate-100 border border-slate-400 border-b-0 px-3 py-1.5">
+                <div class="font-bold text-sm text-slate-900">${escapeHtml(rubric.name)}</div>
+                <div class="text-xs font-semibold text-slate-700">${sc ? 'Sudah Dinilai' : 'Belum Dinilai'}</div>
+              </div>
+              <table class="w-full border-collapse text-xs text-slate-900">
+                <thead>
+                  <tr class="bg-slate-50">
+                    <th class="border border-slate-400 px-2.5 py-1 w-9">No</th>
+                    <th class="border border-slate-400 px-2.5 py-1 text-left">Kriteria Penilaian</th>
+                    <th class="border border-slate-400 px-2.5 py-1 w-16">Bobot</th>
+                    <th class="border border-slate-400 px-2.5 py-1 w-20">Skor (50–100)</th>
+                    <th class="border border-slate-400 px-2.5 py-1 w-24 text-right">Poin Terbobot</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                  <tr class="bg-slate-50">
+                    <td colspan="4" class="border border-slate-400 px-2.5 py-1 text-right font-semibold">Subtotal Sebelum Penalti</td>
+                    <td class="border border-slate-400 px-2.5 py-1 text-right font-semibold tabular-nums">${sc ? subtotal.toFixed(2) : '—'}</td>
+                  </tr>
+                  <tr class="bg-slate-50">
+                    <td colspan="4" class="border border-slate-400 px-2.5 py-1 text-right font-semibold">Pengurangan Poin (Penalti)</td>
+                    <td class="border border-slate-400 px-2.5 py-1 text-right font-semibold tabular-nums">${sc ? (penVal > 0 ? '-' + penVal.toFixed(2) : '0.00') : '—'}</td>
+                  </tr>
+                  <tr class="bg-slate-200/80">
+                    <td colspan="4" class="border border-slate-400 px-2.5 py-1.5 text-right font-bold">Nilai Akhir ${escapeHtml(rubric.name)}</td>
+                    <td class="border border-slate-400 px-2.5 py-1.5 text-right font-bold text-sm tabular-nums">${netVal !== null ? netVal.toFixed(2) : '—'}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="border border-slate-400 border-t-0 px-3 py-1.5 text-xs text-slate-800 bg-white">
+                <strong>Catatan Juri:</strong> ${noteText}
+              </div>
+            </div>`;
+        }
+
+        return `
+          <div class="rounded-2xl border border-slate-700/70 bg-[#0f161e]/80 overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-800/70 border-b border-slate-700/70 flex items-center justify-between gap-2">
+              <div class="font-bold text-sm sm:text-base ${colorTag}">${escapeHtml(rubric.name)}</div>
+              <span class="text-xs px-2 py-0.5 rounded-full font-semibold ${sc ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-700 text-slate-300'}">${sc ? 'Selesai Dinilai' : 'Belum Dinilai'}</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm">
+                <thead class="text-[11px] uppercase text-slate-400 bg-[#0c1218]">
+                  <tr>
+                    <th class="px-3 py-2 w-10 text-center">No</th>
+                    <th class="px-3 py-2 text-left">Kriteria Penilaian</th>
+                    <th class="px-3 py-2 w-16 text-center">Bobot</th>
+                    <th class="px-3 py-2 w-24 text-center">Skor</th>
+                    <th class="px-3 py-2 w-24 text-right">Poin</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
+                <tfoot class="bg-[#0c1218]/90 text-xs sm:text-sm">
+                  <tr>
+                    <td colspan="4" class="px-3 py-1.5 text-right text-slate-300">Subtotal Sebelum Penalti</td>
+                    <td class="px-3 py-1.5 text-right font-semibold text-slate-100 tabular-nums">${sc ? subtotal.toFixed(2) : '—'}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="4" class="px-3 py-1.5 text-right text-slate-300">Penalti</td>
+                    <td class="px-3 py-1.5 text-right font-semibold ${penVal > 0 ? 'text-rose-400' : 'text-slate-300'} tabular-nums">${sc ? (penVal > 0 ? '-' + penVal.toFixed(2) : '0.00') : '—'}</td>
+                  </tr>
+                  <tr class="border-t border-slate-700/70">
+                    <td colspan="4" class="px-3 py-2 text-right font-bold text-white">Nilai Akhir Juri</td>
+                    <td class="px-3 py-2 text-right font-bold text-base ${colorTag} tabular-nums">${netVal !== null ? netVal.toFixed(2) : '—'}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <div class="px-4 py-2 text-xs text-slate-300 border-t border-slate-700/60">
+              <strong class="text-slate-200">Catatan:</strong> ${noteText}
+            </div>
+          </div>`;
+      }).join('');
+
+      const vContrib = db.mode === 'weighted' && r.vNet !== null ? (r.vNet * 0.40) : r.vNet;
+      const aContrib = db.mode === 'weighted' && r.aNet !== null ? (r.aNet * 0.35) : r.aNet;
+      const fContrib = db.mode === 'weighted' && r.fNet !== null ? (r.fNet * 0.25) : r.fNet;
+
+      if (forPrint) {
+        return `
+          <div class="print-page text-slate-900">
+            <!-- Kop Resmi Lembar Penilaian -->
+            <div class="border-b-2 border-slate-900 pb-3 mb-4 flex items-center justify-between gap-4">
+              <svg class="w-11 h-16 text-slate-900 shrink-0"><use href="#icon-darbuka"></use></svg>
+              <div class="text-center flex-1">
+                <div class="font-islami text-xl font-bold text-slate-900 mb-0.5">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                <h1 class="font-serif-title text-lg font-bold tracking-wide uppercase text-slate-900 leading-tight">${escapeHtml(EVENT_TITLE)}</h1>
+                <div class="text-xs font-semibold tracking-wider uppercase text-slate-700 mt-1">Lembar Rincian Perolehan Nilai Peserta</div>
+              </div>
+              <svg class="w-11 h-16 text-slate-900 shrink-0 -scale-x-100"><use href="#icon-darbuka"></use></svg>
+            </div>
+
+            <!-- Identitas Grup -->
+            <table class="w-full text-xs border-collapse mb-4">
+              <tbody>
+                <tr>
+                  <td class="border border-slate-400 bg-slate-100 px-3 py-1.5 font-bold w-32">No. Urut</td>
+                  <td class="border border-slate-400 px-3 py-1.5 font-bold">${escapeHtml(r.noUrut)}</td>
+                  <td class="border border-slate-400 bg-slate-100 px-3 py-1.5 font-bold w-36">Peringkat</td>
+                  <td class="border border-slate-400 px-3 py-1.5 font-bold">#${r.rank} (${r.judgedCount}/3 Juri)</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-400 bg-slate-100 px-3 py-1.5 font-bold">Nama Grup</td>
+                  <td class="border border-slate-400 px-3 py-1.5 font-bold text-sm">${escapeHtml(r.name)}</td>
+                  <td class="border border-slate-400 bg-slate-100 px-3 py-1.5 font-bold">Mode Perhitungan</td>
+                  <td class="border border-slate-400 px-3 py-1.5">${escapeHtml(modeLabel)}</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-400 bg-slate-100 px-3 py-1.5 font-bold">Asal / Kontingen</td>
+                  <td class="border border-slate-400 px-3 py-1.5">${escapeHtml(r.origin || '—')}</td>
+                  <td class="border border-slate-400 bg-slate-100 px-3 py-1.5 font-bold">Waktu Cetak</td>
+                  <td class="border border-slate-400 px-3 py-1.5">${escapeHtml(printDate)}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Rincian Per Juri -->
+            ${judgeSections}
+
+            <!-- Rekapitulasi Skor Akhir -->
+            <div class="border-2 border-slate-800 rounded-md overflow-hidden mb-6" style="break-inside: avoid;">
+              <div class="bg-slate-800 text-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider">Rekapitulasi Skor Akhir Grup</div>
+              <table class="w-full text-xs border-collapse">
+                <thead>
+                  <tr class="bg-slate-100">
+                    <th class="border border-slate-400 px-2.5 py-1.5 text-center">Vokal ${db.mode === 'weighted' ? '(40%)' : ''}</th>
+                    <th class="border border-slate-400 px-2.5 py-1.5 text-center">Aransemen ${db.mode === 'weighted' ? '(35%)' : ''}</th>
+                    <th class="border border-slate-400 px-2.5 py-1.5 text-center">Performa ${db.mode === 'weighted' ? '(25%)' : ''}</th>
+                    <th class="border border-slate-400 px-2.5 py-1.5 text-center">Total Penalti</th>
+                    <th class="border border-slate-400 px-2.5 py-1.5 text-center">Skor Akhir (Maks. ${maxLabel})</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border border-slate-400 px-2.5 py-2 text-center font-bold tabular-nums">
+                      ${fmtFixed(r.vNet)}${db.mode === 'weighted' && vContrib !== null ? `<div class="text-[10px] font-normal text-slate-600">Kontribusi: ${vContrib.toFixed(2)}</div>` : ''}
+                    </td>
+                    <td class="border border-slate-400 px-2.5 py-2 text-center font-bold tabular-nums">
+                      ${fmtFixed(r.aNet)}${db.mode === 'weighted' && aContrib !== null ? `<div class="text-[10px] font-normal text-slate-600">Kontribusi: ${aContrib.toFixed(2)}</div>` : ''}
+                    </td>
+                    <td class="border border-slate-400 px-2.5 py-2 text-center font-bold tabular-nums">
+                      ${fmtFixed(r.fNet)}${db.mode === 'weighted' && fContrib !== null ? `<div class="text-[10px] font-normal text-slate-600">Kontribusi: ${fContrib.toFixed(2)}</div>` : ''}
+                    </td>
+                    <td class="border border-slate-400 px-2.5 py-2 text-center font-bold tabular-nums">${r.pen > 0 ? '-' + r.pen.toFixed(2) : '0.00'}</td>
+                    <td class="border border-slate-400 px-2.5 py-2 text-center font-bold text-base bg-slate-100 tabular-nums">${r.judgedCount > 0 ? r.finalScore.toFixed(2) : '—'}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Area Tanda Tangan Resmi -->
+            <div class="grid grid-cols-3 gap-4 text-center text-xs mt-4" style="break-inside: avoid;">
+              <div>
+                <div class="font-semibold">Juri 1 (Vokal)</div>
+                <div class="h-14"></div>
+                <div class="border-t border-slate-600 mx-4 pt-1 font-medium">( ................................ )</div>
+              </div>
+              <div>
+                <div class="font-semibold">Juri 2 (Aransemen &amp; Musik)</div>
+                <div class="h-14"></div>
+                <div class="border-t border-slate-600 mx-4 pt-1 font-medium">( ................................ )</div>
+              </div>
+              <div>
+                <div class="font-semibold">Juri 3 (Performa &amp; Adab)</div>
+                <div class="h-14"></div>
+                <div class="border-t border-slate-600 mx-4 pt-1 font-medium">( ................................ )</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-6 text-center text-xs mt-6" style="break-inside: avoid;">
+              <div>
+                <div class="font-semibold">Mengetahui, Ketua Dewan Juri</div>
+                <div class="h-14"></div>
+                <div class="border-t border-slate-600 mx-10 pt-1 font-medium">( ........................................ )</div>
+              </div>
+              <div>
+                <div class="font-semibold">Panitia Pelaksana • Ponpes Almuawanah</div>
+                <div class="h-14"></div>
+                <div class="border-t border-slate-600 mx-10 pt-1 font-medium">( ........................................ )</div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      // Tampilan Pratinjau Modal (tema gelap Islami)
+      return `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-xl bg-[#0f161e] border border-slate-700/70 p-3">
+            <div class="text-[11px] text-slate-400">No. Urut / Rank</div>
+            <div class="text-base font-bold text-amber-400">No. ${escapeHtml(r.noUrut)} • #${r.rank}</div>
           </div>
-          <button onclick="deletePeserta('${p.id}')" class="px-2.5 py-1 rounded-lg border border-rose-500/40 text-rose-400 text-xs font-semibold hover:bg-rose-500/10">Hapus</button>
+          <div class="rounded-xl bg-[#0f161e] border border-slate-700/70 p-3">
+            <div class="text-[11px] text-slate-400">Asal / Kontingen</div>
+            <div class="text-sm font-bold text-white truncate">${escapeHtml(r.origin || '—')}</div>
+          </div>
+          <div class="rounded-xl bg-[#0f161e] border border-slate-700/70 p-3">
+            <div class="text-[11px] text-slate-400">Total Penalti</div>
+            <div class="text-base font-bold ${r.pen > 0 ? 'text-rose-400' : 'text-slate-200'} tabular-nums">${r.pen > 0 ? '-' + r.pen.toFixed(2) : '0.00'}</div>
+          </div>
+          <div class="rounded-xl bg-amber-500/10 border border-amber-400/40 p-3">
+            <div class="text-[11px] text-amber-300">Skor Akhir (Maks. ${maxLabel})</div>
+            <div class="text-lg font-bold text-amber-400 tabular-nums">${r.judgedCount > 0 ? r.finalScore.toFixed(2) : '—'}</div>
+          </div>
         </div>
-      `).join('');
+        ${judgeSections}
+      `;
+    }
+
+    function openGroupDetail(id) {
+      currentDetailGroupId = id;
+      renderDetailModalBody(id);
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.getElementById('detailPrintBtn').onclick = () => printGroupSheet(id);
+    }
+
+    function renderDetailModalBody(id) {
+      const r = getRanked().find(item => item.id === id);
+      if (!r) return;
+      document.getElementById('detailModalTitle').textContent = `${r.noUrut}. ${r.name}`;
+      document.getElementById('detailModalSubtitle').textContent = `${EVENT_TITLE} • Perolehan Nilai`;
+      document.getElementById('detailModalBody').innerHTML = buildGroupDetailMarkup(r, false);
+    }
+
+    function closeDetailModal() {
+      currentDetailGroupId = null;
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function printLeaderboard() {
+      document.body.classList.remove('print-mode-detail');
+      window.print();
+    }
+
+    function printGroupSheet(id) {
+      const r = getRanked().find(item => item.id === id);
+      if (!r) return;
+      document.getElementById('printSheetArea').innerHTML = buildGroupDetailMarkup(r, true);
+      document.body.classList.add('print-mode-detail');
+      setTimeout(() => {
+        window.print();
+      }, 60);
+    }
+
+    function printAllGroupSheets() {
+      const ranked = getRanked();
+      if (ranked.length === 0) {
+        showToast('Belum ada grup peserta untuk dicetak.', 'gold');
+        return;
+      }
+      document.getElementById('printSheetArea').innerHTML = ranked.map(r => buildGroupDetailMarkup(r, true)).join('');
+      document.body.classList.add('print-mode-detail');
+      setTimeout(() => {
+        window.print();
+      }, 60);
+    }
+
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-mode-detail');
+    });
+
+    document.getElementById('detailModal').addEventListener('click', e => {
+      if (e.target.id === 'detailModal') closeDetailModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && currentDetailGroupId) closeDetailModal();
+    });
+
+    function renderAdminList() {
+      const container = document.getElementById('adminParticipantsList');
+      const list = getPesertaList();
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="px-5 py-6 text-center text-sm text-slate-400">Belum ada grup peserta.</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(p => {
+        const sc = db.scores?.[p.id] || {};
+        const count = (sc.vokal ? 1 : 0) + (sc.aransemen ? 1 : 0) + (sc.performa ? 1 : 0);
+        return `
+          <div class="px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-800/35 transition">
+            <div class="min-w-0">
+              <div class="font-bold text-sm text-white truncate">
+                <span class="text-amber-400 mr-1.5">${escapeHtml(p.noUrut)}.</span>${escapeHtml(p.name)}
+              </div>
+              <div class="text-xs text-slate-400 truncate">${escapeHtml(p.origin || '—')} • ${count}/3 juri menilai</div>
+            </div>
+            <button data-id="${escapeHtml(p.id)}" onclick="deletePeserta(this.dataset.id)"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 transition cursor-pointer shrink-0">
+              Hapus
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function saveFirebaseUrl() {
+      const raw = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
+      const msg = document.getElementById('firebaseStatusMsg');
+
+      if (raw && !/^https?:\/\/.+/i.test(raw)) {
+        msg.className = 'text-xs text-rose-400 font-semibold';
+        msg.textContent = 'URL tidak valid. Harus diawali https:// (contoh: https://nama-project-default-rtdb.firebasedatabase.app).';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      if ((CFG.FIREBASE_DB_URL || '').trim()) {
+        msg.className = 'text-xs text-amber-300 font-semibold';
+        msg.textContent = 'URL permanen sudah diatur di config.js sehingga input ini tidak menimpanya. Ubah langsung di config.js untuk mengganti database.';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        if (raw) localStorage.setItem(DB_OVERRIDE_KEY, raw);
+        else localStorage.removeItem(DB_OVERRIDE_KEY);
+      } catch (e) {}
+
+      msg.className = 'text-xs text-slate-300 font-semibold';
+      msg.textContent = raw ? 'Menghubungkan ke Firebase...' : 'Beralih ke Mode Lokal...';
+      msg.classList.remove('hidden');
+
+      const ok = await fetchRemote();
+      renderPesertaSelect();
+      renderLeaderboard();
+      renderAdminList();
+      document.getElementById('modeBadge').textContent = db.mode === 'weighted' ? 'Berbobot (40/35/25%)' : 'Setara (Maks. 300)';
+      document.getElementById('adminModeSelect').value = db.mode;
+      loadSelectedScore();
+      updateLoginBanner();
+
+      if (raw && ok) {
+        msg.className = 'text-xs text-emerald-400 font-semibold';
+        msg.textContent = 'Berhasil terhubung ke Firebase Realtime Database.';
+      } else if (raw && !ok) {
+        msg.className = 'text-xs text-rose-400 font-semibold';
+        msg.textContent = 'Gagal terhubung. Periksa URL dan aturan (Rules) Firebase Realtime Database.';
+      } else {
+        msg.className = 'text-xs text-amber-300 font-semibold';
+        msg.textContent = 'Menggunakan Mode Demo Lokal.';
+      }
+    }
+
+    async function changeMode() {
+      const prevMode = db.mode;
+      const mode = document.getElementById('adminModeSelect').value === 'weighted' ? 'weighted' : 'equal';
+      db.mode = mode;
+
+      const base = getFirebaseUrl();
+      try {
+        if (base) {
+          const res = await fetch(`${base}/hadroh/mode.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(mode)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        } else {
+          saveLocal();
+        }
+      } catch (e) {
+        db.mode = prevMode;
+        document.getElementById('adminModeSelect').value = prevMode;
+        const msg = document.getElementById('adminMsg');
+        msg.className = 'text-xs text-rose-400 font-semibold';
+        msg.textContent = 'Gagal mengubah mode perhitungan di Firebase.';
+        msg.classList.remove('hidden');
+      }
+
+      document.getElementById('modeBadge').textContent = db.mode === 'weighted' ? 'Berbobot (40/35/25%)' : 'Setara (Maks. 300)';
+      renderLeaderboard();
     }
 
     async function addPeserta() {
-      const noUrut = document.getElementById('newNo').value.trim();
-      const name = document.getElementById('newName').value.trim();
-      const origin = document.getElementById('newOrigin').value.trim();
+      const noEl = document.getElementById('newNo');
+      const nameEl = document.getElementById('newName');
+      const originEl = document.getElementById('newOrigin');
       const msg = document.getElementById('adminMsg');
-      if (!noUrut || !name) return;
+
+      const noUrut = noEl.value.trim();
+      const name = nameEl.value.trim();
+      const origin = originEl.value.trim();
+
+      if (!noUrut || !name) {
+        msg.className = 'text-xs text-rose-400 font-semibold';
+        msg.textContent = 'No. Urut dan Nama Grup wajib diisi.';
+        msg.classList.remove('hidden');
+        return;
+      }
 
       const id = 'grp-' + Date.now();
       const item = { id, noUrut, name, origin };
       db.participants[id] = item;
 
       const base = getFirebaseUrl();
-      if (base) {
-        await fetch(`${base}/hadroh/participants/${id}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(item)
-        });
-      } else {
-        saveLocal();
+      try {
+        if (base) {
+          const res = await fetch(`${base}/hadroh/participants/${encodeURIComponent(id)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(item)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        } else {
+          saveLocal();
+        }
+        noEl.value = '';
+        nameEl.value = '';
+        originEl.value = '';
+        msg.className = 'text-xs text-emerald-400 font-semibold';
+        msg.textContent = `Grup "${name}" (No. ${noUrut}) berhasil ditambahkan.`;
+      } catch (e) {
+        delete db.participants[id];
+        msg.className = 'text-xs text-rose-400 font-semibold';
+        msg.textContent = 'Gagal menambahkan peserta ke Firebase.';
       }
-      document.getElementById('newNo').value = '';
-      document.getElementById('newName').value = '';
-      document.getElementById('newOrigin').value = '';
-      msg.className = 'text-xs text-emerald-400 font-semibold';
-      msg.textContent = `"${name}" berhasil ditambahkan!`;
       msg.classList.remove('hidden');
       renderPesertaSelect();
       renderLeaderboard();
@@ -725,66 +1706,76 @@
     }
 
     async function deletePeserta(id) {
+      const p = db.participants[id];
+      if (!p) return;
+      if (!confirm(`Hapus grup "${p.name}" beserta seluruh nilainya?`)) return;
+
+      const prevParticipant = db.participants[id];
+      const prevScore = db.scores[id];
       delete db.participants[id];
       delete db.scores[id];
+
       const base = getFirebaseUrl();
-      if (base) {
-        await fetch(`${base}/hadroh/participants/${id}.json`, { method: 'DELETE' });
-        await fetch(`${base}/hadroh/scores/${id}.json`, { method: 'DELETE' });
-      } else {
-        saveLocal();
+      const msg = document.getElementById('adminMsg');
+      try {
+        if (base) {
+          const [r1, r2] = await Promise.all([
+            fetch(`${base}/hadroh/participants/${encodeURIComponent(id)}.json`, { method: 'DELETE' }),
+            fetch(`${base}/hadroh/scores/${encodeURIComponent(id)}.json`, { method: 'DELETE' })
+          ]);
+          if (!r1.ok || !r2.ok) throw new Error('HTTP error');
+        } else {
+          saveLocal();
+        }
+        msg.className = 'text-xs text-emerald-400 font-semibold';
+        msg.textContent = `Grup "${p.name}" berhasil dihapus.`;
+      } catch (e) {
+        db.participants[id] = prevParticipant;
+        if (prevScore) db.scores[id] = prevScore;
+        msg.className = 'text-xs text-rose-400 font-semibold';
+        msg.textContent = 'Gagal menghapus peserta dari Firebase.';
       }
+      msg.classList.remove('hidden');
       renderPesertaSelect();
       renderLeaderboard();
       renderAdminList();
     }
 
-    async function changeMode() {
-      db.mode = document.getElementById('adminModeSelect').value;
-      const base = getFirebaseUrl();
-      if (base) {
-        await fetch(`${base}/hadroh/mode.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(db.mode)
-        });
-      } else {
-        saveLocal();
-      }
-      document.getElementById('modeBadge').textContent = db.mode === 'weighted' ? 'Berbobot (40/35/25%)' : 'Setara (Maks. 300)';
-      renderLeaderboard();
-    }
-
-    function saveFirebaseUrl() {
-      const url = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
-      const msg = document.getElementById('firebaseStatusMsg');
-      try { localStorage.setItem(DB_OVERRIDE_KEY, url); } catch (e) {}
-      msg.className = 'text-xs text-emerald-400 font-semibold';
-      msg.textContent = url ? 'Menghubungkan ke Firebase...' : 'Kembali ke Mode Lokal.';
-      msg.classList.remove('hidden');
-      refreshAll(true);
+    function csvCell(v) {
+      const s = v === null || v === undefined ? '' : String(v);
+      return '"' + s.replace(/"/g, '""') + '"';
     }
 
     function exportCsv() {
-      const rows = getRanked();
-      const header = ['Rank', 'No Urut', 'Nama Grup', 'Asal', 'Vokal', 'Aransemen', 'Performa', 'Penalti', 'Skor Akhir', 'Juri'];
-      const csvRows = rows.map(r => [
-        r.rank, `"${r.noUrut}"`, `"${String(r.name).replace(/"/g, '""')}"`, `"${String(r.origin || '').replace(/"/g, '""')}"`,
-        r.vNet !== null ? r.vNet.toFixed(2) : '', r.aNet !== null ? r.aNet.toFixed(2) : '', r.fNet !== null ? r.fNet.toFixed(2) : '',
-        r.pen, r.finalScore.toFixed(2), `${r.judgedCount}/3`
-      ].join(','));
-      const blob = new Blob(['\uFEFF' + [header.join(','), ...csvRows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const ranked = getRanked();
+      const modeLabel = db.mode === 'weighted' ? 'Berbobot (40/35/25%)' : 'Setara (Maks. 300)';
+      const header = ['Rank', 'No. Urut', 'Nama Grup', 'Asal / Kontingen', 'Vokal', 'Aransemen', 'Performa', 'Total Penalti', 'Skor Akhir', 'Juri Selesai', 'Mode'];
+      const rows = ranked.map(r => [
+        r.rank,
+        r.noUrut,
+        r.name,
+        r.origin || '',
+        r.vNet !== null ? r.vNet.toFixed(2) : '',
+        r.aNet !== null ? r.aNet.toFixed(2) : '',
+        r.fNet !== null ? r.fNet.toFixed(2) : '',
+        r.pen,
+        r.judgedCount > 0 ? r.finalScore.toFixed(2) : '',
+        `${r.judgedCount}/3`,
+        modeLabel
+      ]);
+      const csv = '\uFEFF' + [header, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `klasemen-hadroh-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `perolehan-nilai-festival-hadroh-garut-open-2026-${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
-    document.getElementById('loginPin').addEventListener('keydown', (e) => {
+    document.getElementById('loginPin').addEventListener('keydown', e => {
       if (e.key === 'Enter') doLogin();
     });
     updateLoginBanner();
