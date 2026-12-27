@@ -11,8 +11,7 @@
  * Jika dibiarkan kosong, aplikasi otomatis berjalan dalam Mode Lokal (offline).
  */
 window.HADROH_CONFIG = {
-  FIREBASE_DB_URL: "https://hadroh-fd4e3-default-rtdb.asia-southeast1.firebasedatabase.app/
-",
+  FIREBASE_DB_URL: "https://hadroh-fd4e3-default-rtdb.asia-southeast1.firebasedatabase.app",
   EVENT_NAME: "Lomba Hadroh 2026",
   DEFAULT_PINS: {
     vokal: "1111",
