@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark" />
   <title>Festival Hadroh Garut Open 2026, Ponpes Almuawanah</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="./config.js?v=20261229c"></script>
+  <script src="./config.js?v=20261229d"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -247,7 +247,7 @@
   </style>
 </head>
 <body class="dark-islamic-bg text-slate-100 min-h-screen relative">
-  <!-- SIMBOL VEKTOR RINGAN -->
+  <!-- SIMBOL VEKTOR RINGAN (DARBUKA, MAHKOTA, MEDALI & WAJAH JAM DINDING ARAB) -->
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <symbol id="icon-darbuka" viewBox="0 0 120 180">
@@ -273,6 +273,48 @@
         <rect x="6.5" y="6.5" width="19" height="19" rx="1.5" transform="rotate(45 16 16)" fill="currentColor"/>
         <circle cx="16" cy="16" r="6.5" fill="none" stroke="rgba(15,23,42,0.55)" stroke-width="1.6"/>
       </symbol>
+      <!-- Wajah Jam Dinding Bahasa Arab (angka Arab Timur ١–١٢) -->
+      <symbol id="clock-face-arab" viewBox="0 0 120 120">
+        <!-- Bingkai luar emas & dasar gelap -->
+        <circle cx="60" cy="60" r="56.5" fill="#091017" stroke="#eab308" stroke-width="3"/>
+        <circle cx="60" cy="60" r="52.5" fill="none" stroke="rgba(250,204,21,0.32)" stroke-width="0.9"/>
+        <!-- Ornamen bintang 8 sudut halus di tengah dial -->
+        <g fill="none" stroke="rgba(212,175,55,0.12)" stroke-width="1">
+          <rect x="42" y="42" width="36" height="36"/>
+          <rect x="42" y="42" width="36" height="36" transform="rotate(45 60 60)"/>
+          <circle cx="60" cy="60" r="26" stroke-opacity="0.6"/>
+        </g>
+        <!-- Garis penanda 12 jam -->
+        <line x1="60" y1="6.5" x2="60" y2="12" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="60" y1="7" x2="60" y2="10.8" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" transform="rotate(30 60 60)"/>
+        <line x1="60" y1="7" x2="60" y2="10.8" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" transform="rotate(60 60 60)"/>
+        <line x1="60" y1="6.5" x2="60" y2="12" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" transform="rotate(90 60 60)"/>
+        <line x1="60" y1="7" x2="60" y2="10.8" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" transform="rotate(120 60 60)"/>
+        <line x1="60" y1="7" x2="60" y2="10.8" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" transform="rotate(150 60 60)"/>
+        <line x1="60" y1="6.5" x2="60" y2="12" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" transform="rotate(180 60 60)"/>
+        <line x1="60" y1="7" x2="60" y2="10.8" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" transform="rotate(210 60 60)"/>
+        <line x1="60" y1="7" x2="60" y2="10.8" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" transform="rotate(240 60 60)"/>
+        <line x1="60" y1="6.5" x2="60" y2="12" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" transform="rotate(270 60 60)"/>
+        <line x1="60" y1="7" x2="60" y2="10.8" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" transform="rotate(300 60 60)"/>
+        <line x1="60" y1="7" x2="60" y2="10.8" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round" transform="rotate(330 60 60)"/>
+        <!-- Angka Arab Timur (١٢ – ١١) pada radius 38 -->
+        <g style="font-family:'Amiri',Georgia,serif;font-weight:700;font-size:13px;direction:ltr;" text-anchor="middle" dominant-baseline="central">
+          <text x="60.0" y="22.0" fill="#fde047">١٢</text>
+          <text x="79.0" y="27.1" fill="#e2e8f0">١</text>
+          <text x="92.9" y="41.0" fill="#e2e8f0">٢</text>
+          <text x="98.0" y="60.0" fill="#fde047">٣</text>
+          <text x="92.9" y="79.0" fill="#e2e8f0">٤</text>
+          <text x="79.0" y="92.9" fill="#e2e8f0">٥</text>
+          <text x="60.0" y="98.0" fill="#fde047">٦</text>
+          <text x="41.0" y="92.9" fill="#e2e8f0">٧</text>
+          <text x="27.1" y="79.0" fill="#e2e8f0">٨</text>
+          <text x="22.0" y="60.0" fill="#fde047">٩</text>
+          <text x="27.1" y="41.0" fill="#e2e8f0">١٠</text>
+          <text x="41.0" y="27.1" fill="#e2e8f0">١١</text>
+        </g>
+        <!-- Label kota berbahasa Arab di dalam dial -->
+        <text x="60" y="44" text-anchor="middle" fill="rgba(250,204,21,0.72)" style="font-family:'Amiri',serif;font-size:7.6px;font-weight:700;">جاكرتا</text>
+      </symbol>
     </defs>
   </svg>
 
@@ -290,7 +332,7 @@
     <div class="w-full max-w-md card-dark rounded-3xl shadow-2xl p-6 sm:p-8 space-y-5 relative overflow-hidden">
       <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500/40 via-amber-400 to-emerald-400/60"></div>
 
-      <div class="text-center space-y-2">
+      <div class="text-center space-y-2.5">
         <div class="flex items-center justify-center gap-3 text-amber-400">
           <svg class="w-7 h-10 opacity-90"><use href="#icon-darbuka"></use></svg>
           <div class="font-islami text-2xl sm:text-3xl tracking-wide font-bold">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -302,8 +344,21 @@
         <p class="text-xs sm:text-sm text-slate-300">
           Penilaian Sistem Pilihan • Total Maks. <strong class="text-amber-400">255</strong> poin
         </p>
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0b1219] border border-amber-400/30 text-amber-300 text-xs font-bold tabular-nums">
-          <span id="loginWibClock">--:--:-- WIB</span>
+
+        <!-- Jam Dinding Bahasa Arab di Halaman Login -->
+        <div class="flex flex-col items-center gap-1 pt-1">
+          <svg class="w-24 h-24" viewBox="0 0 120 120" dir="ltr" aria-label="ساعة حائط بتوقيت غرب إندونيسيا">
+            <use href="#clock-face-arab"></use>
+            <line id="loginClockHour" x1="60" y1="60" x2="60" y2="34" stroke="#facc15" stroke-width="3.8" stroke-linecap="round"/>
+            <line id="loginClockMin" x1="60" y1="60" x2="60" y2="21" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round"/>
+            <line id="loginClockSec" x1="60" y1="69" x2="60" y2="15" stroke="#10b981" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="3.4" fill="#facc15" stroke="#091017" stroke-width="1.2"/>
+          </svg>
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#0b1219] border border-amber-400/30 text-amber-300 text-sm font-islami font-bold" dir="rtl">
+            <span id="loginClockDigits" dir="ltr"></span>
+            <span id="loginClockPeriod"></span>
+          </div>
+          <div id="loginWibDate" class="text-[11px] font-islami text-slate-400" dir="rtl"></div>
         </div>
       </div>
 
@@ -385,12 +440,24 @@
     </header>
 
     <main class="max-w-7xl mx-auto px-4 py-5 space-y-5">
-      <!-- PANEL JAM WIB & TIMER 10 MENIT DISPLAY -->
+      <!-- PANEL JAM DINDING ARAB & TIMER 10 MENIT DISPLAY -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-5 card-dark rounded-2xl px-5 py-4 flex flex-col justify-center">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300/85">Waktu Indonesia Barat</div>
-          <div id="displayWibClock" class="font-serif-title text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-wide mt-0.5 leading-tight">--:-- WIB</div>
-          <div id="displayWibDate" class="text-xs sm:text-sm text-slate-400 mt-0.5">—</div>
+        <div class="lg:col-span-5 card-dark rounded-2xl px-4 sm:px-5 py-3.5 flex items-center gap-4">
+          <svg class="w-24 h-24 sm:w-28 sm:h-28 shrink-0" viewBox="0 0 120 120" dir="ltr" aria-label="ساعة حائط بتوقيت غرب إندونيسيا">
+            <use href="#clock-face-arab"></use>
+            <line id="displayClockHour" x1="60" y1="60" x2="60" y2="34" stroke="#facc15" stroke-width="3.8" stroke-linecap="round"/>
+            <line id="displayClockMin" x1="60" y1="60" x2="60" y2="21" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round"/>
+            <line id="displayClockSec" x1="60" y1="69" x2="60" y2="15" stroke="#10b981" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="3.4" fill="#facc15" stroke="#091017" stroke-width="1.2"/>
+          </svg>
+          <div class="min-w-0 flex-1 text-right" dir="rtl">
+            <div class="font-islami text-xs sm:text-sm font-bold text-amber-300/95">توقيت غرب إندونيسيا</div>
+            <div class="font-islami text-2xl sm:text-3xl font-bold text-white leading-tight mt-0.5 flex items-baseline justify-start gap-1.5 flex-wrap">
+              <span id="displayClockDigits" dir="ltr"></span>
+              <span id="displayClockPeriod" class="text-base sm:text-lg text-amber-300 font-semibold"></span>
+            </div>
+            <div id="displayWibDate" class="font-islami text-xs sm:text-sm text-slate-300 mt-0.5 truncate">—</div>
+          </div>
         </div>
 
         <div id="displayTimerBox" class="lg:col-span-7 card-dark rounded-2xl px-5 py-4 flex flex-col justify-between gap-2.5 border-emerald-500/35">
@@ -508,13 +575,24 @@
           <button onclick="logout()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 cursor-pointer">Keluar</button>
         </div>
       </div>
-      <!-- BARIS RINGKAS JAM WIB & TIMER 10 MENIT -->
+      <!-- BARIS RINGKAS JAM DINDING ARAB & TIMER 10 MENIT -->
       <div class="border-t border-slate-800/90 bg-[#0b1219]/95">
         <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">Jam:</span>
-            <span id="hdrWibClock" class="font-bold text-amber-300 tabular-nums whitespace-nowrap">--:--:-- WIB</span>
-            <span id="hdrWibDate" class="text-[11px] text-slate-400 hidden md:inline truncate"></span>
+            <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0" viewBox="0 0 120 120" dir="ltr" aria-label="ساعة حائط بتوقيت غرب إندونيسيا">
+              <use href="#clock-face-arab"></use>
+              <line id="hdrClockHour" x1="60" y1="60" x2="60" y2="34" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+              <line id="hdrClockMin" x1="60" y1="60" x2="60" y2="21" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+              <line id="hdrClockSec" x1="60" y1="69" x2="60" y2="15" stroke="#10b981" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="60" cy="60" r="3.6" fill="#facc15" stroke="#091017" stroke-width="1.2"/>
+            </svg>
+            <div class="min-w-0 leading-tight" dir="rtl">
+              <div class="font-islami font-bold text-amber-300 text-sm sm:text-base whitespace-nowrap flex items-baseline gap-1">
+                <span id="hdrClockDigits" dir="ltr"></span>
+                <span id="hdrClockPeriod" class="text-xs"></span>
+              </div>
+              <div id="hdrWibDate" class="font-islami text-[11px] text-slate-400 hidden md:block truncate"></div>
+            </div>
           </div>
           <div id="hdrTimerBox" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">Timer:</span>
@@ -679,7 +757,7 @@
         <div class="card-dark rounded-2xl p-5 space-y-3 border-amber-400/35">
           <h2 class="font-serif-title font-bold text-lg text-white">Halaman Display Hasil Live (Tanpa Password)</h2>
           <p class="text-xs sm:text-sm text-slate-300">
-            Bagikan tautan ini ke laptop panggung, operator videotron, atau panitia agar bisa memantau perolehan nilai, jam WIB, dan timer 10 menit tanpa login PIN.
+            Bagikan tautan ini ke laptop panggung, operator videotron, atau panitia agar bisa memantau perolehan nilai, jam dinding Arab, dan timer 10 menit tanpa login PIN.
           </p>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="openDisplayMode()" class="px-4 py-2 rounded-xl btn-gold text-xs cursor-pointer">Buka Display Hasil</button>
@@ -993,7 +1071,7 @@
     let pendingImportRows = [];
     let pendingImportSource = '';
 
-    // Timer & Jam WIB (1 interval tunggal hemat baterai)
+    // Jam Dinding Arab & Timer 10 Menit (1 interval tunggal hemat baterai)
     let clockInterval = null;
     let lastWibTimeStr = '';
     let lastWibDateStr = '';
@@ -1004,6 +1082,22 @@
 
     // Tracker animasi random number ringan (hanya berjalan ~0.56 detik saat nilai berubah)
     const scoreAnimTimers = new Map();
+
+    const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    const ARABIC_DAYS = {
+      Sun: 'الأحد',
+      Mon: 'الإثنين',
+      Tue: 'الثلاثاء',
+      Wed: 'الأربعاء',
+      Thu: 'الخميس',
+      Fri: 'الجمعة',
+      Sat: 'السبت'
+    };
+    const ARABIC_MONTHS = [
+      '', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
     const wibTimeFmt = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Jakarta',
       hour: '2-digit',
@@ -1011,13 +1105,40 @@
       second: '2-digit',
       hourCycle: 'h23'
     });
-    const wibDateFmt = new Intl.DateTimeFormat('id-ID', {
+    const wibDatePartsFmt = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Jakarta',
-      weekday: 'long',
+      weekday: 'short',
       day: 'numeric',
-      month: 'long',
+      month: 'numeric',
       year: 'numeric'
     });
+
+    function toArabicDigits(val) {
+      return String(val ?? '').replace(/\d/g, d => ARABIC_DIGITS[d]);
+    }
+
+    function formatArabicDate(now) {
+      try {
+        const parts = wibDatePartsFmt.formatToParts(now);
+        const pick = t => (parts.find(p => p.type === t) || {}).value || '';
+        const dayName = ARABIC_DAYS[pick('weekday')] || '';
+        const d = toArabicDigits(pick('day'));
+        const m = ARABIC_MONTHS[parseInt(pick('month'), 10)] || '';
+        const y = toArabicDigits(pick('year'));
+        return dayName ? `${dayName}، ${d} ${m} ${y}` : `${d} ${m} ${y}`;
+      } catch {
+        return '';
+      }
+    }
+
+    function setClockHands(prefix, hourDeg, minDeg, secDeg) {
+      const hEl = document.getElementById(`${prefix}ClockHour`);
+      const mEl = document.getElementById(`${prefix}ClockMin`);
+      const sEl = document.getElementById(`${prefix}ClockSec`);
+      if (hEl) hEl.setAttribute('transform', `rotate(${hourDeg.toFixed(1)} 60 60)`);
+      if (mEl) mEl.setAttribute('transform', `rotate(${minDeg.toFixed(1)} 60 60)`);
+      if (sEl) sEl.setAttribute('transform', `rotate(${secDeg} 60 60)`);
+    }
 
     // ==================== HELPER ====================
     function escapeHtml(str) {
@@ -1157,7 +1278,7 @@
       return `${location.href.split('#')[0].split('?')[0]}#display`;
     }
 
-    // ==================== JAM WIB & TIMER 10 MENIT (RINGAN) ====================
+    // ==================== JAM DINDING ARAB & TIMER 10 MENIT (RINGAN) ====================
     function getTimerRemainingMs(nowMs = Date.now()) {
       const t = state.timer || DEFAULT_TIMER;
       if (t.status === 'running') {
@@ -1180,24 +1301,54 @@
       const now = new Date();
       const nowMs = now.getTime();
 
-      // 1. Jam WIB
-      const timeStr = `${wibTimeFmt.format(now)} WIB`;
-      if (forceUpdate || timeStr !== lastWibTimeStr) {
-        lastWibTimeStr = timeStr;
-        const lClock = document.getElementById('loginWibClock');
-        const hClock = document.getElementById('hdrWibClock');
-        const dClock = document.getElementById('displayWibClock');
-        if (lClock) lClock.textContent = timeStr;
-        if (hClock) hClock.textContent = timeStr;
-        if (dClock) dClock.textContent = timeStr;
+      // 1. Jam Dinding Analog Bahasa Arab (Asia/Jakarta — WIB)
+      const timeRaw = wibTimeFmt.format(now); // contoh: "04:09:15"
+      if (forceUpdate || timeRaw !== lastWibTimeStr) {
+        lastWibTimeStr = timeRaw;
+        const [hhStr = '00', mmStr = '00', ssStr = '00'] = timeRaw.split(':');
+        const h24 = parseInt(hhStr, 10) || 0;
+        const m = parseInt(mmStr, 10) || 0;
+        const s = parseInt(ssStr, 10) || 0;
+
+        const secDeg = s * 6;
+        const minDeg = m * 6 + s * 0.1;
+        const hourDeg = (h24 % 12) * 30 + m * 0.5;
+
+        const h12 = (h24 % 12) === 0 ? 12 : (h24 % 12);
+        const arabicDigitsStr = `${toArabicDigits(String(h12).padStart(2, '0'))}:${toArabicDigits(mmStr)}:${toArabicDigits(ssStr)}`;
+        const periodFull = h24 < 12 ? 'صباحاً' : 'مساءً';
+        const periodShort = h24 < 12 ? 'ص' : 'م';
+
+        // Hanya perbarui jam pada tampilan yang sedang aktif agar hemat baterai
+        if (isPublicDisplay) {
+          setClockHands('display', hourDeg, minDeg, secDeg);
+          const dDig = document.getElementById('displayClockDigits');
+          const dPer = document.getElementById('displayClockPeriod');
+          if (dDig) dDig.textContent = arabicDigitsStr;
+          if (dPer) dPer.textContent = periodFull;
+        } else if (sessionRole) {
+          setClockHands('hdr', hourDeg, minDeg, secDeg);
+          const hDig = document.getElementById('hdrClockDigits');
+          const hPer = document.getElementById('hdrClockPeriod');
+          if (hDig) hDig.textContent = arabicDigitsStr;
+          if (hPer) hPer.textContent = periodShort;
+        } else {
+          setClockHands('login', hourDeg, minDeg, secDeg);
+          const lDig = document.getElementById('loginClockDigits');
+          const lPer = document.getElementById('loginClockPeriod');
+          if (lDig) lDig.textContent = arabicDigitsStr;
+          if (lPer) lPer.textContent = periodFull;
+        }
       }
 
-      const dateStr = wibDateFmt.format(now);
+      const dateStr = formatArabicDate(now);
       if (forceUpdate || dateStr !== lastWibDateStr) {
         lastWibDateStr = dateStr;
+        const lDate = document.getElementById('loginWibDate');
         const hDate = document.getElementById('hdrWibDate');
         const dDate = document.getElementById('displayWibDate');
-        if (hDate) hDate.textContent = `• ${dateStr}`;
+        if (lDate) lDate.textContent = dateStr ? `${dateStr} • توقيت غرب إندونيسيا` : 'توقيت غرب إندونيسيا';
+        if (hDate) hDate.textContent = dateStr;
         if (dDate) dDate.textContent = dateStr;
       }
 
@@ -1932,6 +2083,7 @@
         applySessionRole();
       } else {
         document.getElementById('loginView').classList.remove('hidden');
+        tickClockAndTimer(true);
       }
     }
 
@@ -2029,6 +2181,7 @@
         tabAdmin.classList.add('hidden');
         switchTab('input');
       }
+      tickClockAndTimer(true);
       renderAll(false);
     }
 
@@ -2046,6 +2199,7 @@
       document.getElementById('displayShell').classList.add('hidden');
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
+      tickClockAndTimer(true);
     }
 
     function switchTab(tab) {
@@ -3517,7 +3671,6 @@
 
     function initApp() {
       updateEventTitles();
-      startClockLoop();
 
       const pinInput = document.getElementById('loginPin');
       if (pinInput) {
@@ -3561,7 +3714,6 @@
       });
 
       state = loadLocalState();
-      tickClockAndTimer(true);
 
       const savedRole = sessionStorage.getItem(SESSION_ROLE_KEY);
       if (savedRole && (savedRole === 'admin' || JUDGE_KEYS.includes(savedRole))) {
@@ -3575,6 +3727,8 @@
       } else {
         renderAll(false);
       }
+
+      startClockLoop();
 
       const detectedUrl = getConfiguredFirebaseUrl();
       if (detectedUrl) connectFirebase(detectedUrl);
