@@ -160,6 +160,14 @@
     }
     .score-rolling {
       color: #fde047 !important;
+      text-shadow: 0 0 8px rgba(253,224,71,.95), 0 0 20px rgba(251,191,36,.75);
+      filter: drop-shadow(0 0 7px rgba(253,224,71,.8));
+      transition: color .9s ease, text-shadow .9s ease, filter .9s ease;
+      animation: scoreGlow 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes scoreGlow {
+      from { text-shadow: 0 0 5px rgba(253,224,71,.55), 0 0 10px rgba(251,191,36,.35); }
+      to { text-shadow: 0 0 12px rgba(253,224,71,1), 0 0 26px rgba(251,191,36,.9); }
     }
     .row-flash {
       animation: rowSoftFlash 0.85s ease-out;
@@ -369,6 +377,7 @@
         <div class="relative mt-2 text-xs text-slate-400">Waktu Indonesia Barat</div>
       </div>
       <div class="text-xs text-slate-400">Timer Penampilan • 10 Menit</div>
+      <div id="timerKeeperGroup" class="text-sm text-amber-200 font-bold mt-2">Group: —</div>
       <div id="timerKeeperNumber" class="font-serif-title text-7xl sm:text-8xl font-bold text-emerald-300 tabular-nums py-5">10:00</div>
       <div id="timerKeeperStatus" class="text-sm font-bold text-emerald-300">SIAP</div>
       <div class="flex gap-3 justify-center">
@@ -426,6 +435,7 @@
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Timer Penampilan (10 Menit)</span>
                 <span id="displayTimerState" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-emerald-300 border border-emerald-400/35">SIAP</span>
               </div>
+              <div id="displayTimerGroup" class="text-xs sm:text-sm text-amber-200 font-bold mt-1">Group: —</div>
               <div id="displayTimerText" class="font-serif-title text-4xl sm:text-5xl font-bold text-emerald-300 tabular-nums leading-none mt-1">10:00</div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -1246,7 +1256,7 @@
       const t = state.timer || DEFAULT_TIMER;
       const remMs = getTimerRemainingMs(nowMs);
       const timerStr = formatCountdownMMSS(remMs);
-      const visibleCue = remMs > 9 * 60000 || (remMs <= 5 * 60000 && remMs > 4 * 60000 + 40000) || remMs <= 70000;
+      const visibleCue = true; // timer selalu terlihat; fase hanya mengubah warna
       const isExpired = t.status === 'running' && remMs <= 0;
 
       let phase = 'ready';
@@ -1267,11 +1277,17 @@
       }
 
       const keeperNum = document.getElementById('timerKeeperNumber');
+      const selectedGroupText = document.getElementById('pesertaSelect')?.selectedOptions?.[0]?.textContent?.trim() || 'Belum dipilih';
+      const groupLabel = `Group: ${selectedGroupText}`;
+      const keeperGroup = document.getElementById('timerKeeperGroup');
+      const displayGroup = document.getElementById('displayTimerGroup');
+      if (keeperGroup) keeperGroup.textContent = groupLabel;
+      if (displayGroup) displayGroup.textContent = groupLabel;
       const keeperClock = document.getElementById('timerKeeperClock');
       if (keeperClock) keeperClock.textContent = wibTimeFmt.format(now);
       [document.getElementById('hdrTimerText'), document.getElementById('displayTimerText'), keeperNum].forEach(el => {
         if (!el) return; el.classList.toggle('opacity-0', !visibleCue); el.classList.toggle('scale-90', !visibleCue);
-        el.classList.toggle('opacity-100', visibleCue); el.classList.toggle('scale-100', visibleCue); el.style.transition = 'opacity .45s ease, transform .45s ease, color .35s ease';
+        el.classList.toggle('opacity-100', visibleCue); el.classList.toggle('scale-100', visibleCue); el.style.transition = 'opacity .45s ease, transform .45s ease, color 1s ease, text-shadow 1s ease';
       });
       if (!forceUpdate && timerStr !== lastSoundTimerStr && visibleCue) playTimerTone(remMs <= 70000 ? 560 : 760, 0.035, 0.018);
       lastSoundTimerStr = timerStr;
@@ -1401,7 +1417,7 @@
         if (!el) return;
         el.classList.toggle('opacity-0', !visibleCue); el.classList.toggle('scale-90', !visibleCue);
         el.classList.toggle('opacity-100', visibleCue); el.classList.toggle('scale-100', visibleCue);
-        el.style.transition = 'opacity .45s ease, transform .45s ease, color .35s ease';
+        el.style.transition = 'opacity .45s ease, transform .45s ease, color 1s ease, text-shadow 1s ease';
       });
       const keeperNumber = document.getElementById('timerKeeperNumber');
       if (keeperNumber) keeperNumber.className = `font-serif-title text-7xl sm:text-8xl font-bold tabular-nums py-5 ${phase === 'run-crit' || phase === 'done' ? 'text-rose-400' : phase === 'run-warn' ? 'text-amber-300' : 'text-emerald-300'} ${visibleCue ? 'opacity-100 scale-100' : 'opacity-0 scale-90'}`;
@@ -1499,7 +1515,7 @@
       }
 
       let step = 0;
-      const totalSteps = 8; // ~560ms @ 70ms/tick (~14 FPS, hemat baterai)
+      const totalSteps = 18; // perpindahan angka lebih lambat agar terbaca
       el.classList.add('score-rolling');
 
       const span = Math.max(8, Math.min(28, (maxVal - minVal) * 0.25));
@@ -1526,6 +1542,7 @@
 
     function animateChangedScores(rows, changedIds, mode, prefix) {
       if (changedIds.size === 0 || document.hidden) return;
+      playTimerTone(880, 0.075, 0.035);
       const maxTotal = mode === 'weighted' ? 100 : EQUAL_MAX_TOTAL;
       const isWeighted = mode === 'weighted';
       const totalFmt = v => fmtNum(v, isWeighted);
@@ -2764,6 +2781,7 @@
       const modeText = mode === 'weighted'
         ? 'Berbobot Normalisasi 100 (Vocal 40% • Instrumen 35% • Performance 25%)'
         : `Jumlah Langsung 3 Juri (Maks. ${EQUAL_MAX_TOTAL}: Vocal 95 + Instrumen 85 + Performance 75)`;
+      const timerDurationText = formatCountdownMMSS((state.timer || DEFAULT_TIMER).durationMs || DEFAULT_TIMER);
       const nowStr = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'long', timeStyle: 'short' }) + ' WIB';
 
       const sections = JUDGE_KEYS.map(jKey => {
@@ -2834,6 +2852,7 @@
               <div style="font-size:14.5px; font-weight:700;">${escapeHtml(row.name)}</div>
               <div>Judul Lagu 1: <b>${escapeHtml(row.song1 || '—')}</b> &nbsp;|&nbsp; Judul Lagu 2: <b>${escapeHtml(row.song2 || '—')}</b></div>
               <div style="font-size:9.5px; color:#475569;">${escapeHtml(modeText)}</div>
+              <div>Durasi Penampilan: <b>${escapeHtml(timerDurationText)}</b></div>
             </div>
             <div style="text-align:right; white-space:nowrap;">
               <div style="font-size:9.5px; text-transform:uppercase; color:#475569;">Skor Akhir (${row.judgesDone}/3 Juri)</div>
