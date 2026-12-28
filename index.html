@@ -6,7 +6,8 @@
   <meta name="color-scheme" content="dark" />
   <title>Festival Hadroh Garut Open 2026, Ponpes Almuawanah</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="./config.js?v=20261229b"></script>
+  <script src="./config.js?v=20261229c"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
@@ -150,25 +151,28 @@
       --c-performa: #38bdf8;
     }
 
-    /* Transisi ringan saja untuk grafik & highlight pembaruan */
+    /* Transisi ringan untuk grafik, highlight & angka random */
     .pct-bar-fill {
       transition: width 0.35s ease;
     }
     .podium-ring-arc {
       transition: stroke-dasharray 0.35s ease, stroke-dashoffset 0.35s ease;
     }
+    .score-rolling {
+      color: #fde047 !important;
+    }
     .row-flash {
-      animation: rowSoftFlash 0.9s ease-out;
+      animation: rowSoftFlash 0.85s ease-out;
     }
     @keyframes rowSoftFlash {
-      0% { background-color: rgba(234, 179, 8, 0.22); }
+      0% { background-color: rgba(234, 179, 8, 0.20); }
       100% { background-color: transparent; }
     }
     .card-flash {
-      animation: cardSoftFlash 0.9s ease-out;
+      animation: cardSoftFlash 0.85s ease-out;
     }
     @keyframes cardSoftFlash {
-      0% { border-color: rgba(253, 224, 71, 0.95); }
+      0% { border-color: rgba(253, 224, 71, 0.92); }
       100% { border-color: rgba(212, 175, 55, 0.35); }
     }
 
@@ -204,6 +208,7 @@
         color: #111827 !important;
       }
       body.print-mode-detail #appShell,
+      body.print-mode-detail #displayShell,
       body.print-mode-detail #loginView,
       body.print-mode-detail #detailModal {
         display: none !important;
@@ -212,7 +217,8 @@
         display: block !important;
       }
       body:not(.print-mode-detail) #printSheetArea,
-      body:not(.print-mode-detail) #detailModal {
+      body:not(.print-mode-detail) #detailModal,
+      body:not(.print-mode-detail) #displayShell {
         display: none !important;
       }
       body:not(.print-mode-detail) #view-klasemen,
@@ -296,6 +302,9 @@
         <p class="text-xs sm:text-sm text-slate-300">
           Penilaian Sistem Pilihan • Total Maks. <strong class="text-amber-400">255</strong> poin
         </p>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0b1219] border border-amber-400/30 text-amber-300 text-xs font-bold tabular-nums">
+          <span id="loginWibClock">--:--:-- WIB</span>
+        </div>
       </div>
 
       <div id="loginModeBanner" class="text-xs rounded-xl px-3.5 py-2.5 font-medium"></div>
@@ -329,15 +338,155 @@
         </button>
       </div>
 
-      <div class="pt-2 border-t border-slate-700/60">
+      <div class="pt-3 border-t border-slate-700/60 space-y-2.5">
+        <button
+          type="button"
+          onclick="openDisplayMode()"
+          class="w-full py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 text-xs sm:text-sm font-bold cursor-pointer"
+        >
+          Display Hasil Live (Tanpa PIN)
+        </button>
         <p id="loginPinHint" class="text-xs text-slate-400 text-center">
-          PIN bawaan: Vocal <b class="text-amber-400">1111</b> • Instrumen <b class="text-emerald-400">2222</b> • Performance <b class="text-sky-400">3333</b> • Admin <b class="text-white">0000</b>
+          Masukkan PIN resmi panitia sesuai bidang akses Anda.
         </p>
       </div>
     </div>
   </div>
 
-  <!-- APP SHELL -->
+  <!-- DISPLAY HASIL LIVE (TANPA PASSWORD) -->
+  <div id="displayShell" class="hidden relative z-10 min-h-screen">
+    <header class="bg-[#0f161e] border-b border-amber-500/30 sticky top-0 z-30 no-print">
+      <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-6 h-9 text-amber-400 shrink-0 hidden sm:block"><use href="#icon-darbuka"></use></svg>
+          <span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/35 text-amber-300 text-[11px] font-bold flex items-center gap-1.5 shrink-0">
+            <span id="displaySyncDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="displaySyncStatus">Memuat...</span>
+          </span>
+          <div class="min-w-0">
+            <h1 id="displayEventTitle" class="font-serif-title font-bold text-sm sm:text-lg text-white truncate leading-tight">
+              Festival Hadroh Garut Open 2026, Ponpes Almuawanah
+            </h1>
+            <div class="text-[11px] text-amber-300/85 truncate">Display Perolehan Nilai Live • Tanpa Password</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="copyDisplayUrl()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-slate-200 text-xs font-semibold cursor-pointer">
+            Salin Link
+          </button>
+          <button type="button" id="displayFullscreenBtn" onclick="toggleDisplayFullscreen()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-bold cursor-pointer">
+            Layar Penuh
+          </button>
+          <button type="button" id="displayBackBtn" onclick="exitDisplayMode()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-slate-200 text-xs font-semibold cursor-pointer">
+            Masuk Juri/Admin
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-5 space-y-5">
+      <!-- PANEL JAM WIB & TIMER 10 MENIT DISPLAY -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 card-dark rounded-2xl px-5 py-4 flex flex-col justify-center">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300/85">Waktu Indonesia Barat</div>
+          <div id="displayWibClock" class="font-serif-title text-3xl sm:text-4xl font-bold text-white tabular-nums tracking-wide mt-0.5 leading-tight">--:--:-- WIB</div>
+          <div id="displayWibDate" class="text-xs sm:text-sm text-slate-400 mt-0.5">—</div>
+        </div>
+
+        <div id="displayTimerBox" class="lg:col-span-7 card-dark rounded-2xl px-5 py-4 flex flex-col justify-between gap-2.5 border-emerald-500/35">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Timer Penampilan (10 Menit)</span>
+                <span id="displayTimerState" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-emerald-300 border border-emerald-400/35">SIAP</span>
+              </div>
+              <div id="displayTimerText" class="font-serif-title text-4xl sm:text-5xl font-bold text-emerald-300 tabular-nums leading-none mt-1">10:00</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="displayTimerToggleBtn" onclick="toggleStageTimer()" class="px-4 py-2 rounded-xl btn-gold text-xs sm:text-sm cursor-pointer">
+                Mulai
+              </button>
+              <button type="button" id="displayTimerResetBtn" onclick="resetStageTimer()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-slate-200 text-xs sm:text-sm font-bold cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-700/60">
+            <div id="displayTimerBar" class="pct-bar-fill h-full rounded-full bg-emerald-400" style="width:100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HEADER PEROLEHAN NILAI DISPLAY -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-white leading-tight">Perolehan Nilai</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Pembaruan otomatis realtime • Sentuh grup untuk rincian nilai</p>
+        </div>
+        <span id="displayModeBadge" class="px-3 py-1.5 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30 text-xs font-bold"></span>
+      </div>
+
+      <!-- PODIUM LINGKARAN DISPLAY -->
+      <div class="py-1">
+        <div id="displayPodiumGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-end"></div>
+        <div class="flex flex-wrap items-center justify-center gap-5 mt-5 pt-3 border-t border-slate-700/60 text-xs sm:text-sm font-semibold text-slate-200">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span id="displayLegendV">Vocal (Maks 95)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span id="displayLegendA">Instrumen (Maks 85)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+            <span id="displayLegendP">Performance (Maks 75)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRAFIK PERSENTASE DISPLAY -->
+      <div class="card-dark rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/60 pb-2.5">
+          <div>
+            <h3 class="font-serif-title text-base sm:text-lg font-bold text-white">Grafik Persentase Perolehan Nilai</h3>
+            <p class="text-xs text-slate-400">Skala capaian <b class="text-amber-300">0% – 100%</b> dari total skor maksimal</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold">Skala 100%</span>
+        </div>
+        <div class="hidden sm:grid sm:grid-cols-12 gap-3 text-[10px] font-bold text-slate-400 tabular-nums px-1">
+          <div class="sm:col-span-4">Peserta</div>
+          <div class="sm:col-span-6 flex justify-between">
+            <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+          </div>
+          <div class="sm:col-span-2 text-right">Capaian %</div>
+        </div>
+        <div id="displayPercentChartBody" class="space-y-3"></div>
+      </div>
+
+      <!-- TABEL PEROLEHAN NILAI DISPLAY -->
+      <div class="card-dark rounded-2xl overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-[#0f161e] text-amber-300/95 text-xs uppercase border-b border-slate-700/70">
+            <tr>
+              <th class="px-3 py-3 text-center w-14">Rank</th>
+              <th class="px-3 py-3">Peserta</th>
+              <th class="px-3 py-3 text-right">Vocal</th>
+              <th class="px-3 py-3 text-right">Instrumen</th>
+              <th class="px-3 py-3 text-right">Performance</th>
+              <th class="px-3 py-3 text-right">Penalti</th>
+              <th class="px-3 py-3 text-right">Skor Akhir</th>
+              <th class="px-3 py-3 text-center">Juri</th>
+              <th class="px-3 py-3 text-center no-print">Rincian</th>
+            </tr>
+          </thead>
+          <tbody id="displayLeaderboardBody" class="divide-y divide-slate-700/50"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- APP SHELL (JURI & ADMIN) -->
   <div id="appShell" class="hidden relative z-10">
     <header class="bg-[#0f161e] border-b border-amber-500/25 sticky top-0 z-30 no-print">
       <div class="max-w-6xl mx-auto px-4 min-h-14 py-2 flex items-center justify-between gap-2">
@@ -357,6 +506,27 @@
           <button onclick="switchTab('klasemen')" id="tabBtn-klasemen" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Perolehan Nilai</button>
           <button onclick="switchTab('admin')" id="tabBtn-admin" class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Admin</button>
           <button onclick="logout()" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 cursor-pointer">Keluar</button>
+        </div>
+      </div>
+      <!-- BARIS RINGKAS JAM WIB & TIMER 10 MENIT -->
+      <div class="border-t border-slate-800/90 bg-[#0b1219]/95">
+        <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">Jam:</span>
+            <span id="hdrWibClock" class="font-bold text-amber-300 tabular-nums whitespace-nowrap">--:--:-- WIB</span>
+            <span id="hdrWibDate" class="text-[11px] text-slate-400 hidden md:inline truncate"></span>
+          </div>
+          <div id="hdrTimerBox" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">Timer:</span>
+            <span id="hdrTimerStatus" class="hidden sm:inline px-1.5 py-0.5 rounded bg-slate-800 border border-emerald-400/30 text-[10px] font-bold text-emerald-300">SIAP</span>
+            <span id="hdrTimerText" class="px-2 py-0.5 rounded-md bg-[#0f1722] border border-emerald-500/40 font-bold text-emerald-300 tabular-nums text-xs sm:text-sm leading-tight">10:00</span>
+            <button type="button" id="hdrTimerToggleBtn" onclick="toggleStageTimer()" title="Mulai / Jeda Timer 10 Menit" aria-label="Mulai atau jeda timer" class="px-2 py-0.5 rounded-md bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] cursor-pointer">
+              ▶
+            </button>
+            <button type="button" id="hdrTimerResetBtn" onclick="resetStageTimer()" title="Reset Timer ke 10:00" aria-label="Reset timer" class="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-slate-200 font-bold text-[11px] cursor-pointer">
+              ↺
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -438,9 +608,10 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 no-print">
             <span id="modeBadge" class="px-3 py-1.5 rounded-full bg-slate-800 text-amber-300 border border-amber-400/30 text-xs font-bold"></span>
+            <button onclick="openDisplayMode()" class="px-3.5 py-1.5 rounded-xl border border-emerald-500/45 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 text-xs font-bold cursor-pointer">Display Hasil</button>
             <button onclick="exportCsv()" class="px-3.5 py-1.5 rounded-xl btn-gold text-xs cursor-pointer">Export CSV</button>
             <button onclick="printLeaderboard()" class="px-3.5 py-1.5 rounded-xl border border-slate-600 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">Cetak Rekap</button>
-            <button onclick="printAllGroupSheets()" class="px-3.5 py-1.5 rounded-xl border border-emerald-500/45 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 text-xs font-bold cursor-pointer">Cetak Semua Grup</button>
+            <button onclick="printAllGroupSheets()" class="px-3.5 py-1.5 rounded-xl border border-sky-500/45 bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 text-xs font-bold cursor-pointer">Cetak Semua Grup</button>
           </div>
         </div>
 
@@ -505,6 +676,17 @@
 
       <!-- ADMIN VIEW -->
       <section id="view-admin" class="hidden space-y-4">
+        <div class="card-dark rounded-2xl p-5 space-y-3 border-amber-400/35">
+          <h2 class="font-serif-title font-bold text-lg text-white">Halaman Display Hasil Live (Tanpa Password)</h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Bagikan tautan ini ke laptop panggung, operator videotron, atau panitia agar bisa memantau perolehan nilai, jam WIB, dan timer 10 menit tanpa login PIN.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openDisplayMode()" class="px-4 py-2 rounded-xl btn-gold text-xs cursor-pointer">Buka Display Hasil</button>
+            <button type="button" onclick="copyDisplayUrl()" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-bold cursor-pointer">Salin Link Display (#display)</button>
+          </div>
+        </div>
+
         <div class="card-dark rounded-2xl p-5 space-y-3">
           <h2 class="font-serif-title font-bold text-lg text-white">Koneksi Firebase Realtime</h2>
           <p class="text-xs sm:text-sm text-slate-300">URL utama dibaca otomatis dari <code class="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded font-semibold">window.HADROH_CONFIG</code> di <code class="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded font-semibold">config.js</code> sehingga 3 HP juri tersinkron otomatis tanpa copy-paste.</p>
@@ -524,8 +706,94 @@
           </select>
         </div>
 
+        <!-- IMPOR DATA PESERTA DARI EXCEL -->
+        <div class="card-dark rounded-2xl p-5 space-y-4 border-emerald-500/30">
+          <div class="flex flex-wrap items-start justify-between gap-2.5">
+            <div>
+              <h2 class="font-serif-title font-bold text-lg text-white">Impor Data Peserta dari Excel</h2>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Unggah file <b class="text-emerald-300">.xlsx / .xls / .csv</b> atau tempel langsung baris dari Excel / Google Sheets.
+              </p>
+            </div>
+            <button type="button" onclick="downloadParticipantTemplate()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-bold cursor-pointer shrink-0">
+              Download Template Excel
+            </button>
+          </div>
+
+          <div class="text-[11px] text-slate-300 bg-[#0b1219] border border-slate-700/70 rounded-xl px-3.5 py-2.5">
+            Urutan kolom yang didukung: <b class="text-amber-300">Nomor Undian</b> | <b class="text-amber-300">Nama Group</b> | Alamat | Judul Lagu 1 | Judul Lagu 2
+            <span class="block text-slate-400 mt-0.5">Nama kolom terdeteksi otomatis meski pakai baris judul atau tanpa baris judul.</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-7">
+              <label class="block text-xs font-bold text-slate-200 mb-1.5">Pilih File Excel / CSV</label>
+              <input
+                id="excelFileInput"
+                type="file"
+                accept=".xlsx,.xls,.csv,.tsv,.txt"
+                onchange="handleExcelFileSelect(event)"
+                class="w-full input-dark rounded-xl px-3 py-2 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-slate-950 file:font-bold file:text-xs file:cursor-pointer cursor-pointer"
+              />
+            </div>
+            <div class="md:col-span-5">
+              <label class="block text-xs font-bold text-slate-200 mb-1.5">Mode Impor</label>
+              <select id="importModeSelect" onchange="updateImportModeUI()" class="w-full input-dark rounded-xl px-3 py-2 text-xs font-semibold">
+                <option value="merge">Tambah / Perbarui (simpan nilai juri)</option>
+                <option value="replace">Ganti seluruh daftar peserta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="excelPasteInput" class="text-xs font-bold text-slate-200">Atau Tempel (Copy-Paste) Langsung dari Excel / Sheets</label>
+              <button type="button" onclick="parsePasteImport()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/35 text-amber-200 text-[11px] font-bold cursor-pointer">
+                Baca Data Tempel
+              </button>
+            </div>
+            <textarea
+              id="excelPasteInput"
+              rows="3"
+              placeholder="Contoh tempel dari Excel (pisahkan kolom dengan Tab):&#10;01	Al-Falah Hadroh	Garut Kota	Sholawat Badar	Ya Nabi Salam Alaika"
+              class="w-full input-dark rounded-xl px-3 py-2 text-xs font-mono"
+            ></textarea>
+          </div>
+
+          <p id="importMsg" class="text-xs hidden"></p>
+
+          <!-- PRATINJAU HASIL BACA EXCEL -->
+          <div id="importPreviewBox" class="hidden rounded-xl border border-amber-400/35 bg-[#0b1219] overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-700/70 flex flex-wrap items-center justify-between gap-2">
+              <div id="importPreviewSummary" class="text-xs font-bold text-amber-300"></div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="confirmImportBtn" onclick="confirmImportParticipants()" class="px-4 py-1.5 rounded-lg btn-gold text-xs cursor-pointer">
+                  Konfirmasi Impor
+                </button>
+                <button type="button" onclick="clearImportPreview()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold cursor-pointer">
+                  Batal
+                </button>
+              </div>
+            </div>
+            <div class="max-h-60 overflow-auto">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-900 text-slate-300 uppercase text-[10px] sticky top-0 border-b border-slate-700/70">
+                  <tr>
+                    <th class="px-3 py-2 w-16">No</th>
+                    <th class="px-3 py-2">Nama Group</th>
+                    <th class="px-3 py-2">Alamat</th>
+                    <th class="px-3 py-2">Judul Lagu 1</th>
+                    <th class="px-3 py-2">Judul Lagu 2</th>
+                  </tr>
+                </thead>
+                <tbody id="importPreviewBody" class="divide-y divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
         <div class="card-dark rounded-2xl p-5 space-y-3">
-          <h2 class="font-serif-title font-bold text-lg text-white">Tambah Group Peserta</h2>
+          <h2 class="font-serif-title font-bold text-lg text-white">Tambah Group Peserta (Manual)</h2>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <input id="newNo" type="text" placeholder="Nomor Undian (mis. 04)" class="input-dark rounded-xl px-3.5 py-2 text-sm" />
             <input id="newName" type="text" placeholder="Nama Group Hadroh" class="input-dark rounded-xl px-3.5 py-2 text-sm" />
@@ -540,7 +808,10 @@
         </div>
 
         <div class="card-dark rounded-2xl overflow-hidden">
-          <div class="px-5 py-3 bg-[#0f161e] text-amber-300 border-b border-slate-700/70 font-bold text-sm">Daftar Peserta</div>
+          <div class="px-5 py-3 bg-[#0f161e] text-amber-300 border-b border-slate-700/70 font-bold text-sm flex items-center justify-between gap-2">
+            <span>Daftar Peserta</span>
+            <span id="adminParticipantCount" class="text-xs text-slate-300 font-semibold tabular-nums"></span>
+          </div>
           <div id="adminParticipantsList" class="divide-y divide-slate-700/50"></div>
         </div>
       </section>
@@ -588,6 +859,7 @@
     const FB_URL_KEY = 'hadroh_gh_fb_url_v1';
     const SESSION_ROLE_KEY = 'hadroh_gh_session_role_v1';
     const DB_NODE = 'hadroh_garut_open_2026';
+    const TIMER_DURATION_MS = 10 * 60 * 1000; // 10 menit
 
     const DEFAULT_PINS = {
       vokal: '1111',
@@ -615,7 +887,7 @@
       performa: String((CFG_OBJ.JUDGES && CFG_OBJ.JUDGES.performa) || DEFAULT_JUDGES.performa)
     };
 
-    // ==================== KATEGORI PENILAIAN PILIHAN (SESUAI FORM PDF) ====================
+    // ==================== KATEGORI PENILAIAN PILIHAN ====================
     const JUDGE_META = {
       vokal: {
         label: 'Bidang Vocal',
@@ -688,16 +960,26 @@
       p_03: { id: 'p_03', no: '03', name: 'Grup Hadroh Contoh 3', origin: 'Cisurupan', song1: '', song2: '' }
     };
 
+    const DEFAULT_TIMER = {
+      status: 'idle', // 'idle' | 'running' | 'paused'
+      durationMs: TIMER_DURATION_MS,
+      remainingMs: TIMER_DURATION_MS,
+      endAt: 0,
+      updatedAt: null
+    };
+
     let state = {
       settings: { mode: 'equal' },
       participants: {},
-      scores: {}
+      scores: {},
+      timer: Object.assign({}, DEFAULT_TIMER)
     };
 
     let firebaseUrl = '';
     let eventSource = null;
     let pollTimer = null;
     let sessionRole = null;
+    let isPublicDisplay = false;
     let activeTab = 'input';
     let hasLoadedOnce = false;
     let prevLeaderboardMap = new Map();
@@ -706,6 +988,36 @@
     let currentDraftItems = {};
     let hasUnsavedEdits = false;
     let renderedJudge = null;
+
+    // Antrean data impor Excel sebelum dikonfirmasi Admin
+    let pendingImportRows = [];
+    let pendingImportSource = '';
+
+    // Timer & Jam WIB (1 interval tunggal hemat baterai)
+    let clockInterval = null;
+    let lastWibTimeStr = '';
+    let lastWibDateStr = '';
+    let lastTimerStr = '';
+    let lastTimerPhase = '';
+    let timerExpiredKeyNotified = '';
+    let wakeLockObj = null;
+
+    // Tracker animasi random number ringan (hanya berjalan ~0.56 detik saat nilai berubah)
+    const scoreAnimTimers = new Map();
+    const wibTimeFmt = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23'
+    });
+    const wibDateFmt = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
 
     // ==================== HELPER ====================
     function escapeHtml(str) {
@@ -732,15 +1044,23 @@
       if (!iso) return '—';
       try {
         return new Date(iso).toLocaleString('id-ID', {
+          timeZone: 'Asia/Jakarta',
           hour: '2-digit',
           minute: '2-digit',
           second: '2-digit',
           day: '2-digit',
-          month: 'short'
-        });
+          month: 'short',
+          hourCycle: 'h23'
+        }) + ' WIB';
       } catch {
         return '—';
       }
+    }
+
+    function normNoKey(no) {
+      const s = String(no ?? '').trim();
+      if (/^\d+$/.test(s)) return `num:${Number(s)}`;
+      return `txt:${s.toLowerCase()}`;
     }
 
     function normalizeFirebaseUrl(raw) {
@@ -758,6 +1078,25 @@
       const fromConfigFile = getConfigFileFirebaseUrl();
       if (fromConfigFile) return fromConfigFile;
       return normalizeFirebaseUrl(localStorage.getItem(FB_URL_KEY) || '');
+    }
+
+    function normalizeTimer(raw) {
+      const t = (raw && typeof raw === 'object') ? raw : {};
+      const durationMs = Number.isFinite(Number(t.durationMs)) && Number(t.durationMs) >= 1000
+        ? Number(t.durationMs)
+        : TIMER_DURATION_MS;
+      const status = (t.status === 'running' || t.status === 'paused') ? t.status : 'idle';
+      const remainingMs = Number.isFinite(Number(t.remainingMs))
+        ? Math.max(0, Math.min(durationMs, Number(t.remainingMs)))
+        : durationMs;
+      const endAt = Number.isFinite(Number(t.endAt)) ? Number(t.endAt) : 0;
+      return {
+        status,
+        durationMs,
+        remainingMs,
+        endAt,
+        updatedAt: t.updatedAt || null
+      };
     }
 
     function normalizeState(raw) {
@@ -786,7 +1125,8 @@
         });
       }
       const scores = (safe.scores && typeof safe.scores === 'object') ? JSON.parse(JSON.stringify(safe.scores)) : {};
-      return { settings: { mode }, participants, scores };
+      const timer = normalizeTimer(safe.timer);
+      return { settings: { mode }, participants, scores, timer };
     }
 
     function getParticipantsSortedByNo() {
@@ -801,6 +1141,363 @@
         return el ? el.value : 'vokal';
       }
       return JUDGE_KEYS.includes(sessionRole) ? sessionRole : 'vokal';
+    }
+
+    function isDisplayRoute() {
+      const h = (location.hash || '').toLowerCase();
+      const sp = new URLSearchParams(location.search || '');
+      const qv = (sp.get('view') || sp.get('page') || '').toLowerCase();
+      return h === '#display' || h === '#hasil' || h === '#display-hasil' || qv === 'display' || qv === 'hasil' || sp.get('display') === '1';
+    }
+
+    function getShareDisplayUrl() {
+      if (location.origin && location.origin !== 'null') {
+        return `${location.origin}${location.pathname}#display`;
+      }
+      return `${location.href.split('#')[0].split('?')[0]}#display`;
+    }
+
+    // ==================== JAM WIB & TIMER 10 MENIT (RINGAN) ====================
+    function getTimerRemainingMs(nowMs = Date.now()) {
+      const t = state.timer || DEFAULT_TIMER;
+      if (t.status === 'running') {
+        return Math.max(0, t.endAt - nowMs);
+      }
+      if (t.status === 'paused') {
+        return Math.max(0, Math.min(t.durationMs, t.remainingMs));
+      }
+      return t.durationMs;
+    }
+
+    function formatCountdownMMSS(ms) {
+      const totalSec = Math.ceil(Math.max(0, ms) / 1000);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function tickClockAndTimer(forceUpdate = false) {
+      const now = new Date();
+      const nowMs = now.getTime();
+
+      // 1. Jam WIB
+      const timeStr = `${wibTimeFmt.format(now)} WIB`;
+      if (forceUpdate || timeStr !== lastWibTimeStr) {
+        lastWibTimeStr = timeStr;
+        const lClock = document.getElementById('loginWibClock');
+        const hClock = document.getElementById('hdrWibClock');
+        const dClock = document.getElementById('displayWibClock');
+        if (lClock) lClock.textContent = timeStr;
+        if (hClock) hClock.textContent = timeStr;
+        if (dClock) dClock.textContent = timeStr;
+      }
+
+      const dateStr = wibDateFmt.format(now);
+      if (forceUpdate || dateStr !== lastWibDateStr) {
+        lastWibDateStr = dateStr;
+        const hDate = document.getElementById('hdrWibDate');
+        const dDate = document.getElementById('displayWibDate');
+        if (hDate) hDate.textContent = `• ${dateStr}`;
+        if (dDate) dDate.textContent = dateStr;
+      }
+
+      // 2. Timer 10 Menit
+      const t = state.timer || DEFAULT_TIMER;
+      const remMs = getTimerRemainingMs(nowMs);
+      const timerStr = formatCountdownMMSS(remMs);
+      const isExpired = t.status === 'running' && remMs <= 0;
+
+      let phase = 'ready';
+      if (isExpired || (t.status === 'paused' && remMs <= 0)) phase = 'done';
+      else if (t.status === 'paused') phase = remMs <= 30000 ? 'paused-crit' : 'paused';
+      else if (t.status === 'running') {
+        if (remMs <= 30000) phase = 'run-crit';
+        else if (remMs <= 120000) phase = 'run-warn';
+        else phase = 'run-ok';
+      }
+
+      if (isExpired) {
+        const expKey = `${t.endAt}`;
+        if (timerExpiredKeyNotified !== expKey) {
+          timerExpiredKeyNotified = expKey;
+          showToast('Waktu Penampilan Habis', 'Timer 10:00 telah mencapai 00:00.', 'amber');
+        }
+      }
+
+      if (forceUpdate || timerStr !== lastTimerStr) {
+        lastTimerStr = timerStr;
+        const hTxt = document.getElementById('hdrTimerText');
+        const dTxt = document.getElementById('displayTimerText');
+        if (hTxt) hTxt.textContent = timerStr;
+        if (dTxt) dTxt.textContent = timerStr;
+
+        const bar = document.getElementById('displayTimerBar');
+        if (bar) {
+          const pct = t.durationMs > 0 ? Math.max(0, Math.min(100, (remMs / t.durationMs) * 100)) : 0;
+          bar.style.width = `${pct.toFixed(1)}%`;
+        }
+      }
+
+      if (forceUpdate || phase !== lastTimerPhase) {
+        lastTimerPhase = phase;
+
+        const hTxt = document.getElementById('hdrTimerText');
+        const hStat = document.getElementById('hdrTimerStatus');
+        const hToggle = document.getElementById('hdrTimerToggleBtn');
+
+        const dBox = document.getElementById('displayTimerBox');
+        const dTxt = document.getElementById('displayTimerText');
+        const dStat = document.getElementById('displayTimerState');
+        const dToggle = document.getElementById('displayTimerToggleBtn');
+        const dBar = document.getElementById('displayTimerBar');
+
+        const styleMap = {
+          ready: {
+            label: 'SIAP',
+            txtCls: 'text-emerald-300',
+            hdrBox: 'border-emerald-500/40 text-emerald-300',
+            statCls: 'bg-slate-800 text-emerald-300 border-emerald-400/35',
+            barCls: 'bg-emerald-400',
+            boxBorder: 'border-emerald-500/35',
+            hdrBtn: '▶',
+            dspBtn: 'Mulai'
+          },
+          'run-ok': {
+            label: 'BERJALAN',
+            txtCls: 'text-emerald-300',
+            hdrBox: 'border-emerald-400 text-emerald-300',
+            statCls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/50',
+            barCls: 'bg-emerald-400',
+            boxBorder: 'border-emerald-400/60',
+            hdrBtn: '❚❚',
+            dspBtn: 'Jeda'
+          },
+          'run-warn': {
+            label: 'SISA < 2 MNT',
+            txtCls: 'text-amber-300',
+            hdrBox: 'border-amber-400 text-amber-300',
+            statCls: 'bg-amber-500/20 text-amber-200 border-amber-400/50',
+            barCls: 'bg-amber-400',
+            boxBorder: 'border-amber-400/60',
+            hdrBtn: '❚❚',
+            dspBtn: 'Jeda'
+          },
+          'run-crit': {
+            label: 'SISA < 30 DTK',
+            txtCls: 'text-rose-400',
+            hdrBox: 'border-rose-400 text-rose-300',
+            statCls: 'bg-rose-500/20 text-rose-200 border-rose-400/50',
+            barCls: 'bg-rose-500',
+            boxBorder: 'border-rose-500/65',
+            hdrBtn: '❚❚',
+            dspBtn: 'Jeda'
+          },
+          paused: {
+            label: 'JEDA',
+            txtCls: 'text-amber-300',
+            hdrBox: 'border-amber-400/50 text-amber-300',
+            statCls: 'bg-amber-500/15 text-amber-200 border-amber-400/40',
+            barCls: 'bg-amber-400',
+            boxBorder: 'border-amber-400/45',
+            hdrBtn: '▶',
+            dspBtn: 'Lanjut'
+          },
+          'paused-crit': {
+            label: 'JEDA',
+            txtCls: 'text-rose-400',
+            hdrBox: 'border-rose-400/50 text-rose-300',
+            statCls: 'bg-rose-500/15 text-rose-200 border-rose-400/40',
+            barCls: 'bg-rose-500',
+            boxBorder: 'border-rose-400/45',
+            hdrBtn: '▶',
+            dspBtn: 'Lanjut'
+          },
+          done: {
+            label: 'HABIS',
+            txtCls: 'text-rose-400',
+            hdrBox: 'border-rose-500 bg-rose-950/60 text-rose-300',
+            statCls: 'bg-rose-500/25 text-rose-200 border-rose-400/60',
+            barCls: 'bg-rose-500',
+            boxBorder: 'border-rose-500/80',
+            hdrBtn: '▶',
+            dspBtn: 'Mulai Ulang'
+          }
+        };
+
+        const st = styleMap[phase] || styleMap.ready;
+        if (hTxt) hTxt.className = `px-2 py-0.5 rounded-md bg-[#0f1722] border font-bold tabular-nums text-xs sm:text-sm leading-tight ${st.hdrBox}`;
+        if (hStat) {
+          hStat.textContent = st.label;
+          hStat.className = `hidden sm:inline px-1.5 py-0.5 rounded border text-[10px] font-bold ${st.statCls}`;
+        }
+        if (hToggle) hToggle.textContent = st.hdrBtn;
+
+        if (dBox) dBox.className = `lg:col-span-7 card-dark rounded-2xl px-5 py-4 flex flex-col justify-between gap-2.5 ${st.boxBorder}`;
+        if (dTxt) dTxt.className = `font-serif-title text-4xl sm:text-5xl font-bold tabular-nums leading-none mt-1 ${st.txtCls}`;
+        if (dStat) {
+          dStat.textContent = st.label;
+          dStat.className = `px-2 py-0.5 rounded-full text-[10px] font-bold border ${st.statCls}`;
+        }
+        if (dToggle) dToggle.textContent = st.dspBtn;
+        if (dBar) dBar.className = `pct-bar-fill h-full rounded-full ${st.barCls}`;
+      }
+    }
+
+    function startClockLoop() {
+      if (clockInterval) return;
+      tickClockAndTimer(true);
+      clockInterval = setInterval(() => tickClockAndTimer(false), 1000);
+    }
+
+    function stopClockLoop() {
+      if (clockInterval) {
+        clearInterval(clockInterval);
+        clockInterval = null;
+      }
+    }
+
+    async function persistTimer(nextTimer) {
+      state.timer = normalizeTimer(nextTimer);
+      timerExpiredKeyNotified = '';
+      saveLocalState();
+      tickClockAndTimer(true);
+      try {
+        if (firebaseUrl) await remotePut('timer', state.timer);
+      } catch (err) {
+        showToast('Timer Lokal Aktif', `Gagal sinkron Firebase: ${err.message}`, 'amber');
+      }
+    }
+
+    function toggleStageTimer() {
+      const now = Date.now();
+      const t = state.timer || DEFAULT_TIMER;
+      const rem = getTimerRemainingMs(now);
+
+      if (t.status === 'running' && rem > 0) {
+        persistTimer({
+          status: 'paused',
+          durationMs: t.durationMs,
+          remainingMs: rem,
+          endAt: 0,
+          updatedAt: new Date(now).toISOString()
+        });
+      } else {
+        const startMs = (t.status === 'paused' && rem > 0) ? rem : TIMER_DURATION_MS;
+        persistTimer({
+          status: 'running',
+          durationMs: TIMER_DURATION_MS,
+          remainingMs: startMs,
+          endAt: now + startMs,
+          updatedAt: new Date(now).toISOString()
+        });
+      }
+    }
+
+    function resetStageTimer() {
+      const now = Date.now();
+      persistTimer({
+        status: 'idle',
+        durationMs: TIMER_DURATION_MS,
+        remainingMs: TIMER_DURATION_MS,
+        endAt: 0,
+        updatedAt: new Date(now).toISOString()
+      });
+    }
+
+    // ==================== ANIMASI RANDOM NUMBER RINGAN ====================
+    function stopAllScoreAnims(snapFinal = false) {
+      scoreAnimTimers.forEach(entry => {
+        clearInterval(entry.intervalId);
+        if (snapFinal && entry.el && entry.el.isConnected) {
+          entry.el.textContent = entry.finalText;
+          entry.el.classList.remove('score-rolling');
+        }
+      });
+      scoreAnimTimers.clear();
+    }
+
+    function animateScoreRoll(animKey, el, finalValue, formatFn, minVal, maxVal) {
+      if (!el) return;
+      const finalText = formatFn(finalValue);
+
+      if (
+        document.hidden ||
+        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      ) {
+        el.textContent = finalText;
+        return;
+      }
+
+      const prev = scoreAnimTimers.get(animKey);
+      if (prev) {
+        clearInterval(prev.intervalId);
+        scoreAnimTimers.delete(animKey);
+      }
+
+      let step = 0;
+      const totalSteps = 8; // ~560ms @ 70ms/tick (~14 FPS, hemat baterai)
+      el.classList.add('score-rolling');
+
+      const span = Math.max(8, Math.min(28, (maxVal - minVal) * 0.25));
+      const lo = Math.max(minVal, finalValue - span);
+      const hi = Math.min(maxVal, finalValue + span);
+
+      const intervalId = setInterval(() => {
+        step += 1;
+        if (document.hidden || !el.isConnected || step >= totalSteps) {
+          clearInterval(intervalId);
+          scoreAnimTimers.delete(animKey);
+          if (el.isConnected) {
+            el.textContent = finalText;
+            el.classList.remove('score-rolling');
+          }
+          return;
+        }
+        const rand = lo + Math.random() * (hi - lo);
+        el.textContent = formatFn(rand);
+      }, 70);
+
+      scoreAnimTimers.set(animKey, { intervalId, el, finalText });
+    }
+
+    function animateChangedScores(rows, changedIds, mode, prefix) {
+      if (changedIds.size === 0 || document.hidden) return;
+      const maxTotal = mode === 'weighted' ? 100 : EQUAL_MAX_TOTAL;
+      const isWeighted = mode === 'weighted';
+      const totalFmt = v => fmtNum(v, isWeighted);
+      const pctFmt = v => `${v.toFixed(1)}%`;
+      const intFmt = v => String(Math.round(v));
+
+      const findEl = (slot) => document.querySelector(`[data-anim-key="${prefix}-${slot}"]`);
+      const EPS = 1e-6;
+
+      rows.forEach(r => {
+        if (!changedIds.has(r.id)) return;
+        const prev = prevLeaderboardMap.get(r.id);
+
+        const totalChanged = !prev || Math.abs(prev.finalTotal - r.finalTotal) > EPS || prev.judgesDone !== r.judgesDone;
+        if (totalChanged && r.judgesDone > 0) {
+          animateScoreRoll(`${prefix}-pod-total-${r.id}`, findEl(`pod-total-${r.id}`), r.finalTotal, totalFmt, 0, maxTotal);
+          animateScoreRoll(`${prefix}-pod-pct-${r.id}`, findEl(`pod-pct-${r.id}`), r.totalPct, pctFmt, 0, 100);
+          animateScoreRoll(`${prefix}-chart-total-${r.id}`, findEl(`chart-total-${r.id}`), r.finalTotal, totalFmt, 0, maxTotal);
+          animateScoreRoll(`${prefix}-chart-pct-${r.id}`, findEl(`chart-pct-${r.id}`), r.totalPct, pctFmt, 0, 100);
+          animateScoreRoll(`${prefix}-tbl-total-${r.id}`, findEl(`tbl-total-${r.id}`), r.finalTotal, totalFmt, 0, maxTotal);
+          animateScoreRoll(`${prefix}-tbl-pct-${r.id}`, findEl(`tbl-pct-${r.id}`), r.totalPct, pctFmt, 0, 100);
+        }
+
+        if (r.vokal && (!prev || Math.abs(prev.vNet - r.vNet) > EPS)) {
+          animateScoreRoll(`${prefix}-pod-v-${r.id}`, findEl(`pod-v-${r.id}`), r.vNet, intFmt, 0, JUDGE_META.vokal.maxScore);
+          animateScoreRoll(`${prefix}-tbl-v-${r.id}`, findEl(`tbl-v-${r.id}`), r.vNet, intFmt, 0, JUDGE_META.vokal.maxScore);
+        }
+        if (r.aransemen && (!prev || Math.abs(prev.aNet - r.aNet) > EPS)) {
+          animateScoreRoll(`${prefix}-pod-a-${r.id}`, findEl(`pod-a-${r.id}`), r.aNet, intFmt, 0, JUDGE_META.aransemen.maxScore);
+          animateScoreRoll(`${prefix}-tbl-a-${r.id}`, findEl(`tbl-a-${r.id}`), r.aNet, intFmt, 0, JUDGE_META.aransemen.maxScore);
+        }
+        if (r.performa && (!prev || Math.abs(prev.pNet - r.pNet) > EPS)) {
+          animateScoreRoll(`${prefix}-pod-p-${r.id}`, findEl(`pod-p-${r.id}`), r.pNet, intFmt, 0, JUDGE_META.performa.maxScore);
+          animateScoreRoll(`${prefix}-tbl-p-${r.id}`, findEl(`tbl-p-${r.id}`), r.pNet, intFmt, 0, JUDGE_META.performa.maxScore);
+        }
+      });
     }
 
     // ==================== PERHITUNGAN SKOR ====================
@@ -947,21 +1644,26 @@
     function updateSyncBanner(statusType, text) {
       const dot = document.getElementById('syncDot');
       const label = document.getElementById('syncStatus');
+      const dDot = document.getElementById('displaySyncDot');
+      const dLabel = document.getElementById('displaySyncStatus');
       const loginBanner = document.getElementById('loginModeBanner');
 
       if (label) label.textContent = text;
-      if (dot) {
-        dot.className = 'w-2 h-2 rounded-full ';
-        if (statusType === 'online') dot.className += 'bg-emerald-400';
-        else if (statusType === 'connecting') dot.className += 'bg-amber-400';
-        else if (statusType === 'error') dot.className += 'bg-rose-400';
-        else dot.className += 'bg-sky-400';
-      }
+      if (dLabel) dLabel.textContent = text;
+
+      const dotClass = 'w-2 h-2 rounded-full ' + (
+        statusType === 'online' ? 'bg-emerald-400'
+          : statusType === 'connecting' ? 'bg-amber-400'
+            : statusType === 'error' ? 'bg-rose-400'
+              : 'bg-sky-400'
+      );
+      if (dot) dot.className = dotClass;
+      if (dDot) dDot.className = dotClass;
 
       if (loginBanner) {
         if (statusType === 'online') {
           loginBanner.className = 'text-xs rounded-xl px-3.5 py-2.5 font-medium bg-emerald-500/15 border border-emerald-400/35 text-emerald-200';
-          loginBanner.innerHTML = '🟢 <b>Mode Online Realtime (Firebase)</b> — Nilai dari 3 HP juri tersinkron otomatis.';
+          loginBanner.innerHTML = '🟢 <b>Mode Online Realtime (Firebase)</b> — Nilai &amp; timer tersinkron otomatis.';
         } else if (statusType === 'connecting') {
           loginBanner.className = 'text-xs rounded-xl px-3.5 py-2.5 font-medium bg-amber-500/15 border border-amber-400/35 text-amber-200';
           loginBanner.innerHTML = '⏳ Menghubungkan ke Firebase Realtime Database...';
@@ -970,7 +1672,7 @@
           loginBanner.innerHTML = '⚠️ Koneksi Firebase terganggu atau Rules belum aktif. Data sementara disimpan lokal.';
         } else {
           loginBanner.className = 'text-xs rounded-xl px-3.5 py-2.5 font-medium bg-sky-500/15 border border-sky-400/35 text-sky-200';
-          loginBanner.innerHTML = 'ℹ️ <b>Mode Demo Lokal</b> — Isi <code>window.HADROH_CONFIG.FIREBASE_DB_URL</code> di <code>config.js</code>.';
+          loginBanner.innerHTML = 'ℹ️ <b>Mode Demo Lokal</b> — Hubungkan Firebase lewat <code>config.js</code> untuk sinkron 3 HP juri.';
         }
       }
     }
@@ -1022,6 +1724,9 @@
           return [k, p.no, p.name, p.origin, p.song1, p.song2];
         })
       );
+      const prevScoresSig = JSON.stringify(state.scores || {});
+      const prevMode = state.settings.mode;
+      const prevTimerSig = `${state.timer.status}|${state.timer.endAt}|${state.timer.remainingMs}|${state.timer.durationMs}`;
 
       state = normalizeState(newRawState);
       saveLocalState();
@@ -1032,9 +1737,20 @@
           return [k, p.no, p.name, p.origin, p.song1, p.song2];
         })
       );
+      const nextScoresSig = JSON.stringify(state.scores || {});
+      const nextMode = state.settings.mode;
+      const nextTimerSig = `${state.timer.status}|${state.timer.endAt}|${state.timer.remainingMs}|${state.timer.durationMs}`;
+
+      // Jika hanya timer yang berubah dari remote, cukup perbarui tampilan timer saja (hemat baterai)
+      if (prevTimerSig !== nextTimerSig) {
+        tickClockAndTimer(true);
+        if (isRemoteUpdate && prevPartSig === nextPartSig && prevScoresSig === nextScoresSig && prevMode === nextMode) {
+          return;
+        }
+      }
 
       if (isRemoteUpdate) {
-        if (prevPartSig !== nextPartSig) {
+        if (!isPublicDisplay && prevPartSig !== nextPartSig) {
           const sel = document.getElementById('pesertaSelect');
           const oldId = sel ? sel.value : '';
           renderParticipantDropdown();
@@ -1043,13 +1759,15 @@
             loadSelectedScore();
           }
         }
-        if (!hasUnsavedEdits && activeTab === 'input') {
+        if (!isPublicDisplay && !hasUnsavedEdits && activeTab === 'input') {
           const activeEl = document.activeElement;
           const isTyping = activeEl && activeEl.closest && activeEl.closest('#view-input') && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT');
           if (!isTyping) loadSelectedScore();
         }
-        renderLeaderboard(notifyChanges);
-        if (sessionRole === 'admin') renderAdmin();
+        if (isPublicDisplay || activeTab === 'klasemen' || prevScoresSig !== nextScoresSig || prevPartSig !== nextPartSig || prevMode !== nextMode) {
+          renderLeaderboard(notifyChanges);
+        }
+        if (!isPublicDisplay && sessionRole === 'admin' && activeTab === 'admin') renderAdmin();
       } else {
         renderAll(notifyChanges);
       }
@@ -1078,7 +1796,9 @@
 
     function startPollingFallback() {
       if (pollTimer || !firebaseUrl) return;
-      pollTimer = setInterval(() => fetchRemoteSnapshot(true), 4000);
+      pollTimer = setInterval(() => {
+        if (!document.hidden) fetchRemoteSnapshot(true);
+      }, 4500);
     }
 
     function connectFirebase(url) {
@@ -1148,11 +1868,127 @@
       return true;
     }
 
+    async function remotePatch(subPath, payload) {
+      if (!firebaseUrl) return true;
+      const res = await fetch(`${firebaseUrl}/${DB_NODE}/${subPath}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return true;
+    }
+
     async function remoteDelete(subPath) {
       if (!firebaseUrl) return true;
       const res = await fetch(`${firebaseUrl}/${DB_NODE}/${subPath}.json`, { method: 'DELETE' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return true;
+    }
+
+    // ==================== DISPLAY HASIL TANPA PASSWORD ====================
+    function openDisplayMode(pushHash = true) {
+      stopAllScoreAnims(true);
+      isPublicDisplay = true;
+
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('displayShell').classList.remove('hidden');
+
+      const backBtn = document.getElementById('displayBackBtn');
+      if (backBtn) {
+        backBtn.textContent = sessionRole ? 'Kembali ke Panel' : 'Masuk Juri/Admin';
+      }
+
+      if (pushHash && !isDisplayRoute()) {
+        try { history.pushState(null, '', '#display'); } catch {}
+      }
+
+      tickClockAndTimer(true);
+      renderLeaderboard(false);
+    }
+
+    function exitDisplayMode() {
+      stopAllScoreAnims(true);
+      releaseWakeLock();
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+
+      isPublicDisplay = false;
+      document.getElementById('displayShell').classList.add('hidden');
+
+      // Bersihkan hash/query display agar tidak kembali otomatis saat refresh
+      try {
+        const sp = new URLSearchParams(location.search || '');
+        sp.delete('view');
+        sp.delete('page');
+        sp.delete('display');
+        const qs = sp.toString();
+        history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : ''));
+      } catch {}
+
+      if (sessionRole) {
+        applySessionRole();
+      } else {
+        document.getElementById('loginView').classList.remove('hidden');
+      }
+    }
+
+    async function copyDisplayUrl() {
+      const url = getShareDisplayUrl();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast('Link Display Disalin', url, 'emerald');
+      } catch {
+        prompt('Salin tautan Display Hasil berikut:', url);
+      }
+    }
+
+    async function acquireWakeLock() {
+      try {
+        if ('wakeLock' in navigator && !wakeLockObj) {
+          wakeLockObj = await navigator.wakeLock.request('screen');
+          wakeLockObj.addEventListener('release', () => { wakeLockObj = null; });
+        }
+      } catch {}
+    }
+
+    function releaseWakeLock() {
+      try {
+        if (wakeLockObj) {
+          wakeLockObj.release();
+          wakeLockObj = null;
+        }
+      } catch {}
+    }
+
+    async function toggleDisplayFullscreen() {
+      const btn = document.getElementById('displayFullscreenBtn');
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+          await acquireWakeLock();
+          if (btn) btn.textContent = 'Keluar Layar Penuh';
+        } else {
+          await document.exitFullscreen();
+          releaseWakeLock();
+          if (btn) btn.textContent = 'Layar Penuh';
+        }
+      } catch {
+        showToast('Info Layar Penuh', 'Gunakan tombol F11 di keyboard jika browser membatasi fullscreen.', 'sky');
+      }
     }
 
     // ==================== AUTH & NAVIGASI ====================
@@ -1170,11 +2006,14 @@
 
       errEl.classList.add('hidden');
       sessionRole = role;
+      isPublicDisplay = false;
       sessionStorage.setItem(SESSION_ROLE_KEY, role);
       applySessionRole();
     }
 
     function applySessionRole() {
+      isPublicDisplay = false;
+      document.getElementById('displayShell').classList.add('hidden');
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
 
@@ -1194,19 +2033,25 @@
     }
 
     function logout() {
+      stopAllScoreAnims(true);
       hasUnsavedEdits = false;
       renderedJudge = null;
       currentDraftItems = {};
+      pendingImportRows = [];
       sessionRole = null;
+      isPublicDisplay = false;
       sessionStorage.removeItem(SESSION_ROLE_KEY);
       document.getElementById('loginPin').value = '';
       document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('displayShell').classList.add('hidden');
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
     }
 
     function switchTab(tab) {
+      if (isPublicDisplay) return;
       if (tab === 'admin' && sessionRole !== 'admin') return;
+      stopAllScoreAnims(true);
       activeTab = tab;
 
       ['input', 'klasemen', 'admin'].forEach(v => {
@@ -1490,8 +2335,8 @@
       }
     }
 
-    // ==================== PODIUM, GRAFIK & TABEL (RINGAN) ====================
-    function buildRingCard(row, displayRank, mode, isChanged) {
+    // ==================== PODIUM, GRAFIK & TABEL (REUSABLE & RINGAN) ====================
+    function buildRingCard(row, displayRank, mode, isChanged, prefix) {
       const maxTotal = mode === 'weighted' ? 100 : EQUAL_MAX_TOTAL;
       const circumference = 2 * Math.PI * 58;
 
@@ -1539,7 +2384,7 @@
               </g>
             </svg>
             <div class="podium-inner absolute inset-[18%] rounded-full bg-[#0f161e] border border-slate-700/60 flex flex-col items-center justify-center px-1">
-              <div class="text-2xl sm:text-3xl font-bold text-white tabular-nums leading-none">${row.judgesDone > 0 ? fmtNum(row.finalTotal, mode === 'weighted') : '—'}</div>
+              <div data-anim-key="${prefix}-pod-total-${safeId(row.id)}" class="text-2xl sm:text-3xl font-bold text-white tabular-nums leading-none">${row.judgesDone > 0 ? fmtNum(row.finalTotal, mode === 'weighted') : '—'}</div>
               <div class="text-[10px] font-semibold text-slate-400 mt-1 tabular-nums">/ ${maxTotal}</div>
             </div>
           </div>
@@ -1551,7 +2396,7 @@
           <div class="w-full mt-2.5">
             <div class="flex items-center justify-between text-[10px] font-bold mb-1">
               <span class="text-slate-300">Capaian</span>
-              <span class="text-amber-300 tabular-nums">${row.judgesDone > 0 ? row.totalPct.toFixed(1) + '%' : '0.0%'}</span>
+              <span data-anim-key="${prefix}-pod-pct-${safeId(row.id)}" class="text-amber-300 tabular-nums">${row.judgesDone > 0 ? row.totalPct.toFixed(1) + '%' : '0.0%'}</span>
             </div>
             <div class="pct-track-bg w-full h-2 rounded-full bg-slate-800 overflow-hidden">
               <div class="pct-bar-fill h-full rounded-full bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400" style="width:${row.totalPct.toFixed(1)}%"></div>
@@ -1561,21 +2406,21 @@
           <div class="grid grid-cols-3 gap-1.5 w-full mt-3 pt-2.5 border-t border-slate-700/60 text-[11px] tabular-nums">
             <div class="rounded-lg bg-amber-500/10 py-1 px-1">
               <div class="text-amber-300/80 text-[10px]">Vocal</div>
-              <div class="font-bold text-amber-300">${row.vokal ? fmtNum(row.vNet) : '—'}</div>
+              <div data-anim-key="${prefix}-pod-v-${safeId(row.id)}" class="font-bold text-amber-300">${row.vokal ? fmtNum(row.vNet) : '—'}</div>
               <div class="pct-track-bg w-full h-1 rounded-full bg-slate-900 mt-1 overflow-hidden">
                 <div class="pct-bar-fill h-full bg-amber-400" style="width:${vIndPct.toFixed(1)}%"></div>
               </div>
             </div>
             <div class="rounded-lg bg-emerald-500/10 py-1 px-1">
               <div class="text-emerald-300/80 text-[10px]">Instr.</div>
-              <div class="font-bold text-emerald-300">${row.aransemen ? fmtNum(row.aNet) : '—'}</div>
+              <div data-anim-key="${prefix}-pod-a-${safeId(row.id)}" class="font-bold text-emerald-300">${row.aransemen ? fmtNum(row.aNet) : '—'}</div>
               <div class="pct-track-bg w-full h-1 rounded-full bg-slate-900 mt-1 overflow-hidden">
                 <div class="pct-bar-fill h-full bg-emerald-400" style="width:${aIndPct.toFixed(1)}%"></div>
               </div>
             </div>
             <div class="rounded-lg bg-sky-500/10 py-1 px-1">
               <div class="text-sky-300/80 text-[10px]">Perf.</div>
-              <div class="font-bold text-sky-300">${row.performa ? fmtNum(row.pNet) : '—'}</div>
+              <div data-anim-key="${prefix}-pod-p-${safeId(row.id)}" class="font-bold text-sky-300">${row.performa ? fmtNum(row.pNet) : '—'}</div>
               <div class="pct-track-bg w-full h-1 rounded-full bg-slate-900 mt-1 overflow-hidden">
                 <div class="pct-bar-fill h-full bg-sky-400" style="width:${pIndPct.toFixed(1)}%"></div>
               </div>
@@ -1585,23 +2430,102 @@
       `;
     }
 
-    function renderLeaderboard(detectChanges = false) {
-      const mode = state.settings.mode === 'weighted' ? 'weighted' : 'equal';
-      const rows = computeLeaderboard();
-
-      const badge = document.getElementById('modeBadge');
+    function renderLeaderboardInto(targetPrefix, rows, mode, changedIds) {
+      const badgeId = targetPrefix === 'dsp' ? 'displayModeBadge' : 'modeBadge';
+      const badge = document.getElementById(badgeId);
       if (badge) {
         badge.textContent = mode === 'weighted'
           ? 'Mode: Berbobot (40 / 35 / 25%)'
           : `Mode: Jumlah 3 Juri (Maks. ${EQUAL_MAX_TOTAL})`;
       }
 
-      const lV = document.getElementById('legendV');
-      const lA = document.getElementById('legendA');
-      const lP = document.getElementById('legendP');
+      const lV = document.getElementById(targetPrefix === 'dsp' ? 'displayLegendV' : 'legendV');
+      const lA = document.getElementById(targetPrefix === 'dsp' ? 'displayLegendA' : 'legendA');
+      const lP = document.getElementById(targetPrefix === 'dsp' ? 'displayLegendP' : 'legendP');
       if (lV) lV.textContent = mode === 'weighted' ? 'Vocal (40%)' : 'Vocal (Maks 95)';
       if (lA) lA.textContent = mode === 'weighted' ? 'Instrumen (35%)' : 'Instrumen (Maks 85)';
       if (lP) lP.textContent = mode === 'weighted' ? 'Performance (25%)' : 'Performance (Maks 75)';
+
+      const podiumGrid = document.getElementById(targetPrefix === 'dsp' ? 'displayPodiumGrid' : 'podiumGrid');
+      if (podiumGrid) {
+        const top3 = rows.slice(0, 3);
+        podiumGrid.innerHTML = top3.length === 0
+          ? `<div class="col-span-full text-center text-sm text-slate-400 py-6">Belum ada grup peserta terdaftar.</div>`
+          : top3.map((row, idx) => buildRingCard(row, idx + 1, mode, changedIds.has(row.id), targetPrefix)).join('');
+      }
+
+      const chartBody = document.getElementById(targetPrefix === 'dsp' ? 'displayPercentChartBody' : 'percentChartBody');
+      if (chartBody) {
+        chartBody.innerHTML = rows.length === 0
+          ? `<div class="text-center text-sm text-slate-400 py-3">Belum ada grup peserta.</div>`
+          : rows.map(r => `
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-3 items-center px-1 ${changedIds.has(r.id) ? 'row-flash rounded-lg py-0.5' : ''}">
+              <div class="sm:col-span-4 min-w-0 flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 border border-amber-400/30 text-amber-300 text-[10px] font-bold tabular-nums shrink-0">#${r.rank}</span>
+                <div class="min-w-0 truncate">
+                  <span class="text-amber-300 font-bold text-xs mr-1 tabular-nums">${escapeHtml(r.no)}</span>
+                  <span class="text-white font-semibold text-xs sm:text-sm">${escapeHtml(r.name)}</span>
+                </div>
+              </div>
+              <div class="sm:col-span-6">
+                <div class="pct-track-bg relative h-4 w-full rounded-full bg-slate-900 border border-slate-700/70 overflow-hidden flex">
+                  <span class="pointer-events-none absolute top-0 bottom-0 left-1/4 border-l border-slate-600/40"></span>
+                  <span class="pointer-events-none absolute top-0 bottom-0 left-1/2 border-l border-slate-600/40"></span>
+                  <span class="pointer-events-none absolute top-0 bottom-0 left-3/4 border-l border-slate-600/40"></span>
+                  <div class="pct-bar-fill h-full bg-amber-400" style="width:${r.vContribPct.toFixed(2)}%"></div>
+                  <div class="pct-bar-fill h-full bg-emerald-500" style="width:${r.aContribPct.toFixed(2)}%"></div>
+                  <div class="pct-bar-fill h-full bg-sky-400" style="width:${r.pContribPct.toFixed(2)}%"></div>
+                </div>
+              </div>
+              <div class="sm:col-span-2 flex sm:flex-col items-center sm:items-end justify-between text-right tabular-nums">
+                <span data-anim-key="${targetPrefix}-chart-pct-${safeId(r.id)}" class="text-xs sm:text-sm font-bold text-amber-300 leading-none">${r.judgesDone > 0 ? r.totalPct.toFixed(1) + '%' : '0.0%'}</span>
+                <span data-anim-key="${targetPrefix}-chart-total-${safeId(r.id)}" class="text-[11px] text-slate-400">${r.judgesDone > 0 ? fmtNum(r.finalTotal, mode === 'weighted') : '—'}</span>
+              </div>
+            </div>
+          `).join('');
+      }
+
+      const tbody = document.getElementById(targetPrefix === 'dsp' ? 'displayLeaderboardBody' : 'leaderboardBody');
+      if (tbody) {
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-400">Belum ada peserta.</td></tr>`;
+        } else {
+          tbody.innerHTML = rows.map(r => {
+            const rankBadge = r.rank <= 3
+              ? `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full font-bold text-xs ${r.rank === 1 ? 'bg-amber-400 text-slate-950' : r.rank === 2 ? 'bg-slate-200 text-slate-900' : 'bg-amber-700 text-amber-50'}">${r.rank}</span>`
+              : `<span class="font-bold text-slate-300 text-xs tabular-nums">${r.rank}</span>`;
+
+            return `
+              <tr onclick="openDetailModal('${safeId(r.id)}')" class="${changedIds.has(r.id) ? 'row-flash' : ''} hover:bg-slate-800/40 cursor-pointer">
+                <td class="px-3 py-3 text-center">${rankBadge}</td>
+                <td class="px-3 py-3">
+                  <div class="font-bold text-white leading-snug"><span class="text-amber-300 mr-1.5 tabular-nums">${escapeHtml(r.no)}</span>${escapeHtml(r.name)}</div>
+                  <div class="text-xs text-slate-400">${escapeHtml(r.origin)}</div>
+                </td>
+                <td data-anim-key="${targetPrefix}-tbl-v-${safeId(r.id)}" class="px-3 py-3 text-right font-semibold text-amber-300 tabular-nums">${r.vokal ? fmtNum(r.vNet) : '—'}</td>
+                <td data-anim-key="${targetPrefix}-tbl-a-${safeId(r.id)}" class="px-3 py-3 text-right font-semibold text-emerald-300 tabular-nums">${r.aransemen ? fmtNum(r.aNet) : '—'}</td>
+                <td data-anim-key="${targetPrefix}-tbl-p-${safeId(r.id)}" class="px-3 py-3 text-right font-semibold text-sky-300 tabular-nums">${r.performa ? fmtNum(r.pNet) : '—'}</td>
+                <td class="px-3 py-3 text-right font-semibold ${r.totalPenalty > 0 ? 'text-rose-400' : 'text-slate-500'} tabular-nums">${r.totalPenalty > 0 ? '-' + fmtNum(r.totalPenalty) : '0'}</td>
+                <td class="px-3 py-3 text-right font-bold text-white tabular-nums min-w-[96px]">
+                  <div data-anim-key="${targetPrefix}-tbl-total-${safeId(r.id)}" class="text-base leading-tight">${r.judgesDone > 0 ? fmtNum(r.finalTotal, mode === 'weighted') : '—'}</div>
+                  <div data-anim-key="${targetPrefix}-tbl-pct-${safeId(r.id)}" class="text-[10px] font-bold text-amber-300">${r.judgesDone > 0 ? r.totalPct.toFixed(1) + '%' : '0.0%'}</div>
+                </td>
+                <td class="px-3 py-3 text-center">
+                  <span class="px-2 py-0.5 rounded-full text-xs font-bold tabular-nums ${r.judgesDone === 3 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-slate-800 text-slate-300 border border-slate-700'}">${r.judgesDone}/3</span>
+                </td>
+                <td class="px-3 py-3 text-center no-print whitespace-nowrap">
+                  <button onclick="event.stopPropagation(); openDetailModal('${safeId(r.id)}')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/30 text-amber-200 text-xs font-semibold cursor-pointer">Rincian</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function renderLeaderboard(detectChanges = false) {
+      const mode = state.settings.mode === 'weighted' ? 'weighted' : 'equal';
+      const rows = computeLeaderboard();
 
       const changedIds = new Set();
       if (detectChanges && hasLoadedOnce) {
@@ -1626,79 +2550,12 @@
         });
       }
 
-      const podiumGrid = document.getElementById('podiumGrid');
-      if (podiumGrid) {
-        const top3 = rows.slice(0, 3);
-        podiumGrid.innerHTML = top3.length === 0
-          ? `<div class="col-span-full text-center text-sm text-slate-400 py-6">Belum ada grup peserta terdaftar.</div>`
-          : top3.map((row, idx) => buildRingCard(row, idx + 1, mode, changedIds.has(row.id))).join('');
-      }
-
-      const chartBody = document.getElementById('percentChartBody');
-      if (chartBody) {
-        chartBody.innerHTML = rows.length === 0
-          ? `<div class="text-center text-sm text-slate-400 py-3">Belum ada grup peserta.</div>`
-          : rows.map(r => `
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-3 items-center px-1 ${changedIds.has(r.id) ? 'row-flash rounded-lg py-0.5' : ''}">
-              <div class="sm:col-span-4 min-w-0 flex items-center gap-2">
-                <span class="px-1.5 py-0.5 rounded bg-slate-800 border border-amber-400/30 text-amber-300 text-[10px] font-bold tabular-nums shrink-0">#${r.rank}</span>
-                <div class="min-w-0 truncate">
-                  <span class="text-amber-300 font-bold text-xs mr-1 tabular-nums">${escapeHtml(r.no)}</span>
-                  <span class="text-white font-semibold text-xs sm:text-sm">${escapeHtml(r.name)}</span>
-                </div>
-              </div>
-              <div class="sm:col-span-6">
-                <div class="pct-track-bg relative h-4 w-full rounded-full bg-slate-900 border border-slate-700/70 overflow-hidden flex">
-                  <span class="pointer-events-none absolute top-0 bottom-0 left-1/4 border-l border-slate-600/40"></span>
-                  <span class="pointer-events-none absolute top-0 bottom-0 left-1/2 border-l border-slate-600/40"></span>
-                  <span class="pointer-events-none absolute top-0 bottom-0 left-3/4 border-l border-slate-600/40"></span>
-                  <div class="pct-bar-fill h-full bg-amber-400" style="width:${r.vContribPct.toFixed(2)}%"></div>
-                  <div class="pct-bar-fill h-full bg-emerald-500" style="width:${r.aContribPct.toFixed(2)}%"></div>
-                  <div class="pct-bar-fill h-full bg-sky-400" style="width:${r.pContribPct.toFixed(2)}%"></div>
-                </div>
-              </div>
-              <div class="sm:col-span-2 flex sm:flex-col items-center sm:items-end justify-between text-right tabular-nums">
-                <span class="text-xs sm:text-sm font-bold text-amber-300 leading-none">${r.judgesDone > 0 ? r.totalPct.toFixed(1) + '%' : '0.0%'}</span>
-                <span class="text-[11px] text-slate-400">${r.judgesDone > 0 ? fmtNum(r.finalTotal, mode === 'weighted') : '—'}</span>
-              </div>
-            </div>
-          `).join('');
-      }
-
-      const tbody = document.getElementById('leaderboardBody');
-      if (tbody) {
-        if (rows.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-400">Belum ada peserta.</td></tr>`;
-        } else {
-          tbody.innerHTML = rows.map(r => {
-            const rankBadge = r.rank <= 3
-              ? `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full font-bold text-xs ${r.rank === 1 ? 'bg-amber-400 text-slate-950' : r.rank === 2 ? 'bg-slate-200 text-slate-900' : 'bg-amber-700 text-amber-50'}">${r.rank}</span>`
-              : `<span class="font-bold text-slate-300 text-xs tabular-nums">${r.rank}</span>`;
-
-            return `
-              <tr class="${changedIds.has(r.id) ? 'row-flash' : ''} hover:bg-slate-800/40">
-                <td class="px-3 py-3 text-center">${rankBadge}</td>
-                <td class="px-3 py-3">
-                  <div class="font-bold text-white leading-snug"><span class="text-amber-300 mr-1.5 tabular-nums">${escapeHtml(r.no)}</span>${escapeHtml(r.name)}</div>
-                  <div class="text-xs text-slate-400">${escapeHtml(r.origin)}</div>
-                </td>
-                <td class="px-3 py-3 text-right font-semibold text-amber-300 tabular-nums">${r.vokal ? fmtNum(r.vNet) : '—'}</td>
-                <td class="px-3 py-3 text-right font-semibold text-emerald-300 tabular-nums">${r.aransemen ? fmtNum(r.aNet) : '—'}</td>
-                <td class="px-3 py-3 text-right font-semibold text-sky-300 tabular-nums">${r.performa ? fmtNum(r.pNet) : '—'}</td>
-                <td class="px-3 py-3 text-right font-semibold ${r.totalPenalty > 0 ? 'text-rose-400' : 'text-slate-500'} tabular-nums">${r.totalPenalty > 0 ? '-' + fmtNum(r.totalPenalty) : '0'}</td>
-                <td class="px-3 py-3 text-right font-bold text-white tabular-nums min-w-[96px]">
-                  <div class="text-base leading-tight">${r.judgesDone > 0 ? fmtNum(r.finalTotal, mode === 'weighted') : '—'}</div>
-                  <div class="text-[10px] font-bold text-amber-300">${r.judgesDone > 0 ? r.totalPct.toFixed(1) + '%' : '0.0%'}</div>
-                </td>
-                <td class="px-3 py-3 text-center">
-                  <span class="px-2 py-0.5 rounded-full text-xs font-bold tabular-nums ${r.judgesDone === 3 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-slate-800 text-slate-300 border border-slate-700'}">${r.judgesDone}/3</span>
-                </td>
-                <td class="px-3 py-3 text-center no-print whitespace-nowrap">
-                  <button onclick="openDetailModal('${safeId(r.id)}')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/30 text-amber-200 text-xs font-semibold cursor-pointer">Rincian</button>
-                </td>
-              </tr>
-            `;
-          }).join('');
+      // Render hanya pada tampilan yang sedang aktif agar hemat CPU/baterai
+      const activePrefix = isPublicDisplay ? 'dsp' : (activeTab === 'klasemen' ? 'kls' : null);
+      if (activePrefix) {
+        renderLeaderboardInto(activePrefix, rows, mode, changedIds);
+        if (changedIds.size > 0) {
+          animateChangedScores(rows, changedIds, mode, activePrefix);
         }
       }
 
@@ -1721,7 +2578,16 @@
 
       document.getElementById('detailModalTitle').textContent = `${row.no} — ${row.name}`;
       document.getElementById('detailModalSubtitle').textContent = `${row.origin} • Peringkat #${row.rank} • Skor Akhir ${row.judgesDone > 0 ? fmtNum(row.finalTotal, mode === 'weighted') : '—'} / ${maxTotal} (${row.totalPct.toFixed(1)}%)`;
-      document.getElementById('detailPrintBtn').onclick = () => printSingleGroupSheet(id);
+
+      const printBtn = document.getElementById('detailPrintBtn');
+      if (printBtn) {
+        if (isPublicDisplay && !sessionRole) {
+          printBtn.classList.add('hidden');
+        } else {
+          printBtn.classList.remove('hidden');
+          printBtn.onclick = () => printSingleGroupSheet(id);
+        }
+      }
 
       const songMetaHtml = `
         <div class="rounded-xl bg-[#0b1219] border border-slate-700/70 px-4 py-2.5 text-xs text-slate-300 flex flex-wrap gap-x-6 gap-y-1">
@@ -1818,7 +2684,7 @@
       const modeText = mode === 'weighted'
         ? 'Berbobot Normalisasi 100 (Vocal 40% • Instrumen 35% • Performance 25%)'
         : `Jumlah Langsung 3 Juri (Maks. ${EQUAL_MAX_TOTAL}: Vocal 95 + Instrumen 85 + Performance 75)`;
-      const nowStr = new Date().toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' });
+      const nowStr = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'long', timeStyle: 'short' }) + ' WIB';
 
       const sections = JUDGE_KEYS.map(jKey => {
         const meta = JUDGE_META[jKey];
@@ -1889,7 +2755,7 @@
               <div>Judul Lagu 1: <b>${escapeHtml(row.song1 || '—')}</b> &nbsp;|&nbsp; Judul Lagu 2: <b>${escapeHtml(row.song2 || '—')}</b></div>
               <div style="font-size:9.5px; color:#475569;">${escapeHtml(modeText)}</div>
             </div>
-            <div style="text-align:right; shrink:0; white-space:nowrap;">
+            <div style="text-align:right; white-space:nowrap;">
               <div style="font-size:9.5px; text-transform:uppercase; color:#475569;">Skor Akhir (${row.judgesDone}/3 Juri)</div>
               <div style="font-size:19px; font-weight:700;">${row.judgesDone > 0 ? fmtNum(row.finalTotal, mode === 'weighted') : '—'} <span style="font-size:11px; color:#475569;">/ ${maxTotal} (${row.totalPct.toFixed(1)}%)</span></div>
             </div>
@@ -2009,6 +2875,426 @@
       URL.revokeObjectURL(url);
     }
 
+    // ==================== IMPOR DATA PESERTA DARI EXCEL / CSV / PASTE ====================
+    const IMPORT_HEADER_ALIASES = {
+      no: ['no', 'nomor', 'no undian', 'nomor undian', 'no urut', 'nomor urut', 'urut', 'undian', 'no tampil'],
+      name: ['nama', 'nama group', 'nama grup', 'group', 'grup', 'peserta', 'nama peserta', 'nama tim', 'tim', 'grup hadroh', 'group hadroh'],
+      origin: ['alamat', 'asal', 'kontingen', 'asal kontingen', 'alamat asal', 'desa', 'kecamatan', 'kota', 'domisili', 'wilayah', 'ponpes', 'pesantren', 'instansi'],
+      song1: ['judul lagu 1', 'lagu 1', 'lagu1', 'judul 1', 'pilihan 1', 'lagu wajib'],
+      song2: ['judul lagu 2', 'lagu 2', 'lagu2', 'judul 2', 'pilihan 2', 'lagu bebas']
+    };
+
+    function setImportMessage(text, type = 'info') {
+      const msgEl = document.getElementById('importMsg');
+      if (!msgEl) return;
+      const colorMap = {
+        info: 'text-sky-300',
+        success: 'text-emerald-400',
+        warn: 'text-amber-300',
+        error: 'text-rose-400'
+      };
+      msgEl.textContent = text;
+      msgEl.className = `text-xs font-semibold ${colorMap[type] || colorMap.info}`;
+      msgEl.classList.remove('hidden');
+    }
+
+    function normalizeHeaderText(str) {
+      return String(str ?? '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
+    function detectDelimiter(text) {
+      const firstLine = String(text || '').replace(/^\uFEFF/, '').split(/\r\n|\n|\r/).find(l => l.trim().length > 0) || '';
+      const tabs = (firstLine.match(/\t/g) || []).length;
+      const semis = (firstLine.match(/;/g) || []).length;
+      const commas = (firstLine.match(/,/g) || []).length;
+      if (tabs > 0 && tabs >= semis && tabs >= commas) return '\t';
+      if (semis > 0 && semis >= commas) return ';';
+      return ',';
+    }
+
+    function parseDelimitedRows(text, delim) {
+      const clean = String(text || '').replace(/^\uFEFF/, '');
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delim) {
+            row.push(cell);
+            cell = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function detectColumnMapping(firstRow) {
+      const map = {};
+      let matchedFields = 0;
+
+      (firstRow || []).forEach((rawCell, idx) => {
+        const norm = normalizeHeaderText(rawCell);
+        if (!norm || norm.length > 28) return;
+        for (const field of ['song1', 'song2', 'no', 'name', 'origin']) {
+          if (map[field] !== undefined) continue;
+          if (IMPORT_HEADER_ALIASES[field].includes(norm)) {
+            map[field] = idx;
+            matchedFields += 1;
+            break;
+          }
+        }
+      });
+
+      const nonEmptyCells = (firstRow || []).filter(c => String(c ?? '').trim() !== '').length;
+      const hasHeader = matchedFields >= 2 || (matchedFields === 1 && map.name !== undefined && nonEmptyCells === 1);
+
+      if (!hasHeader) {
+        return {
+          hasHeader: false,
+          map: { no: 0, name: 1, origin: 2, song1: 3, song2: 4 }
+        };
+      }
+
+      return { hasHeader: true, map };
+    }
+
+    function updateImportModeUI() {
+      const btn = document.getElementById('confirmImportBtn');
+      const mode = document.getElementById('importModeSelect')?.value || 'merge';
+      if (!btn || pendingImportRows.length === 0) return;
+
+      if (mode === 'replace') {
+        btn.textContent = `Ganti Semua (${pendingImportRows.length} Group)`;
+        btn.className = 'px-4 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold cursor-pointer';
+      } else {
+        btn.textContent = `Impor ${pendingImportRows.length} Group`;
+        btn.className = 'px-4 py-1.5 rounded-lg btn-gold text-xs cursor-pointer';
+      }
+    }
+
+    function processParsedMatrix(rawMatrix, sourceLabel) {
+      const rows = (rawMatrix || []).filter(r =>
+        Array.isArray(r) && r.some(cell => String(cell ?? '').trim() !== '')
+      );
+
+      if (rows.length === 0) {
+        clearImportPreview();
+        setImportMessage('File atau teks tidak berisi data peserta.', 'error');
+        return;
+      }
+
+      const { hasHeader, map } = detectColumnMapping(rows[0]);
+      const dataRows = hasHeader ? rows.slice(1) : rows;
+
+      const parsed = [];
+      let skipped = 0;
+
+      dataRows.forEach(r => {
+        const getCell = (field) => {
+          const idx = map[field];
+          if (idx === undefined || idx < 0 || idx >= r.length) return '';
+          return String(r[idx] ?? '').trim();
+        };
+
+        const rawNo = getCell('no');
+        const name = getCell('name');
+        const origin = getCell('origin');
+        const song1 = getCell('song1');
+        const song2 = getCell('song2');
+
+        if (!name) {
+          skipped += 1;
+          return;
+        }
+
+        const no = rawNo || String(parsed.length + 1).padStart(2, '0');
+        parsed.push({
+          no,
+          name,
+          origin: origin || '-',
+          song1,
+          song2
+        });
+      });
+
+      if (parsed.length === 0) {
+        clearImportPreview();
+        setImportMessage('Tidak ada baris dengan Nama Group yang valid. Pastikan kolom sesuai template.', 'error');
+        return;
+      }
+
+      pendingImportRows = parsed;
+      pendingImportSource = sourceLabel;
+
+      const summaryEl = document.getElementById('importPreviewSummary');
+      const bodyEl = document.getElementById('importPreviewBody');
+      const boxEl = document.getElementById('importPreviewBox');
+
+      const headerNote = hasHeader ? 'header terdeteksi' : 'tanpa header (posisi kolom default)';
+      const skipNote = skipped > 0 ? ` • ${skipped} baris kosong dilewati` : '';
+      if (summaryEl) {
+        summaryEl.textContent = `${sourceLabel}: ${parsed.length} group siap diimpor (${headerNote}${skipNote})`;
+      }
+
+      if (bodyEl) {
+        const displayRows = parsed.slice(0, 100);
+        bodyEl.innerHTML = displayRows.map(p => `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-3 py-2 font-bold text-amber-300 tabular-nums whitespace-nowrap">${escapeHtml(p.no)}</td>
+            <td class="px-3 py-2 font-semibold text-white">${escapeHtml(p.name)}</td>
+            <td class="px-3 py-2 text-slate-300">${escapeHtml(p.origin)}</td>
+            <td class="px-3 py-2 text-slate-300">${escapeHtml(p.song1 || '—')}</td>
+            <td class="px-3 py-2 text-slate-300">${escapeHtml(p.song2 || '—')}</td>
+          </tr>
+        `).join('') + (parsed.length > 100
+          ? `<tr><td colspan="5" class="px-3 py-2 text-center text-slate-400 italic">...dan ${parsed.length - 100} group lainnya siap diimpor.</td></tr>`
+          : '');
+      }
+
+      if (boxEl) boxEl.classList.remove('hidden');
+      updateImportModeUI();
+      setImportMessage('Periksa pratinjau di bawah, lalu klik tombol konfirmasi impor.', 'info');
+    }
+
+    async function handleExcelFileSelect(event) {
+      const input = event.target;
+      const file = input && input.files ? input.files[0] : null;
+      if (!file) return;
+
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      setImportMessage(`Membaca file "${file.name}"...`, 'info');
+
+      try {
+        if (ext === 'csv' || ext === 'tsv' || ext === 'txt') {
+          const text = await file.text();
+          const delim = detectDelimiter(text);
+          processParsedMatrix(parseDelimitedRows(text, delim), file.name);
+        } else if (ext === 'xlsx' || ext === 'xls') {
+          if (typeof XLSX === 'undefined') {
+            setImportMessage('Pustaka pembaca Excel (.xlsx/.xls) belum termuat (cek koneksi internet). Gunakan format .csv atau copy-paste langsung dari Excel.', 'error');
+            return;
+          }
+          const buf = await file.arrayBuffer();
+          const wb = XLSX.read(buf, { type: 'array' });
+          const firstSheet = wb.SheetNames[0];
+          if (!firstSheet) {
+            setImportMessage('File Excel tidak memiliki sheet yang bisa dibaca.', 'error');
+            return;
+          }
+          const ws = wb.Sheets[firstSheet];
+          const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: false });
+          processParsedMatrix(matrix, `${file.name} (${firstSheet})`);
+        } else {
+          setImportMessage('Format file tidak didukung. Gunakan .xlsx, .xls, atau .csv.', 'error');
+        }
+      } catch (err) {
+        console.error('Gagal membaca file Excel:', err);
+        setImportMessage(`Gagal membaca file: ${err.message}`, 'error');
+      } finally {
+        input.value = '';
+      }
+    }
+
+    function parsePasteImport() {
+      const raw = document.getElementById('excelPasteInput')?.value || '';
+      if (!raw.trim()) {
+        setImportMessage('Tempelkan baris data dari Excel / Google Sheets terlebih dahulu.', 'warn');
+        return;
+      }
+      const delim = detectDelimiter(raw);
+      processParsedMatrix(parseDelimitedRows(raw, delim), 'Data Tempel');
+    }
+
+    function clearImportPreview() {
+      pendingImportRows = [];
+      pendingImportSource = '';
+      const boxEl = document.getElementById('importPreviewBox');
+      if (boxEl) boxEl.classList.add('hidden');
+      const bodyEl = document.getElementById('importPreviewBody');
+      if (bodyEl) bodyEl.innerHTML = '';
+    }
+
+    async function confirmImportParticipants() {
+      if (pendingImportRows.length === 0) return;
+      const mode = document.getElementById('importModeSelect')?.value || 'merge';
+      const btn = document.getElementById('confirmImportBtn');
+
+      if (mode === 'replace') {
+        const ok = confirm(
+          `PERINGATAN: Mode "Ganti seluruh daftar peserta" akan menghapus semua peserta lama (termasuk grup contoh) beserta seluruh nilai juri lama, lalu menggantinya dengan ${pendingImportRows.length} group dari ${pendingImportSource}.\n\nLanjutkan?`
+        );
+        if (!ok) return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Mengimpor...';
+      }
+
+      try {
+        const baseTs = Date.now().toString(36);
+
+        if (mode === 'replace') {
+          const newParticipants = {};
+          pendingImportRows.forEach((row, idx) => {
+            const id = `p_${baseTs}_${idx}_${Math.random().toString(36).slice(2, 5)}`;
+            newParticipants[id] = {
+              id,
+              no: row.no,
+              name: row.name,
+              origin: row.origin || '-',
+              song1: row.song1 || '',
+              song2: row.song2 || ''
+            };
+          });
+
+          state.participants = newParticipants;
+          state.scores = {};
+          saveLocalState();
+
+          if (firebaseUrl) {
+            await remotePut('participants', newParticipants);
+            await remoteDelete('scores');
+          }
+
+          const count = pendingImportRows.length;
+          clearImportPreview();
+          const pasteEl = document.getElementById('excelPasteInput');
+          if (pasteEl) pasteEl.value = '';
+          renderAll(false);
+          setImportMessage(`Berhasil mengganti daftar dengan ${count} group peserta${firebaseUrl ? ' (tersinkron ke 3 HP juri)' : ' (mode lokal)'}.`, 'success');
+          showToast('Impor Excel Selesai', `${count} group aktif di seluruh perangkat`, 'emerald');
+        } else {
+          const existingByNo = new Map();
+          Object.values(state.participants).forEach(p => {
+            existingByNo.set(normNoKey(p.no), p);
+          });
+
+          const patchPayload = {};
+          let added = 0;
+          let updated = 0;
+
+          pendingImportRows.forEach((row, idx) => {
+            const key = normNoKey(row.no);
+            const existing = existingByNo.get(key);
+
+            if (existing) {
+              const updatedObj = {
+                id: existing.id,
+                no: row.no,
+                name: row.name,
+                origin: (row.origin && row.origin !== '-') ? row.origin : existing.origin,
+                song1: row.song1 || existing.song1 || '',
+                song2: row.song2 || existing.song2 || ''
+              };
+              state.participants[existing.id] = updatedObj;
+              patchPayload[existing.id] = updatedObj;
+              existingByNo.set(key, updatedObj);
+              updated += 1;
+            } else {
+              const id = `p_${baseTs}_${idx}_${Math.random().toString(36).slice(2, 5)}`;
+              const created = {
+                id,
+                no: row.no,
+                name: row.name,
+                origin: row.origin || '-',
+                song1: row.song1 || '',
+                song2: row.song2 || ''
+              };
+              state.participants[id] = created;
+              patchPayload[id] = created;
+              existingByNo.set(key, created);
+              added += 1;
+            }
+          });
+
+          saveLocalState();
+          if (firebaseUrl) {
+            await remotePatch('participants', patchPayload);
+          }
+
+          clearImportPreview();
+          const pasteEl = document.getElementById('excelPasteInput');
+          if (pasteEl) pasteEl.value = '';
+          renderAll(false);
+          setImportMessage(`Impor selesai: ${added} group baru ditambahkan, ${updated} group diperbarui${firebaseUrl ? ' (tersinkron realtime)' : ' (mode lokal)'}.`, 'success');
+          showToast('Impor Excel Selesai', `+${added} baru, ${updated} diperbarui`, 'emerald');
+        }
+      } catch (err) {
+        setImportMessage(`Tersimpan lokal, namun gagal sinkron ke Firebase: ${err.message}`, 'warn');
+        renderAll(false);
+      } finally {
+        if (btn) btn.disabled = false;
+        updateImportModeUI();
+      }
+    }
+
+    function downloadParticipantTemplate() {
+      const aoa = [
+        ['Nomor Undian', 'Nama Group', 'Alamat', 'Judul Lagu 1', 'Judul Lagu 2'],
+        ['01', 'Al-Falah Hadroh', 'Garut Kota', 'Sholawat Badar', 'Ya Nabi Salam Alaika'],
+        ['02', 'Nurul Iman', 'Cisurupan', 'Assalamualaik', 'Mahalul Qiyam']
+      ];
+
+      if (typeof XLSX !== 'undefined') {
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!cols'] = [{ wch: 14 }, { wch: 26 }, { wch: 22 }, { wch: 24 }, { wch: 24 }];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Peserta');
+        XLSX.writeFile(wb, 'template-peserta-hadroh-2026.xlsx');
+        setImportMessage('Template Excel berhasil diunduh: template-peserta-hadroh-2026.xlsx', 'success');
+        return;
+      }
+
+      const csv = aoa.map(row => row.map(csvCell).join(',')).join('\r\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'template-peserta-hadroh-2026.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setImportMessage('Template CSV diunduh (pustaka .xlsx belum termuat, CSV tetap bisa dibuka di Excel).', 'warn');
+    }
+
     // ==================== PANEL ADMIN ====================
     function renderAdmin() {
       const fbInput = document.getElementById('firebaseUrlInput');
@@ -2034,8 +3320,11 @@
       if (modeSelect) modeSelect.value = state.settings.mode === 'weighted' ? 'weighted' : 'equal';
 
       const listEl = document.getElementById('adminParticipantsList');
-      if (!listEl) return;
+      const countEl = document.getElementById('adminParticipantCount');
       const list = getParticipantsSortedByNo();
+      if (countEl) countEl.textContent = `${list.length} Group`;
+      if (!listEl) return;
+
       if (list.length === 0) {
         listEl.innerHTML = `<div class="px-5 py-6 text-sm text-slate-400 text-center">Belum ada peserta terdaftar.</div>`;
         return;
@@ -2209,39 +3498,26 @@
 
     // ==================== INISIALISASI ====================
     function renderAll(detectChanges = false) {
-      renderParticipantDropdown();
-      renderCriteria();
-      loadSelectedScore();
+      if (!isPublicDisplay) {
+        renderParticipantDropdown();
+        renderCriteria();
+        loadSelectedScore();
+      }
       renderLeaderboard(detectChanges);
-      if (sessionRole === 'admin') renderAdmin();
+      if (!isPublicDisplay && sessionRole === 'admin') renderAdmin();
     }
 
     function updateEventTitles() {
       document.title = EVENT_TITLE;
-      ['loginEventTitle', 'headerTitle', 'leaderboardEventTitle'].forEach(id => {
+      ['loginEventTitle', 'headerTitle', 'leaderboardEventTitle', 'displayEventTitle'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = EVENT_TITLE;
       });
     }
 
-    function updateLoginPinHint() {
-      const hintEl = document.getElementById('loginPinHint');
-      if (!hintEl) return;
-      const isDefault =
-        PINS.vokal === DEFAULT_PINS.vokal &&
-        PINS.aransemen === DEFAULT_PINS.aransemen &&
-        PINS.performa === DEFAULT_PINS.performa &&
-        PINS.admin === DEFAULT_PINS.admin;
-      if (isDefault) {
-        hintEl.innerHTML = `PIN bawaan: Vocal <b class="text-amber-400">${escapeHtml(PINS.vokal)}</b> • Instrumen <b class="text-emerald-400">${escapeHtml(PINS.aransemen)}</b> • Performance <b class="text-sky-400">${escapeHtml(PINS.performa)}</b> • Admin <b class="text-white">${escapeHtml(PINS.admin)}</b>`;
-      } else {
-        hintEl.innerHTML = 'PIN akses menggunakan pengaturan resmi di <b class="text-amber-400">config.js</b>.';
-      }
-    }
-
     function initApp() {
       updateEventTitles();
-      updateLoginPinHint();
+      startClockLoop();
 
       const pinInput = document.getElementById('loginPin');
       if (pinInput) {
@@ -2251,9 +3527,30 @@
         if (e.key === 'Escape') closeDetailModal();
       });
 
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && firebaseUrl) fetchRemoteSnapshot(true);
+      document.addEventListener('fullscreenchange', () => {
+        const btn = document.getElementById('displayFullscreenBtn');
+        if (btn) btn.textContent = document.fullscreenElement ? 'Keluar Layar Penuh' : 'Layar Penuh';
+        if (!document.fullscreenElement) releaseWakeLock();
       });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopClockLoop();
+          stopAllScoreAnims(true);
+        } else {
+          startClockLoop();
+          if (firebaseUrl) fetchRemoteSnapshot(true);
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        if (isDisplayRoute()) {
+          openDisplayMode(false);
+        } else if (isPublicDisplay) {
+          exitDisplayMode();
+        }
+      });
+
       window.addEventListener('online', () => {
         if (firebaseUrl) connectFirebase(firebaseUrl);
       });
@@ -2264,12 +3561,19 @@
       });
 
       state = loadLocalState();
-      renderAll(false);
+      tickClockAndTimer(true);
 
       const savedRole = sessionStorage.getItem(SESSION_ROLE_KEY);
       if (savedRole && (savedRole === 'admin' || JUDGE_KEYS.includes(savedRole))) {
         sessionRole = savedRole;
+      }
+
+      if (isDisplayRoute()) {
+        openDisplayMode(false);
+      } else if (sessionRole) {
         applySessionRole();
+      } else {
+        renderAll(false);
       }
 
       const detectedUrl = getConfiguredFirebaseUrl();
