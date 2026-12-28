@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <title>Festival Hadroh Garut Open 2026, Ponpes Almuawanah</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="./config.js"></script>
+  <script src="./config.js?v=20261229"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=El+Messiri:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
@@ -27,6 +28,7 @@
 
     /* Latar gelap navy-charcoal dengan nuansa Islami hidup */
     .dark-islamic-bg {
+      color-scheme: dark;
       background-color: #0b1117;
       background-image: linear-gradient(160deg, #091016 0%, #101b24 48%, #0a1718 100%);
     }
@@ -344,15 +346,37 @@
     }
 
     .input-dark {
-      background: rgba(11, 18, 25, 0.92);
+      color-scheme: dark;
+      background-color: rgba(11, 18, 25, 0.94);
       border: 1.5px solid rgba(148, 163, 184, 0.28);
       color: #f8fafc;
+      caret-color: #facc15;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+    .input-dark::placeholder {
+      color: rgba(148, 163, 184, 0.65);
     }
     .input-dark:focus {
       border-color: #eab308;
       box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.16);
       outline: none;
+    }
+    /* Cegah kotak putih autofill Chrome/Edge/Safari pada input PIN & form gelap */
+    .input-dark:-webkit-autofill,
+    .input-dark:-webkit-autofill:hover,
+    .input-dark:-webkit-autofill:focus,
+    .input-dark:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 1000px #0b1219 inset !important;
+      box-shadow: 0 0 0 1000px #0b1219 inset !important;
+      -webkit-text-fill-color: #f8fafc !important;
+      caret-color: #facc15 !important;
+      border-color: rgba(234, 179, 8, 0.45) !important;
+      transition: background-color 9999s ease-in-out 0s;
+    }
+    .input-dark:autofill {
+      box-shadow: 0 0 0 1000px #0b1219 inset !important;
+      -webkit-text-fill-color: #f8fafc !important;
+      caret-color: #facc15 !important;
     }
 
     .btn-gold {
@@ -695,6 +719,7 @@
         display: none !important;
       }
       body {
+        color-scheme: light !important;
         background: #ffffff !important;
         color: #111827 !important;
         -webkit-print-color-adjust: exact;
@@ -750,27 +775,20 @@
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <symbol id="icon-darbuka" viewBox="0 0 120 180">
-        <!-- Ring & membran atas darbuka -->
         <ellipse cx="60" cy="24" rx="44" ry="12" fill="none" stroke="currentColor" stroke-width="3.2"/>
         <ellipse cx="60" cy="24" rx="37" ry="8.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.7"/>
-        <!-- Baut/tuning lugs sekeliling rim -->
         <path d="M22 28 v8 M34 33 v8 M47 36 v8 M60 37 v8 M73 36 v8 M86 33 v8 M98 28 v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        <!-- Bodi goblet atas, leher ramping, dan kaki bawah -->
         <path d="M16 24 C16 68, 30 88, 43 96 L43 114 C33 130, 27 148, 26 160 C26 168, 41 174, 60 174 C79 174, 94 168, 94 160 C94 148, 87 130, 77 114 L77 96 C90 88, 104 68, 104 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
-        <!-- Garis sabuk ornamental -->
         <path d="M17 38 C32 48, 88 48, 103 38" fill="none" stroke="currentColor" stroke-width="2"/>
         <path d="M31 79 C43 85, 77 85, 89 79" fill="none" stroke="currentColor" stroke-width="1.8"/>
         <path d="M43 96 C50 100, 70 100, 77 96" fill="none" stroke="currentColor" stroke-width="2.2"/>
         <path d="M43 114 C50 118, 70 118, 77 114" fill="none" stroke="currentColor" stroke-width="2.2"/>
         <path d="M26 158 C38 166, 82 166, 94 158" fill="none" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.8"/>
-        <!-- Motif wajik Islami pada badan & pinggang darbuka -->
         <path d="M30 56 L40 48 L50 56 L40 64 Z M50 56 L60 48 L70 56 L60 64 Z M70 56 L80 48 L90 56 L80 64 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.85"/>
         <path d="M46 105 L53 100 L60 105 L53 110 Z M60 105 L67 100 L74 105 L67 110 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.9"/>
-        <!-- Motif segitiga pada corong bawah -->
         <path d="M31 147 L38 134 L45 148 L52 133 L60 149 L68 133 L75 148 L82 134 L89 147" fill="none" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.8" stroke-linejoin="round"/>
       </symbol>
 
-      <!-- Mandala Geometris Islami 8 Sudut (Rub el Hizb) -->
       <symbol id="icon-mandala" viewBox="0 0 200 200">
         <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="1.1"/>
         <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="5 5"/>
@@ -783,7 +801,6 @@
         <path d="M100 5 L100 195 M5 100 L195 100 M32 32 L168 168 M168 32 L32 168" fill="none" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.65"/>
       </symbol>
 
-      <!-- Vektor Mahkota Juara 1 -->
       <symbol id="icon-rank-crown" viewBox="0 0 36 28">
         <path d="M4 22 L2 8 L11 14 L18 4 L25 14 L34 8 L32 22 Z" fill="currentColor" stroke="rgba(15,23,42,0.5)" stroke-width="1.2" stroke-linejoin="round"/>
         <rect x="4" y="23" width="28" height="3.2" rx="1.6" fill="currentColor"/>
@@ -793,7 +810,6 @@
         <path d="M18 11 L21 15 L18 19 L15 15 Z" fill="rgba(15,23,42,0.45)"/>
       </symbol>
 
-      <!-- Vektor Medali Bintang Islami 8 Sudut Juara 2 & 3 -->
       <symbol id="icon-rank-medal" viewBox="0 0 32 32">
         <rect x="6.5" y="6.5" width="19" height="19" rx="1.5" fill="currentColor"/>
         <rect x="6.5" y="6.5" width="19" height="19" rx="1.5" transform="rotate(45 16 16)" fill="currentColor"/>
@@ -801,7 +817,6 @@
         <circle cx="16" cy="16" r="3" fill="rgba(15,23,42,0.55)"/>
       </symbol>
 
-      <!-- Vektor Bingkai Perisai / Bintang Rank Tabel -->
       <symbol id="icon-rank-shield" viewBox="0 0 40 40">
         <rect x="7" y="7" width="26" height="26" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/>
         <rect x="7" y="7" width="26" height="26" rx="2.5" transform="rotate(45 20 20)" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6"/>
@@ -809,7 +824,7 @@
     </defs>
   </svg>
 
-  <!-- BACKGROUND HIDUP: AURORA, SOROT LAMPU, MANDALA, GELOMBANG SUARA, PARTIKEL EMAS/EMERALD, & VEKTOR DARBUKA -->
+  <!-- BACKGROUND HIDUP -->
   <div id="bgAnimatedLayer" class="bg-animated-layer no-print" aria-hidden="true">
     <div class="bg-aurora"></div>
     <div class="bg-geometric-drift"></div>
@@ -821,27 +836,22 @@
     <div class="bg-orb orb-sky"></div>
     <div class="bg-orb orb-amber-mid"></div>
 
-    <!-- Mandala Islami berputar -->
     <svg class="bg-mandala mandala-1"><use href="#icon-mandala"></use></svg>
     <svg class="bg-mandala mandala-2"><use href="#icon-mandala"></use></svg>
     <svg class="bg-mandala mandala-3"><use href="#icon-mandala"></use></svg>
 
-    <!-- Cincin gelombang akustik darbuka -->
     <div class="bg-sound-ring wave-l1"></div>
     <div class="bg-sound-ring wave-l2"></div>
     <div class="bg-sound-ring wave-l3"></div>
     <div class="bg-sound-ring wave-r1"></div>
     <div class="bg-sound-ring wave-r2"></div>
 
-    <!-- Vektor Darbuka -->
     <svg class="floating-darbuka darbuka-left"><use href="#icon-darbuka"></use></svg>
     <svg class="floating-darbuka darbuka-right"><use href="#icon-darbuka"></use></svg>
 
-    <!-- Kilau melintas -->
     <div class="bg-shooting-spark spark-1"></div>
     <div class="bg-shooting-spark spark-2"></div>
 
-    <!-- Partikel cahaya emas, emerald & biru -->
     <span class="dust-particle" style="left:5%; width:6px; height:6px; animation-duration:13s; animation-delay:0s;"></span>
     <span class="dust-particle dust-emerald" style="left:12%; width:5px; height:5px; animation-duration:17s; animation-delay:3s;"></span>
     <span class="dust-particle" style="left:19%; width:4px; height:4px; animation-duration:15s; animation-delay:6s;"></span>
@@ -892,7 +902,16 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-200 mb-1.5">PIN Akses</label>
-          <input id="loginPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full input-dark rounded-xl px-3 py-2.5 text-center text-xl font-bold tracking-[0.35em]" />
+          <input
+            id="loginPin"
+            name="hadroh_access_pin"
+            type="password"
+            inputmode="numeric"
+            autocomplete="new-password"
+            maxlength="8"
+            placeholder="••••"
+            class="w-full input-dark rounded-xl px-3 py-2.5 text-center text-xl font-bold tracking-[0.35em]"
+          />
         </div>
         <p id="loginError" class="text-xs text-rose-400 font-semibold hidden text-center"></p>
         <button id="loginBtn" onclick="doLogin()" class="w-full py-3 rounded-xl btn-gold text-sm transition cursor-pointer">
@@ -901,7 +920,7 @@
       </div>
 
       <div class="pt-2 border-t border-slate-700/60">
-        <p class="text-xs text-slate-400 text-center">
+        <p id="loginPinHint" class="text-xs text-slate-400 text-center">
           PIN bawaan: Vokal <b class="text-amber-400">1111</b> • Aransemen <b class="text-emerald-400">2222</b> • Performa <b class="text-sky-400">3333</b> • Admin <b class="text-white">0000</b>
         </p>
       </div>
@@ -920,7 +939,7 @@
           </span>
           <div class="min-w-0">
             <div class="font-serif-title font-bold text-sm sm:text-base truncate text-white leading-tight" id="headerTitle">Festival Hadroh Garut Open 2026, Ponpes Almuawanah</div>
-            <div class="text-[11px] text-amber-300/80 truncate hidden sm:block">Festival Hadroh Garut Open 2026, Ponpes Almuawanah</div>
+            <div class="text-[11px] text-amber-300/80 truncate hidden sm:block" id="headerSubtitle">Festival Hadroh Garut Open 2026, Ponpes Almuawanah</div>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -942,7 +961,7 @@
           </div>
           <div id="adminJudgeSwitch" class="sm:col-span-4 hidden">
             <label class="block text-xs font-bold text-amber-400 uppercase tracking-wide mb-1.5">Bidang Juri (Admin)</label>
-            <select id="judgeSelect" onchange="renderCriteria(); loadSelectedScore();" class="w-full input-dark rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+            <select id="judgeSelect" onchange="hasUnsavedEdits = false; renderCriteria(); loadSelectedScore();" class="w-full input-dark rounded-xl px-3.5 py-2.5 text-sm font-semibold">
               <option value="vokal">Juri Vokal</option>
               <option value="aransemen">Juri Aransemen &amp; Musik</option>
               <option value="performa">Juri Performa &amp; Adab</option>
@@ -972,7 +991,7 @@
             </div>
             <div class="sm:col-span-8">
               <label class="block text-xs font-bold text-slate-200 mb-1.5">Catatan Juri (Opsional)</label>
-              <input id="noteInput" type="text" placeholder="Catatan singkat untuk grup ini..." class="w-full input-dark rounded-xl px-3.5 py-2 text-sm" />
+              <input id="noteInput" type="text" oninput="hasUnsavedEdits = true;" placeholder="Catatan singkat untuk grup ini..." class="w-full input-dark rounded-xl px-3.5 py-2 text-sm" />
             </div>
           </div>
 
@@ -994,7 +1013,7 @@
             <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
               Perolehan Nilai
             </h2>
-            <p class="text-xs sm:text-sm text-amber-300/90 font-semibold mt-0.5">
+            <p id="leaderboardEventTitle" class="text-xs sm:text-sm text-amber-300/90 font-semibold mt-0.5">
               Festival Hadroh Garut Open 2026, Ponpes Almuawanah
             </p>
             <p class="text-xs text-slate-400 mt-1">Tie-breaker otomatis jika nilai seri: Vokal → Aransemen → Performa</p>
@@ -1010,7 +1029,6 @@
         <!-- PODIUM LINGKARAN 3 WARNA -->
         <div class="py-4">
           <div id="podiumGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end"></div>
-          <!-- Legenda Warna -->
           <div class="flex flex-wrap items-center justify-center gap-6 mt-8 pt-4 border-t border-slate-700/60 text-xs sm:text-sm font-semibold text-slate-200">
             <div class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
@@ -1037,7 +1055,6 @@
             <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold">Skala 100%</span>
           </div>
           <div class="relative space-y-3.5">
-            <!-- Label skala persentase 0% - 100% -->
             <div class="hidden sm:grid sm:grid-cols-12 gap-3 text-[10px] font-bold text-slate-400 tabular-nums px-1">
               <div class="sm:col-span-4">Peserta</div>
               <div class="sm:col-span-6 flex justify-between">
@@ -1074,11 +1091,12 @@
       <section id="view-admin" class="hidden space-y-4">
         <div class="card-dark rounded-2xl p-5 space-y-3">
           <h2 class="font-serif-title font-bold text-lg sm:text-xl text-white">Koneksi Firebase Realtime</h2>
-          <p class="text-xs sm:text-sm text-slate-300">Tempel URL Firebase Realtime Database untuk sinkronisasi online antar HP. Untuk permanen di semua perangkat, isi juga di file <code class="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded font-semibold">config.js</code> pada GitHub.</p>
+          <p class="text-xs sm:text-sm text-slate-300">URL utama dibaca otomatis dari <code class="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded font-semibold">window.HADROH_CONFIG</code> pada file <code class="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded font-semibold">config.js</code> sehingga 3 HP juri langsung tersinkron tanpa perlu copy-paste.</p>
           <div class="flex flex-col sm:flex-row gap-2">
-            <input id="firebaseUrlInput" type="url" placeholder="https://nama-project-default-rtdb.firebasedatabase.app" class="flex-1 input-dark rounded-xl px-3.5 py-2 text-sm" />
+            <input id="firebaseUrlInput" type="url" placeholder="https://nama-project-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 input-dark rounded-xl px-3.5 py-2 text-sm" />
             <button onclick="saveFirebaseUrl()" class="px-5 py-2 rounded-xl btn-gold text-xs shrink-0 cursor-pointer">Hubungkan</button>
           </div>
+          <p id="firebaseConfigHint" class="text-xs hidden"></p>
           <p id="firebaseStatusMsg" class="text-xs hidden"></p>
         </div>
 
@@ -1133,16 +1151,28 @@
   <div id="printSheetArea" class="bg-white text-slate-900"></div>
 
   <script>
-    const EVENT_TITLE = 'Festival Hadroh Garut Open 2026, Ponpes Almuawanah';
+    // ==================== KONFIGURASI TERINTEGRASI window.HADROH_CONFIG ====================
+    const CFG_OBJ = (window.HADROH_CONFIG && typeof window.HADROH_CONFIG === 'object')
+      ? window.HADROH_CONFIG
+      : (window.APP_CONFIG && typeof window.APP_CONFIG === 'object')
+        ? window.APP_CONFIG
+        : (typeof APP_CONFIG !== 'undefined' && APP_CONFIG && typeof APP_CONFIG === 'object')
+          ? APP_CONFIG
+          : {};
+
+    const DEFAULT_EVENT_TITLE = 'Festival Hadroh Garut Open 2026, Ponpes Almuawanah';
+    const EVENT_TITLE = (() => {
+      const cfgName = String(CFG_OBJ.EVENT_NAME || '').trim();
+      if (!cfgName) return DEFAULT_EVENT_TITLE;
+      return cfgName === 'Festival Hadroh Garut Open 2026'
+        ? DEFAULT_EVENT_TITLE
+        : cfgName;
+    })();
+
     const LOCAL_KEY = 'hadroh_gh_rekap_2026_v1';
     const FB_URL_KEY = 'hadroh_gh_fb_url_v1';
     const SESSION_ROLE_KEY = 'hadroh_gh_session_role_v1';
     const DB_NODE = 'hadroh_garut_open_2026';
-
-    // Membaca konfigurasi opsional dari config.js secara aman
-    const CFG_OBJ = (typeof window.APP_CONFIG === 'object' && window.APP_CONFIG)
-      ? window.APP_CONFIG
-      : (typeof APP_CONFIG === 'object' && APP_CONFIG ? APP_CONFIG : {});
 
     const DEFAULT_PINS = {
       vokal: '1111',
@@ -1151,12 +1181,12 @@
       admin: '0000'
     };
 
-    const PINS = Object.assign(
-      {},
-      DEFAULT_PINS,
-      (typeof window.APP_PINS === 'object' && window.APP_PINS) ? window.APP_PINS : {},
-      (typeof CFG_OBJ.PINS === 'object' && CFG_OBJ.PINS) ? CFG_OBJ.PINS : {}
-    );
+    const PINS = {
+      vokal: String((CFG_OBJ.DEFAULT_PINS && CFG_OBJ.DEFAULT_PINS.vokal) ?? (CFG_OBJ.PINS && CFG_OBJ.PINS.vokal) ?? (window.APP_PINS && window.APP_PINS.vokal) ?? DEFAULT_PINS.vokal),
+      aransemen: String((CFG_OBJ.DEFAULT_PINS && CFG_OBJ.DEFAULT_PINS.aransemen) ?? (CFG_OBJ.PINS && CFG_OBJ.PINS.aransemen) ?? (window.APP_PINS && window.APP_PINS.aransemen) ?? DEFAULT_PINS.aransemen),
+      performa: String((CFG_OBJ.DEFAULT_PINS && CFG_OBJ.DEFAULT_PINS.performa) ?? (CFG_OBJ.PINS && CFG_OBJ.PINS.performa) ?? (window.APP_PINS && window.APP_PINS.performa) ?? DEFAULT_PINS.performa),
+      admin: String((CFG_OBJ.DEFAULT_PINS && CFG_OBJ.DEFAULT_PINS.admin) ?? (CFG_OBJ.PINS && CFG_OBJ.PINS.admin) ?? (window.APP_PINS && window.APP_PINS.admin) ?? DEFAULT_PINS.admin)
+    };
 
     const JUDGE_META = {
       vokal: {
@@ -1222,6 +1252,10 @@
     let hasLoadedOnce = false;
     let prevLeaderboardMap = new Map();
     let isRemoteMode = false;
+
+    // Penanda agar input yang sedang diketik juri tidak ter-reset saat juri lain menyimpan nilai
+    let hasUnsavedEdits = false;
+    let renderedJudge = null;
 
     // Antrean animasi kenaikan nilai (agar tetap terlihat saat pindah dari tab Input ke Perolehan Nilai)
     let pendingRiseMap = new Map();
@@ -1345,13 +1379,11 @@
               displayVal = Math.floor(Math.random() * high) + 1;
               el.textContent = `${prefix}${displayVal}${suffix}`;
             } else if (progress < 0.68) {
-              // Fase 1: Acak cepat yang menonjol
               const low = Math.max(minRand, targetVal * 0.25);
               const high = Math.min(maxRand, Math.max(targetVal * 1.15, low + 25));
               displayVal = low + Math.random() * Math.max(10, high - low);
               el.textContent = `${prefix}${displayVal.toFixed(decimals)}${suffix}`;
             } else {
-              // Fase 2: Melambat mendekati nilai akhir asli
               const t = (progress - 0.68) / 0.32;
               const base = startVal + (targetVal - startVal) * (0.45 + 0.55 * t);
               const spread = Math.max(0.5, Math.abs(maxRand - minRand) * 0.22) * (1 - t);
@@ -1400,18 +1432,25 @@
       setTimeout(() => burst.remove(), 1900);
     }
 
+    // ==================== RESOLVER URL FIREBASE (config.js PRIORITAS #1) ====================
     function normalizeFirebaseUrl(raw) {
       let clean = String(raw || '').trim().replace(/\/+$/, '');
       if (clean.endsWith('.json')) clean = clean.slice(0, -5).replace(/\/+$/, '');
       return clean;
     }
 
-    function getConfiguredFirebaseUrl() {
-      const fromStorage = localStorage.getItem(FB_URL_KEY) || '';
+    function getConfigFileFirebaseUrl() {
+      const fromHadroh = (window.HADROH_CONFIG && window.HADROH_CONFIG.FIREBASE_DB_URL) ? window.HADROH_CONFIG.FIREBASE_DB_URL : '';
+      const fromCfg = CFG_OBJ.FIREBASE_DB_URL || '';
       const fromGlobalVar = (typeof FIREBASE_DB_URL !== 'undefined' && FIREBASE_DB_URL) ? FIREBASE_DB_URL : '';
       const fromWindow = window.FIREBASE_DB_URL || '';
-      const fromCfg = CFG_OBJ.FIREBASE_DB_URL || '';
-      return normalizeFirebaseUrl(fromStorage || fromCfg || fromGlobalVar || fromWindow);
+      return normalizeFirebaseUrl(fromHadroh || fromCfg || fromGlobalVar || fromWindow);
+    }
+
+    function getConfiguredFirebaseUrl() {
+      const fromConfigFile = getConfigFileFirebaseUrl();
+      if (fromConfigFile) return fromConfigFile;
+      return normalizeFirebaseUrl(localStorage.getItem(FB_URL_KEY) || '');
     }
 
     function normalizeState(raw) {
@@ -1628,10 +1667,10 @@
           loginBanner.innerHTML = '⏳ Menghubungkan ke Firebase Realtime Database...';
         } else if (statusType === 'error') {
           loginBanner.className = 'text-xs rounded-xl px-3.5 py-2.5 font-medium bg-rose-500/15 border border-rose-400/35 text-rose-200';
-          loginBanner.innerHTML = '⚠️ Koneksi Firebase terganggu. Data sementara disimpan lokal di perangkat ini.';
+          loginBanner.innerHTML = '⚠️ Koneksi Firebase terganggu atau Rules belum aktif. Data sementara disimpan lokal di perangkat ini.';
         } else {
           loginBanner.className = 'text-xs rounded-xl px-3.5 py-2.5 font-medium bg-sky-500/15 border border-sky-400/35 text-sky-200';
-          loginBanner.innerHTML = 'ℹ️ <b>Mode Demo Lokal</b> — Agar 3 HP juri sinkron realtime, isi <code>FIREBASE_DB_URL</code> di <code>config.js</code> atau menu Admin.';
+          loginBanner.innerHTML = 'ℹ️ <b>Mode Demo Lokal</b> — Pastikan <code>config.js</code> berisi <code>window.HADROH_CONFIG.FIREBASE_DB_URL</code> satu folder dengan <code>index.html</code>.';
         }
       }
     }
@@ -1676,18 +1715,58 @@
       return target;
     }
 
-    function applyNewState(newRawState, notifyChanges = true) {
-      const normalized = normalizeState(newRawState);
-      state = normalized;
+    function applyNewState(newRawState, notifyChanges = true, isRemoteUpdate = false) {
+      const prevPartSig = JSON.stringify(
+        Object.keys(state.participants).sort().map(k => {
+          const p = state.participants[k];
+          return [k, p.no, p.name, p.origin];
+        })
+      );
+
+      state = normalizeState(newRawState);
       saveLocalState();
-      renderAll(notifyChanges);
+
+      const nextPartSig = JSON.stringify(
+        Object.keys(state.participants).sort().map(k => {
+          const p = state.participants[k];
+          return [k, p.no, p.name, p.origin];
+        })
+      );
+
+      if (isRemoteUpdate) {
+        // Jangan mereset form nilai yang sedang diketik juri lain ketika ada pembaruan realtime
+        if (prevPartSig !== nextPartSig) {
+          const sel = document.getElementById('pesertaSelect');
+          const oldId = sel ? sel.value : '';
+          renderParticipantDropdown();
+          if (oldId && !state.participants[oldId]) {
+            loadSelectedScore();
+          }
+        }
+        if (!hasUnsavedEdits && activeTab === 'input') {
+          const activeEl = document.activeElement;
+          const isEditing = activeEl && activeEl.closest && activeEl.closest('#view-input') && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT');
+          if (!isEditing) {
+            loadSelectedScore();
+          }
+        }
+        renderLeaderboard(notifyChanges);
+        if (sessionRole === 'admin') renderAdmin();
+      } else {
+        renderAll(notifyChanges);
+      }
     }
 
     async function fetchRemoteSnapshot(notifyChanges = true) {
       if (!firebaseUrl) return;
       try {
         const res = await fetch(`${firebaseUrl}/${DB_NODE}.json`, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+          if (res.status === 401 || res.status === 403) {
+            throw new Error(`HTTP ${res.status} — Rules Firebase menolak akses`);
+          }
+          throw new Error(`HTTP ${res.status}`);
+        }
         const data = await res.json();
         if (data === null) {
           await fetch(`${firebaseUrl}/${DB_NODE}.json`, {
@@ -1696,13 +1775,14 @@
             body: JSON.stringify(state)
           });
         } else {
-          applyNewState(data, notifyChanges);
+          applyNewState(data, notifyChanges, true);
         }
         isRemoteMode = true;
         updateSyncBanner('online', 'Online • Firebase');
       } catch (err) {
         console.warn('Gagal mengambil data Firebase:', err);
-        updateSyncBanner('error', 'Offline • Lokal');
+        const label = err.message.includes('Rules') ? 'Rules Ditolak' : 'Offline • Lokal';
+        updateSyncBanner('error', label);
       }
     }
 
@@ -1737,7 +1817,7 @@
                 if (payload.path === '/' && payload.data === null) return;
                 const working = JSON.parse(JSON.stringify(state));
                 const next = applyRtdbPath(working, payload.path, payload.data, false);
-                applyNewState(next, hasLoadedOnce);
+                applyNewState(next, hasLoadedOnce, true);
                 updateSyncBanner('online', 'Realtime • Live');
               } catch (err) {
                 console.warn('Error parsing SSE put:', err);
@@ -1749,11 +1829,27 @@
                 const payload = JSON.parse(e.data);
                 const working = JSON.parse(JSON.stringify(state));
                 const next = applyRtdbPath(working, payload.path, payload.data, true);
-                applyNewState(next, hasLoadedOnce);
+                applyNewState(next, hasLoadedOnce, true);
                 updateSyncBanner('online', 'Realtime • Live');
               } catch (err) {
                 console.warn('Error parsing SSE patch:', err);
               }
+            });
+
+            eventSource.addEventListener('cancel', () => {
+              if (eventSource) {
+                eventSource.close();
+                eventSource = null;
+              }
+              updateSyncBanner('error', 'Rules Ditolak');
+            });
+
+            eventSource.addEventListener('auth_revoked', () => {
+              if (eventSource) {
+                eventSource.close();
+                eventSource = null;
+              }
+              updateSyncBanner('error', 'Rules Kedaluwarsa');
             });
 
             eventSource.onerror = () => {
@@ -1799,7 +1895,7 @@
       const pin = document.getElementById('loginPin').value.trim();
       const errEl = document.getElementById('loginError');
 
-      if (!pin || pin !== PINS[role]) {
+      if (!pin || pin !== String(PINS[role] ?? '')) {
         errEl.textContent = 'PIN tidak sesuai untuk akses yang dipilih.';
         errEl.classList.remove('hidden');
         retriggerAnimation(errEl, 'msg-slide-in');
@@ -1835,6 +1931,8 @@
 
     function logout() {
       flushAllNumberAnimations();
+      hasUnsavedEdits = false;
+      renderedJudge = null;
       sessionRole = null;
       sessionStorage.removeItem(SESSION_ROLE_KEY);
       document.getElementById('loginPin').value = '';
@@ -1863,8 +1961,11 @@
 
       if (tab === 'input') {
         renderParticipantDropdown();
-        renderCriteria();
-        loadSelectedScore();
+        const curJudge = getActiveJudge();
+        if (!hasUnsavedEdits || renderedJudge !== curJudge) {
+          renderCriteria();
+          loadSelectedScore();
+        }
       } else if (tab === 'klasemen') {
         renderLeaderboard(pendingRiseMap.size > 0);
       } else if (tab === 'admin') {
@@ -1890,6 +1991,8 @@
       const titleEl = document.getElementById('formJudgeTitle');
       const container = document.getElementById('criteriaContainer');
       if (!meta || !container) return;
+
+      renderedJudge = judge;
 
       if (titleEl) {
         titleEl.innerHTML = `Penilaian ${escapeHtml(meta.label)}`;
@@ -1949,11 +2052,13 @@
       const saveMsg = document.getElementById('saveMsg');
       if (saveMsg) saveMsg.classList.add('hidden');
 
+      hasUnsavedEdits = false;
       lastPreviewNet = null;
       updateLivePreview(false);
     }
 
     function onScoreFieldInput(el) {
+      hasUnsavedEdits = true;
       if (el && el.dataset && el.dataset.critId) {
         const row = document.getElementById(`critRow-${el.dataset.critId}`);
         retriggerAnimation(row, 'criterion-pulse');
@@ -2085,6 +2190,7 @@
         if (firebaseUrl) {
           await remotePut(`scores/${pesertaId}/${judge}`, payload);
         }
+        hasUnsavedEdits = false;
         const computed = computeJudgeScore(judge, payload);
         const group = state.participants[pesertaId];
         msgEl.textContent = `Tersimpan! ${meta.short} untuk ${group.no} • ${group.name}: ${computed.net.toFixed(2)}${firebaseUrl ? ' (Realtime)' : ' (Lokal)'}`;
@@ -2144,7 +2250,6 @@
       const isAnyChange = Boolean(riseInfo && riseInfo.scoreChanged);
       const rankDelta = riseInfo ? riseInfo.rankDelta : 0;
 
-      // Mulai dari ukuran cincin lama ketika nilai naik agar terlihat mengisi secara dramatis
       const startTotalPct = isRose ? riseInfo.prevPct : row.totalPct;
       const startVPct = isRose ? riseInfo.prevVContribPct : row.vContribPct;
       const startAPct = isRose ? riseInfo.prevAContribPct : row.aContribPct;
@@ -2215,7 +2320,6 @@
           <h3 class="font-serif-title font-bold text-base sm:text-lg text-white leading-snug mt-0.5 line-clamp-2">${escapeHtml(row.name)}</h3>
           <p class="text-xs text-slate-400 truncate max-w-full">${escapeHtml(row.origin)}</p>
 
-          <!-- Grafik Persentase Total dari 100% di kartu Podium -->
           <div class="w-full mt-3 px-0.5">
             <div class="flex items-center justify-between text-[10px] font-bold mb-1">
               <span class="text-slate-300 uppercase tracking-wider">Capaian Nilai</span>
@@ -2284,7 +2388,6 @@
             </div>
             <div class="sm:col-span-6 relative">
               <div class="pct-track-bg relative h-5 w-full rounded-full bg-slate-900/90 border border-slate-700/70 overflow-hidden flex">
-                <!-- Garis bantu 25%, 50%, 75% -->
                 <span class="pointer-events-none absolute top-0 bottom-0 left-1/4 border-l border-dashed border-slate-500/35 z-10"></span>
                 <span class="pointer-events-none absolute top-0 bottom-0 left-1/2 border-l border-dashed border-slate-500/35 z-10"></span>
                 <span class="pointer-events-none absolute top-0 bottom-0 left-3/4 border-l border-dashed border-slate-500/35 z-10"></span>
@@ -2319,7 +2422,6 @@
           const podiumCard = document.getElementById(`podiumCard-${id}`);
           if (podiumCard) spawnRankSparkBurst(podiumCard);
 
-          // 1. Random Number PALING MENONJOL pada Nilai Peringkat Podium (2.6 detik)
           animateRandomNumber(document.getElementById(`podiumScore-${id}`), r.finalTotal, {
             key: `podiumScore-${id}`,
             decimals: 2,
@@ -2332,7 +2434,6 @@
             intervalMs: 46
           });
 
-          // 2. Random Number Persentase di Podium (2.6 detik)
           animateRandomNumber(document.getElementById(`podiumPct-${id}`), r.totalPct, {
             key: `podiumPct-${id}`,
             decimals: 1,
@@ -2346,7 +2447,6 @@
             intervalMs: 48
           });
 
-          // 3. Random Number Grafik Persentase 0%-100% (2.4 detik)
           animateRandomNumber(document.getElementById(`chartPct-${id}`), r.totalPct, {
             key: `chartPct-${id}`,
             decimals: 1,
@@ -2371,7 +2471,6 @@
             intervalMs: 48
           });
 
-          // 4. Random Number Skor Akhir Tabel & Persentase Tabel (2.5 detik)
           animateRandomNumber(document.getElementById(`tableScore-${id}`), r.finalTotal, {
             key: `tableScore-${id}`,
             decimals: 2,
@@ -2397,7 +2496,6 @@
           });
         }
 
-        // Random number per bidang jika naik
         if (rise.roseV && r.vokal) {
           animateRandomNumber(document.getElementById(`podiumV-${id}`), r.vNet, {
             key: `podiumV-${id}`, decimals: 1, duration: 1850, startVal: rise.prevV, minRand: 50, maxRand: 100
@@ -2423,7 +2521,6 @@
           });
         }
 
-        // Random number singkat pada angka Peringkat tabel saat peringkat berubah/naik
         if (rise.rankDelta > 0) {
           animateRandomNumber(document.getElementById(`tableRankNum-${id}`), r.rank, {
             key: `tableRankNum-${id}`,
@@ -2440,7 +2537,6 @@
         }
       });
 
-      // Transisi grafik bar 0%-100% & cincin SVG podium setelah browser paint pertama
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           rows.forEach(r => {
@@ -2540,7 +2636,6 @@
               if (isKlasemenVisible) {
                 riseDetailsMap.set(r.id, info);
               } else {
-                // Simpan agar animasi langsung diputar ketika user membuka tab Perolehan Nilai
                 const existing = pendingRiseMap.get(r.id);
                 if (existing) {
                   riseDetailsMap.set(r.id, {
@@ -2576,7 +2671,6 @@
         });
       }
 
-      // Gabungkan antrean pending jika user baru saja membuka tab Perolehan Nilai
       if (isKlasemenVisible && pendingRiseMap.size > 0) {
         pendingRiseMap.forEach((info, id) => {
           if (!riseDetailsMap.has(id)) {
@@ -2595,7 +2689,6 @@
         pendingRiseMap.clear();
       }
 
-      // Render Podium Top 3
       const podiumGrid = document.getElementById('podiumGrid');
       if (podiumGrid) {
         const top3 = rows.slice(0, 3);
@@ -2608,10 +2701,8 @@
         }
       }
 
-      // Render Grafik Persentase dari 100%
       renderPercentChart(rows, riseDetailsMap);
 
-      // Render Tabel
       const tbody = document.getElementById('leaderboardBody');
       if (tbody) {
         if (rows.length === 0) {
@@ -2994,6 +3085,22 @@
         fbInput.value = firebaseUrl;
       }
 
+      const cfgHint = document.getElementById('firebaseConfigHint');
+      const cfgUrl = getConfigFileFirebaseUrl();
+      if (cfgHint) {
+        if (cfgUrl && firebaseUrl === cfgUrl) {
+          cfgHint.className = 'text-xs text-emerald-300 font-semibold';
+          cfgHint.textContent = '🟢 Terkunci otomatis dari file config.js (window.HADROH_CONFIG) — ketiga HP juri tidak perlu copy-paste URL.';
+          cfgHint.classList.remove('hidden');
+        } else if (cfgUrl && firebaseUrl !== cfgUrl) {
+          cfgHint.className = 'text-xs text-amber-300 font-semibold';
+          cfgHint.textContent = 'ℹ️ Saat ini memakai URL uji sementara di perangkat ini. Refresh halaman akan kembali ke URL di config.js.';
+          cfgHint.classList.remove('hidden');
+        } else {
+          cfgHint.classList.add('hidden');
+        }
+      }
+
       const modeSelect = document.getElementById('adminModeSelect');
       if (modeSelect) modeSelect.value = state.settings.mode === 'weighted' ? 'weighted' : 'equal';
 
@@ -3034,9 +3141,19 @@
       const inp = document.getElementById('firebaseUrlInput');
       const statusMsg = document.getElementById('firebaseStatusMsg');
       const raw = normalizeFirebaseUrl(inp.value);
+      const cfgUrl = getConfigFileFirebaseUrl();
 
       if (!raw) {
         localStorage.removeItem(FB_URL_KEY);
+        if (cfgUrl) {
+          inp.value = cfgUrl;
+          connectFirebase(cfgUrl);
+          statusMsg.textContent = 'Kembali terhubung otomatis ke URL permanen dari config.js.';
+          statusMsg.className = 'text-xs text-emerald-400 font-semibold msg-slide-in';
+          statusMsg.classList.remove('hidden');
+          renderAdmin();
+          return;
+        }
         disconnectRemote();
         firebaseUrl = '';
         isRemoteMode = false;
@@ -3044,11 +3161,12 @@
         statusMsg.textContent = 'URL dihapus. Aplikasi kembali ke Mode Demo Lokal.';
         statusMsg.className = 'text-xs text-sky-300 font-semibold msg-slide-in';
         statusMsg.classList.remove('hidden');
+        renderAdmin();
         return;
       }
 
       if (!/^https:\/\/[a-zA-Z0-9.-]+/.test(raw)) {
-        statusMsg.textContent = 'URL tidak valid. Pastikan diawali https:// (contoh: https://nama-project-default-rtdb.firebasedatabase.app).';
+        statusMsg.textContent = 'URL tidak valid. Pastikan diawali https:// (contoh: https://nama-project-default-rtdb.asia-southeast1.firebasedatabase.app).';
         statusMsg.className = 'text-xs text-rose-400 font-semibold msg-slide-in';
         statusMsg.classList.remove('hidden');
         return;
@@ -3061,11 +3179,19 @@
       try {
         const testRes = await fetch(`${raw}/${DB_NODE}.json?shallow=true`, { cache: 'no-store' });
         if (!testRes.ok) throw new Error(`HTTP ${testRes.status} — periksa Rules Realtime Database`);
-        localStorage.setItem(FB_URL_KEY, raw);
+        if (cfgUrl && raw === cfgUrl) {
+          localStorage.removeItem(FB_URL_KEY);
+          statusMsg.textContent = 'Berhasil! Koneksi Firebase aktif & permanen dari config.js.';
+        } else {
+          localStorage.setItem(FB_URL_KEY, raw);
+          statusMsg.textContent = cfgUrl
+            ? 'Terhubung sementara di perangkat ini. Untuk permanen di 3 HP, ubah FIREBASE_DB_URL di config.js.'
+            : 'Berhasil terhubung! Sinkronisasi realtime aktif di perangkat ini.';
+        }
         inp.value = raw;
         connectFirebase(raw);
-        statusMsg.textContent = 'Berhasil terhubung! Sinkronisasi realtime aktif di perangkat ini.';
         statusMsg.className = 'text-xs text-emerald-400 font-semibold msg-slide-in';
+        renderAdmin();
       } catch (err) {
         statusMsg.textContent = `Gagal terhubung ke Firebase: ${err.message}`;
         statusMsg.className = 'text-xs text-rose-400 font-semibold msg-slide-in';
@@ -3158,13 +3284,37 @@
       if (sessionRole === 'admin') renderAdmin();
     }
 
-    function initApp() {
+    function updateEventTitles() {
+      document.title = EVENT_TITLE;
       const loginTitle = document.getElementById('loginEventTitle');
       const headerTitle = document.getElementById('headerTitle');
+      const headerSubtitle = document.getElementById('headerSubtitle');
+      const leaderboardTitle = document.getElementById('leaderboardEventTitle');
       if (loginTitle) loginTitle.textContent = EVENT_TITLE;
       if (headerTitle) headerTitle.textContent = EVENT_TITLE;
+      if (headerSubtitle) headerSubtitle.textContent = EVENT_TITLE;
+      if (leaderboardTitle) leaderboardTitle.textContent = EVENT_TITLE;
+    }
 
-      // Shortcut Enter pada input PIN & Escape untuk menutup modal rincian
+    function updateLoginPinHint() {
+      const hintEl = document.getElementById('loginPinHint');
+      if (!hintEl) return;
+      const isDefault =
+        PINS.vokal === DEFAULT_PINS.vokal &&
+        PINS.aransemen === DEFAULT_PINS.aransemen &&
+        PINS.performa === DEFAULT_PINS.performa &&
+        PINS.admin === DEFAULT_PINS.admin;
+      if (isDefault) {
+        hintEl.innerHTML = `PIN bawaan: Vokal <b class="text-amber-400">${escapeHtml(PINS.vokal)}</b> • Aransemen <b class="text-emerald-400">${escapeHtml(PINS.aransemen)}</b> • Performa <b class="text-sky-400">${escapeHtml(PINS.performa)}</b> • Admin <b class="text-white">${escapeHtml(PINS.admin)}</b>`;
+      } else {
+        hintEl.innerHTML = 'PIN akses menggunakan pengaturan resmi di <b class="text-amber-400">config.js</b>.';
+      }
+    }
+
+    function initApp() {
+      updateEventTitles();
+      updateLoginPinHint();
+
       const pinInput = document.getElementById('loginPin');
       if (pinInput) {
         pinInput.addEventListener('keydown', e => {
@@ -3175,11 +3325,21 @@
         if (e.key === 'Escape') closeDetailModal();
       });
 
+      // Resync otomatis saat HP juri bangun dari layar terkunci atau sinyal pulih
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && firebaseUrl) {
+          fetchRemoteSnapshot(true);
+        }
+      });
+      window.addEventListener('online', () => {
+        if (firebaseUrl) connectFirebase(firebaseUrl);
+      });
+
       // Sinkronisasi otomatis lintas tab pada Mode Lokal
       window.addEventListener('storage', e => {
         if (e.key === LOCAL_KEY && !firebaseUrl && e.newValue) {
           try {
-            applyNewState(JSON.parse(e.newValue), true);
+            applyNewState(JSON.parse(e.newValue), true, true);
           } catch {}
         }
       });
